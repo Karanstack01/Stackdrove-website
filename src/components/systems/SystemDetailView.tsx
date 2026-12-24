@@ -1,0 +1,369 @@
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Layers,
+  Link2,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
+import { IconResolver } from "@/components/IconResolver";
+import { SystemPreviewMockup } from "@/components/previews/SystemPreviewMockup";
+import { StatusBadge } from "@/components/StatusBadge";
+import { getRelatedSystems, type SystemItem } from "@/data/systems";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+interface SystemDetailViewProps {
+  system: SystemItem;
+}
+
+export function SystemDetailView({ system }: SystemDetailViewProps) {
+  const related = getRelatedSystems(system.relatedSlugs);
+
+  return (
+    <>
+      {/* 01. SYSTEM INTRODUCTION */}
+      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <Link
+            href="/systems"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E2E8F0]/75 transition-colors hover:text-[#FFFFFF]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Systems Portfolio</span>
+          </Link>
+
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#E2E8F0] uppercase">
+                  {system.order} · {system.category}
+                </span>
+                <StatusBadge status={system.status} tone="dark" />
+              </div>
+
+              <h1 className="font-heading mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
+                {system.name}
+              </h1>
+
+              <p className="mt-4 text-base leading-relaxed text-[#E2E8F0]/85 sm:text-lg">
+                {system.purpose}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {system.domainTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-[#E2E8F0]/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={SITE_CONFIG.discoveryCallUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sheen btn-sheen-dark focus-orange inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0B1220] transition-all duration-300 hover:-translate-y-0.5 transition-colors hover:bg-[#FFE0B8]"
+                >
+                  <span>Discuss This System</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/contact"
+                  className="glass-pill-dark focus-orange inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+                >
+                  <span>Request Walkthrough</span>
+                </Link>
+              </div>
+              <p className="mt-4 text-xs text-[#E2E8F0]/60">
+                Classification: <span className="font-semibold text-[#E2E8F0]">{system.statusNote}</span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <SystemPreviewMockup
+                previewType={system.previewType}
+                variant="detailed"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 & 03. BUSINESS CHALLENGE & SOLUTION */}
+      <section className="border-b border-[#0B1220]/10 ambient-light py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="glass-light rounded-2xl p-7 sm:p-8">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+              02 · Business Challenge
+            </p>
+            <h2 className="font-heading mt-3 text-2xl font-bold text-[#0B1220]">
+              Where manual operations break down
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+              {system.businessChallenge}
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {system.challengePoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm text-[#0B1220]"
+                >
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-[#0B1220] bg-[#0B1220] p-7 text-white sm:p-8">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+              03 · Our Solution
+            </p>
+            <h2 className="font-heading mt-3 text-2xl font-bold">
+              Structured systems engineering
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#E2E8F0]/85 sm:text-base">
+              {system.solutionOverview}
+            </p>
+
+            <div className="mt-6 border-t border-white/15 pt-5">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#FFFFFF] uppercase">
+                <Users className="h-4 w-4" aria-hidden="true" />
+                <span>Target Users</span>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {system.targetUsers.map((user) => (
+                  <span
+                    key={user}
+                    className="rounded-md border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-medium text-white"
+                  >
+                    {user}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. CORE MODULES */}
+      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+            <Layers className="h-4 w-4" aria-hidden="true" />
+            <span>04 · Core Modules</span>
+          </div>
+          <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+            System architecture components
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {system.coreModules.map((mod, idx) => (
+              <div
+                key={mod}
+                className="flex items-center gap-3.5 glass-light glass-light-hover rounded-2xl p-5"
+              >
+                <span className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0B1220] text-xs font-bold text-[#FFFFFF]">
+                  0{idx + 1}
+                </span>
+                <span className="font-heading text-sm font-bold text-[#0B1220]">
+                  {mod}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05. HOW THE WORKFLOW OPERATES */}
+      <section className="border-b border-[#0B1220]/10 ambient-light py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+            05 · Workflow Operation
+          </p>
+          <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+            How the workflow operates end to end
+          </h2>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-5">
+            {system.workflowSteps.map((ws, idx) => (
+              <div
+                key={ws.step}
+                className="flex flex-col glass-light rounded-2xl p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-heading flex h-8 w-8 items-center justify-center rounded-full bg-[#9A4E00] text-xs font-bold text-white">
+                    {ws.step}
+                  </span>
+                  {idx < system.workflowSteps.length - 1 && (
+                    <ArrowRight
+                      className="hidden h-4 w-4 text-[#0B1220]/30 md:block"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <h3 className="font-heading mt-4 text-sm font-bold text-[#0B1220]">
+                  {ws.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                  {ws.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 & 07. FEATURES, BUSINESS VALUE, INTEGRATIONS, CAPABILITIES */}
+      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl space-y-12 px-5 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            {/* Detailed Feature List */}
+            <div className="lg:col-span-7">
+              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+                06 · Detailed Capabilities
+              </p>
+              <h2 className="font-heading mt-3 text-2xl font-bold text-[#0B1220] sm:text-3xl">
+                What this system includes
+              </h2>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {system.features.map((feat) => (
+                  <div
+                    key={feat}
+                    className="flex items-start gap-2.5 glass-light glass-light-hover rounded-2xl p-3.5 text-sm text-[#0B1220]"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#9A4E00]"
+                      aria-hidden="true"
+                    />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Business Value + Integrations */}
+            <div className="space-y-6 lg:col-span-5">
+              <div className="rounded-xl border border-[#0B1220]/12 bg-[#E2E8F0] p-6">
+                <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                  07 · Business Value Supported
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {system.businessValue.map((val) => (
+                    <li
+                      key={val}
+                      className="flex items-start gap-2.5 text-sm font-medium text-[#0B1220]"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" />
+                      <span>{val}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="glass-light rounded-2xl p-6">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                  <Link2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Supported Integrations</span>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {system.supportedIntegrations.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-[#0B1220]/15 bg-[#F1F5F9] px-3 py-1.5 text-xs font-medium text-[#0B1220]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="glass-light rounded-2xl p-6">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>Platform Controls</span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  {system.systemCapabilities.map((cap) => (
+                    <div
+                      key={cap}
+                      className="rounded-md bg-[#E2E8F0]/70 px-3 py-2 text-xs font-semibold text-[#0B1220]"
+                    >
+                      {cap}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 08. RELATED SYSTEMS */}
+      {related.length > 0 && (
+        <section className="ambient-light py-16">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+                  Connected Architecture
+                </p>
+                <h2 className="font-heading mt-2 text-2xl font-bold text-[#0B1220]">
+                  Related systems in the portfolio
+                </h2>
+              </div>
+              <Link
+                href="/systems"
+                className="inline-flex items-center gap-1 text-sm font-bold text-[#0B1220] hover:text-[#9A4E00]"
+              >
+                <span>View All Systems</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {related.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/systems/${rel.slug}`}
+                  className="group flex flex-col justify-between glass-light rounded-2xl p-6 transition-all hover:border-[#9A4E00] hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#0B1220] group-hover:bg-[#0B1220] group-hover:text-[#FFFFFF]">
+                        <IconResolver name={rel.iconKey} className="h-5 w-5" />
+                      </span>
+                      <StatusBadge status={rel.status} />
+                    </div>
+                    <h3 className="font-heading mt-4 text-base font-bold text-[#0B1220]">
+                      {rel.name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                      {rel.shortDescription}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#9A4E00] group-hover:text-[#0B1220]">
+                    Explore System <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 09. DISCOVERY CALL CTA */}
+      <DiscoveryCtaBand
+        heading={`Need a ${system.shortName} system for your business?`}
+        description="Let's map your current process, define required modules and integrations, and plan a practical implementation."
+        secondaryLabel="Browse All Systems"
+        secondaryHref="/systems"
+      />
+    </>
+  );
+}
