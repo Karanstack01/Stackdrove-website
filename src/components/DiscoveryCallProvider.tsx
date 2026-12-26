@@ -178,22 +178,29 @@ export function DiscoveryCallProvider({
     }
   };
 
+  // Minimal flat soft-ivory inputs — calm borders only on focus or error
   const inputClass = (name: string) =>
-    `w-full rounded-xl border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-all duration-150 ${
+    `w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-all duration-150 ${
       fieldErrors[name]
-        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
-        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
+        ? "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
+        : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/12 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/18"
     }`;
 
-  // Live completion tracking for architectural progress indicator
   const completedSteps = [
     Boolean(form.preferredDate),
     Boolean(form.preferredTimeSlot),
-    Boolean(form.fullName.trim() && form.businessEmail.trim() && form.companyName.trim() && form.phoneNumber.trim() && form.industry),
+    Boolean(
+      form.fullName.trim() &&
+        form.businessEmail.trim() &&
+        form.companyName.trim() &&
+        form.phoneNumber.trim() &&
+        form.industry
+    ),
     Boolean(form.currentChallenge.trim() && form.consent),
   ];
-  const doneCount = completedSteps.filter(Boolean).length;
-  const progressPct = Math.round((doneCount / completedSteps.length) * 100);
+  const progressPct = Math.round(
+    (completedSteps.filter(Boolean).length / completedSteps.length) * 100
+  );
 
   return (
     <DiscoveryCallContext.Provider
@@ -206,51 +213,59 @@ export function DiscoveryCallProvider({
           role="dialog"
           aria-modal="true"
           aria-labelledby="discovery-modal-title"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
         >
           {/* Backdrop */}
           <div
             onClick={closeDiscoveryModal}
-            className="absolute inset-0 bg-[#141916]/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#141916]/60 backdrop-blur-[6px]"
             aria-hidden="true"
           />
 
-          {/* Compact 2-column executive modal — fits cleanly inside 720p+ viewports */}
-          <div className="sd-modal-in no-scrollbar relative max-h-[92svh] w-full max-w-[880px] overflow-y-auto rounded-[24px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_80px_-22px_rgba(36,43,39,0.34)]">
-            {/* Floating Close Button */}
+          {/* Minimal 2-column booking dialog */}
+          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[820px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(36,43,39,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
+            {/* Hairline top completion bar (zero text clutter) */}
+            <div className="h-[3px] w-full bg-[var(--sd-surface-2)]">
+              <div
+                className="h-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-all duration-300 ease-out"
+                style={{ width: `${Math.max(10, progressPct)}%` }}
+              />
+            </div>
+
+            {/* Minimal Close Button */}
             <button
               type="button"
               onClick={closeDiscoveryModal}
               aria-label="Close booking dialog"
-              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-muted)] transition-colors hover:border-[#263F35] hover:text-[var(--sd-text)]"
+              className="absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[var(--sd-muted)] transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {success ? (
               <div className="px-8 py-14 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sd-accent-soft)] text-[var(--sd-accent)]">
-                  <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
+                  <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h2 className="font-heading mt-5 text-2xl font-bold text-[var(--sd-text)]">
                   Discovery Call Requested
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[var(--sd-muted)]">
+                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--sd-muted)]">
                   {success.message}
                 </p>
-                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--sd-text)]">
-                  <span>Reference ID:</span>
-                  <span className="font-code font-bold text-[var(--sd-accent)]">
+                <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-medium text-[var(--sd-text)]">
+                  <span className="text-[var(--sd-muted)]">Ref:</span>
+                  <span className="font-code font-bold text-[#263F35] dark:text-[#C9EF36]">
                     {success.referenceId}
                   </span>
                 </div>
-                <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                <div className="mt-7">
                   <button
                     type="button"
                     onClick={closeDiscoveryModal}
-                    className="btn-sheen rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1C3028]"
+                    className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916]"
                   >
-                    Done — Back to Website
+                    Done
                   </button>
                 </div>
               </div>
@@ -273,31 +288,21 @@ export function DiscoveryCallProvider({
                   />
                 </div>
 
-                {/* LEFT PANEL (Pale Sage / Graphite): Compact Calendar + Time Slots */}
-                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)] p-4 sm:p-5 lg:col-span-5 lg:border-b-0 lg:border-r">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#263F35] text-[#C9EF36] shadow-[0_6px_16px_-6px_rgba(38,63,53,0.5)]">
-                      <Calendar className="h-4.5 w-4.5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2
-                        id="discovery-modal-title"
-                        className="font-heading text-base font-bold leading-tight text-[var(--sd-text)]"
-                      >
-                        Book a Discovery Call
-                      </h2>
-                      <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sd-muted)]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#263F35] sd-pulse dark:bg-[#C9EF36]" aria-hidden="true" />
-                        Free 30-min walkthrough · IST
-                      </p>
-                    </div>
+                {/* LEFT RAIL: Minimal Date & Time Selector */}
+                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 p-5 lg:col-span-5 lg:border-b-0 lg:border-r dark:bg-[#171C19]">
+                  <div>
+                    <h2
+                      id="discovery-modal-title"
+                      className="font-heading text-lg font-bold tracking-tight text-[var(--sd-text)]"
+                    >
+                      Book a Discovery Call
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[var(--sd-muted)]">
+                      Free 30-min walkthrough · IST
+                    </p>
                   </div>
 
-                  {/* Real Interactive Calendar Picker */}
-                  <div className="mt-3.5">
-                    <p className="mb-1 text-[10.5px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
-                      Select Date *
-                    </p>
+                  <div className="mt-4">
                     <CalendarPicker
                       value={form.preferredDate}
                       onChange={(iso) => update("preferredDate", iso)}
@@ -310,11 +315,10 @@ export function DiscoveryCallProvider({
                     )}
                   </div>
 
-                  {/* Interactive Time Slot Chips */}
-                  <div className="mt-3.5">
-                    <p className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
+                  <div className="mt-4">
+                    <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--sd-muted)]">
                       <Clock className="h-3 w-3" aria-hidden="true" />
-                      <span>Time Slot (IST) *</span>
+                      <span>Available times (IST)</span>
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {DISCOVERY_TIME_SLOTS.map((slot) => {
@@ -324,10 +328,10 @@ export function DiscoveryCallProvider({
                             key={slot}
                             type="button"
                             onClick={() => update("preferredTimeSlot", slot)}
-                            className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-all duration-150 ${
+                            className={`rounded-lg px-2 py-1.5 text-[11px] font-semibold transition-all duration-150 ${
                               active
-                                ? "border-[#263F35] bg-[#263F35] text-white shadow-[0_6px_14px_-6px_rgba(38,63,53,0.5)] dark:border-[#C9EF36] dark:bg-[#C9EF36] dark:text-[#141916]"
-                                : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:text-[#263F35] dark:hover:border-[#C9EF36] dark:hover:text-[#C9EF36]"
+                                ? "bg-[#263F35] text-white shadow-sm dark:bg-[#C9EF36] dark:text-[#141916]"
+                                : "bg-[var(--sd-surface)] text-[var(--sd-text)] hover:bg-[#E9F0E9] dark:hover:bg-[#242B27]"
                             }`}
                           >
                             {slot}
@@ -343,51 +347,39 @@ export function DiscoveryCallProvider({
                   </div>
                 </div>
 
-                {/* RIGHT PANEL: Compact Progress Header + Details + Custom Dropdowns */}
-                <div className="flex flex-col justify-between p-4 sm:p-5 lg:col-span-7 lg:pr-12">
-                  <div className="space-y-2.5">
+                {/* RIGHT PANEL: Calm Minimal Form */}
+                <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
+                  <div className="space-y-3">
                     <div className="pr-8">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
-                          Your Details
-                        </p>
-                        <span className="inline-flex items-center gap-1.5 font-code text-[11px] font-semibold text-[var(--sd-muted)]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
-                          {doneCount === 4 ? "Ready" : `${progressPct}%`}
-                        </span>
-                      </div>
-                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--sd-surface-2)]">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-all duration-300 ease-out"
-                          style={{ width: `${Math.max(12, progressPct)}%` }}
-                        />
-                      </div>
+                      <p className="text-xs font-semibold text-[var(--sd-muted)]">
+                        Your details
+                      </p>
                     </div>
 
                     {serverError && (
                       <div
                         role="alert"
-                        className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 p-2 text-xs text-red-800"
+                        className="flex items-start gap-2 rounded-lg border border-red-300 bg-red-50 p-2 text-xs text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
                       >
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <span>{serverError}</span>
                       </div>
                     )}
 
-                    <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="dc-fullName"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
-                          Full Name *
+                          Full name *
                         </label>
                         <input
                           id="dc-fullName"
                           type="text"
                           value={form.fullName}
                           onChange={(e) => update("fullName", e.target.value)}
-                          placeholder="Your name"
+                          placeholder="Jane Doe"
                           className={inputClass("fullName")}
                         />
                         {fieldErrors.fullName && (
@@ -399,9 +391,9 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-email"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
-                          Business Email *
+                          Work email *
                         </label>
                         <input
                           id="dc-email"
@@ -422,16 +414,16 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-company"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
-                          Company Name *
+                          Company *
                         </label>
                         <input
                           id="dc-company"
                           type="text"
                           value={form.companyName}
                           onChange={(e) => update("companyName", e.target.value)}
-                          placeholder="Your business"
+                          placeholder="Acme Ops"
                           className={inputClass("companyName")}
                         />
                         {fieldErrors.companyName && (
@@ -443,7 +435,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-phone"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
                           Phone / WhatsApp *
                         </label>
@@ -464,7 +456,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-industry"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
                           Industry *
                         </label>
@@ -485,9 +477,9 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-service"
-                          className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                         >
-                          Topic / System *
+                          Topic *
                         </label>
                         <CustomSelect
                           id="dc-service"
@@ -502,9 +494,9 @@ export function DiscoveryCallProvider({
                     <div>
                       <label
                         htmlFor="dc-challenge"
-                        className="mb-1 block text-[11px] font-bold tracking-wider text-[var(--sd-text)] uppercase"
+                        className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
                       >
-                        What would you like to improve? *
+                        What should we look at? *
                       </label>
                       <textarea
                         id="dc-challenge"
@@ -513,7 +505,7 @@ export function DiscoveryCallProvider({
                         onChange={(e) =>
                           update("currentChallenge", e.target.value)
                         }
-                        placeholder="Describe the manual process, spreadsheet, or system need..."
+                        placeholder="Briefly describe the workflow, spreadsheet, or system need..."
                         className={`${inputClass("currentChallenge")} resize-none`}
                       />
                       {fieldErrors.currentChallenge && (
@@ -529,15 +521,14 @@ export function DiscoveryCallProvider({
                           type="checkbox"
                           checked={form.consent}
                           onChange={(e) => update("consent", e.target.checked)}
-                          className="mt-0.5 h-4 w-4 rounded border-[var(--sd-border-strong)] accent-[var(--sd-accent)]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-[var(--sd-border-strong)] accent-[#263F35] dark:accent-[#C9EF36]"
                         />
                         <span>
-                          I agree that StackDrove may contact me regarding this
-                          call request per the{" "}
+                          I agree to be contacted per the{" "}
                           <Link
                             href="/privacy"
                             onClick={closeDiscoveryModal}
-                            className="font-semibold text-[var(--sd-accent)] underline"
+                            className="font-medium text-[#263F35] underline underline-offset-2 dark:text-[#C9EF36]"
                           >
                             Privacy Policy
                           </Link>
@@ -552,28 +543,28 @@ export function DiscoveryCallProvider({
                     </div>
                   </div>
 
-                  {/* Submit Footer — built-in confirmation, no external redirects */}
-                  <div className="mt-3.5 flex flex-col gap-2.5 border-t border-[var(--sd-border)] pt-3 sm:flex-row sm:items-center sm:justify-between">
+                  {/* Minimal Submit Footer */}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-4">
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold tracking-wide text-white uppercase shadow-[0_8px_20px_-8px_rgba(38,63,53,0.5)] transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
+                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_-8px_rgba(38,63,53,0.45)] transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
                     >
                       {submitting ? (
                         <>
-                          <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+                          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
                           <span>Confirming...</span>
                         </>
                       ) : (
                         <>
-                          <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>Confirm Discovery Call</span>
                         </>
                       )}
                     </button>
-                    <p className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[var(--sd-muted)]">
+                    <p className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--sd-muted)]">
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
-                      <span>Saved securely · 1-day reply</span>
+                      <span>Reply in 1 business day</span>
                     </p>
                   </div>
                 </div>

@@ -21,7 +21,7 @@ export function SystemFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="flip-perspective relative h-[392px] w-full sm:h-[388px]">
+    <div className="flip-perspective relative h-[412px] w-full sm:h-[408px]">
       {/* SINGLE FIXED FLIP ICON BUTTON — exact same spot on front & back */}
       <button
         type="button"
@@ -143,15 +143,20 @@ export function SystemFlipCard({
             />
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {system.coreModules.slice(0, 3).map((mod) => (
+          <div className="mt-3 flex flex-nowrap items-center gap-1.5 overflow-hidden">
+            {system.coreModules.slice(0, 2).map((mod) => (
               <span
                 key={mod}
-                className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
+                className="truncate whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
               >
                 {mod}
               </span>
             ))}
+            {system.coreModules.length > 2 && (
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--sd-surface-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+                +{system.coreModules.length - 2}
+              </span>
+            )}
           </div>
 
           <div className="mt-auto shrink-0 border-t border-[var(--sd-border)] pt-3">

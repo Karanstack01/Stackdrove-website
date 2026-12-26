@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
             Services
@@ -25,7 +25,7 @@ export default function ServicesPage() {
           <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             How StackDrove engineers stronger business operations.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CFD8D0] sm:text-lg">
             We combine process optimization, workflow automation, custom systems
             engineering, and operational intelligence—so technology serves the
             business instead of creating new friction.
@@ -35,7 +35,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#263F35]/60 hover:text-white"
+                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#CFD8D0] transition-colors hover:border-[#263F35]/60 hover:text-white"
               >
                 {service.order}. {service.shortTitle}
               </a>
@@ -44,7 +44,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="ambient-light py-16 sm:py-24">
+      <section className="ambient-light py-12 sm:py-16">
         <div className="mx-auto max-w-7xl space-y-7 px-5 sm:px-6 lg:px-8">
           {CORE_SERVICES.map((service) => {
             const relatedSystems = service.relatedSystemSlugs
@@ -72,21 +72,21 @@ export default function ServicesPage() {
                     <h2 className="font-heading mt-6 text-2xl font-bold leading-snug">
                       {service.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#CFD8D0]">
                       {service.summary}
                     </p>
                     <div className="mt-6 border-t border-white/12 pt-5">
                       <p className="text-[11px] font-bold tracking-wider text-[#263F35] uppercase">
                         Business Problem Addressed
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]/90">
+                      <p className="mt-2 text-sm leading-relaxed text-[#CFD8D0]/90">
                         {service.problem}
                       </p>
                     </div>
                     <DiscoveryCallTrigger
                       defaultService={service.title}
                       sourceLabel={`Service Pillar: ${service.title} — Discovery Call`}
-                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#263F35] hover:text-white"
+                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-xs font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#263F35] hover:text-white"
                     >
                       <span>Discuss This Service</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

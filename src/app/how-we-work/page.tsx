@@ -16,7 +16,7 @@ export default function HowWeWorkPage() {
   return (
     <>
       {/* Hero */}
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
             Engineering Methodology
@@ -24,7 +24,7 @@ export default function HowWeWorkPage() {
           <h1 className="font-heading mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             We understand the business first, then engineer systems that make it run better.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2E8F0]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
             Software alone does not fix disorganized operations. Our eight-stage
             methodology keeps business reality at the center of every architecture,
             automation, and deployment decision.
@@ -49,7 +49,7 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* 8-Stage Timeline */}
-      <section className="ambient-light py-16 sm:py-24">
+      <section className="ambient-light py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
           <div className="relative space-y-6">
             {/* Vertical connector line on desktop */}
@@ -74,7 +74,7 @@ export default function HowWeWorkPage() {
                       {item.phase}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A53] sm:text-base">
                     {item.activity}
                   </p>
                   <div className="mt-4 inline-flex items-center gap-2 rounded-md border border-[#242B27]/10 bg-[#F5F4EC] px-3 py-1.5 text-xs font-semibold text-[#242B27]">
@@ -128,7 +128,7 @@ export default function HowWeWorkPage() {
                 <h3 className="font-heading mt-4 text-lg font-bold text-[#242B27]">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-sm leading-relaxed text-[#4E5A53]">
                   {p.body}
                 </p>
               </div>

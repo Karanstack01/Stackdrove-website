@@ -30,7 +30,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Link
             href="/systems"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E2E8F0]/75 transition-colors hover:text-[#FFFFFF]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9F0E9]/75 transition-colors hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Systems Portfolio</span>
@@ -39,7 +39,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#E2E8F0] uppercase">
+                <span className="rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#E9F0E9] uppercase">
                   {system.order} · {system.category}
                 </span>
                 <StatusBadge status={system.status} tone="dark" />
@@ -49,7 +49,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 {system.name}
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-[#E2E8F0]/85 sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-[#E9F0E9]/85 sm:text-lg">
                 {system.purpose}
               </p>
 
@@ -57,7 +57,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 {system.domainTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-[#E2E8F0]/80"
+                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-[#E9F0E9]/80"
                   >
                     {tag}
                   </span>
@@ -68,7 +68,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <DiscoveryCallTrigger
                   defaultService={system.name}
                   sourceLabel={`System Detail — ${system.shortName}`}
-                  className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
+                  className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
                 >
                   <span>Discuss This System</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -80,8 +80,8 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                   <span>Request Walkthrough</span>
                 </Link>
               </div>
-              <p className="mt-4 text-xs text-[#E2E8F0]/60">
-                Classification: <span className="font-semibold text-[#E2E8F0]">{system.statusNote}</span>
+              <p className="mt-4 text-xs text-[#E9F0E9]/60">
+                Classification: <span className="font-semibold text-[#E9F0E9]">{system.statusNote}</span>
               </p>
             </div>
 
@@ -105,7 +105,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
             <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27]">
               Where manual operations break down
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#4E5A53] sm:text-base">
               {system.businessChallenge}
             </p>
             <ul className="mt-5 space-y-2.5">
@@ -128,7 +128,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
             <h2 className="font-heading mt-3 text-2xl font-bold">
               Structured systems engineering
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#E2E8F0]/85 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#E9F0E9]/85 sm:text-base">
               {system.solutionOverview}
             </p>
 
@@ -210,7 +210,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <h3 className="font-heading mt-4 text-sm font-bold text-[#242B27]">
                   {ws.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
                   {ws.description}
                 </p>
               </div>
@@ -249,7 +249,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
 
             {/* Business Value + Integrations */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-6">
+              <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-6">
                 <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                   07 · Business Value Supported
                 </p>
@@ -334,7 +334,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#242B27] group-hover:bg-[#242B27] group-hover:text-[#FFFFFF]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E9F0E9] text-[#242B27] transition-colors group-hover:bg-[#263F35] group-hover:text-white dark:bg-[#242B27] dark:text-[#C9EF36] dark:group-hover:bg-[#C9EF36] dark:group-hover:text-[#141916]">
                         <IconResolver name={rel.iconKey} className="h-5 w-5" />
                       </span>
                       <StatusBadge status={rel.status} />
@@ -342,7 +342,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                     <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                       {rel.name}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
                       {rel.shortDescription}
                     </p>
                   </div>

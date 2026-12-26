@@ -33,7 +33,7 @@ export default function SolutionsHubPage() {
           <h1 className="font-heading text-metallic-dark mt-4 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-5xl">
             Four engineering pillars. Twelve system categories.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4E5A53] sm:text-lg">
             Whether you need a custom internal system, end-to-end automation,
             clean API integrations, or a scalable SaaS platform—start with the
             pillar that fits your operational priority.
@@ -42,7 +42,7 @@ export default function SolutionsHubPage() {
       </section>
 
       {/* 4 Essential Solution Pillars */}
-      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-24">
+      <section className="border-b border-[#242B27]/10 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             {SOLUTION_PILLARS.map((pillar) => (
@@ -67,7 +67,7 @@ export default function SolutionsHubPage() {
                   <h2 className="font-heading mt-1.5 text-2xl font-bold text-[#242B27]">
                     {pillar.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
                     {pillar.summary}
                   </p>
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -106,7 +106,7 @@ export default function SolutionsHubPage() {
             <h2 className="font-heading mt-3 text-3xl font-extrabold sm:text-4xl">
               Inspect every system module & interactive UI preview.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#9AA69F] sm:text-base">
               Browse our searchable, filterable 12-system portfolio—CRM, HRMS,
               Invoice Automation, MIS Dashboards, Workflow Engine, DME, and more.
             </p>

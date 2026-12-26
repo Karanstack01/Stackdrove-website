@@ -45,7 +45,7 @@ export function SolutionPillarView({
           <Link
             href="/solutions"
             prefetch={true}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] transition-colors hover:text-[#242B27]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5A53] transition-colors hover:text-[#242B27]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>All Solutions</span>
@@ -65,7 +65,7 @@ export function SolutionPillarView({
             <p className="mt-4 text-lg font-medium leading-snug text-[#242B27] sm:text-xl">
               {pillar.headline}
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569]">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4E5A53]">
               {pillar.summary}
             </p>
 
@@ -73,11 +73,11 @@ export function SolutionPillarView({
               <DiscoveryCallTrigger
                 defaultService={pillar.ctaService}
                 sourceLabel={`/solutions/${pillar.slug} — Discuss Your System`}
-                className="btn-sheen shadow-slate inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242B27] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1E293B]"
+                className="btn-sheen shadow-slate inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242B27] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#263F35]"
               >
                 <span>Discuss Your System</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#263F35]" />
-                <ArrowUpRight className="h-4 w-4 text-[#263F35]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
+                <ArrowUpRight className="h-4 w-4 text-[#C9EF36]" />
               </DiscoveryCallTrigger>
               <Link
                 href="/systems"
@@ -102,7 +102,7 @@ export function SolutionPillarView({
             <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27] sm:text-3xl">
               {pillar.problemTitle}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#4E5A53] sm:text-base">
               {pillar.problemBody}
             </p>
             <ul className="mt-6 space-y-2.5">
@@ -126,7 +126,7 @@ export function SolutionPillarView({
               <p className="font-code mt-6 text-[11px] font-bold tracking-[0.16em] text-[#263F35] uppercase">
                 02 // STACKDROVE APPROACH
               </p>
-              <p className="mt-3 text-base leading-relaxed text-[#E2E8F0]">
+              <p className="mt-3 text-base leading-relaxed text-[#E9F0E9]">
                 {pillar.approachSummary}
               </p>
             </div>
@@ -136,7 +136,7 @@ export function SolutionPillarView({
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]" />
                   <div>
                     <p className="text-xs font-bold text-white">{cap.title}</p>
-                    <p className="text-xs text-[#94A3B8]">{cap.detail}</p>
+                    <p className="text-xs text-[#9AA69F]">{cap.detail}</p>
                   </div>
                 </div>
               ))}
@@ -175,7 +175,7 @@ export function SolutionPillarView({
                 <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                   {st.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
                   {st.detail}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export function SolutionPillarView({
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                   tab === "deliverables"
                     ? "bg-[#263F35] text-white"
-                    : "text-[#475569] hover:text-[#242B27]"
+                    : "text-[#4E5A53] hover:text-[#242B27]"
                 }`}
               >
                 Deliverables ({pillar.deliverables.length})
@@ -214,7 +214,7 @@ export function SolutionPillarView({
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                   tab === "use_cases"
                     ? "bg-[#263F35] text-white"
-                    : "text-[#475569] hover:text-[#242B27]"
+                    : "text-[#4E5A53] hover:text-[#242B27]"
                 }`}
               >
                 Use Cases ({pillar.useCases.length})
@@ -245,7 +245,7 @@ export function SolutionPillarView({
                     className="flex items-start gap-3 rounded-2xl bg-[#242B27] p-5 text-white"
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#263F35]" />
-                    <span className="text-sm leading-relaxed text-[#E2E8F0]">
+                    <span className="text-sm leading-relaxed text-[#E9F0E9]">
                       {uc}
                     </span>
                   </div>
@@ -296,7 +296,7 @@ export function SolutionPillarView({
                     <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                       {sys.shortName}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4E5A53]">
                       {sys.shortDescription}
                     </p>
                   </div>

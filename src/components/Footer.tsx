@@ -133,7 +133,7 @@ export function Footer() {
             <span>
               © 2026 {SITE_CONFIG.company}. {SITE_CONFIG.brandStatement}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263F35]/20 bg-[#E9F0E9] px-2 py-0.5 text-[10.5px] font-semibold text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263F35]/20 bg-[#E9F0E9] px-2 py-0.5 text-[11px] font-semibold text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#263F35] sd-pulse dark:bg-[#C9EF36]" aria-hidden="true" />
               Open for inquiries
             </span>

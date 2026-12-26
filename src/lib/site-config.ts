@@ -92,7 +92,7 @@ export const SYSTEM_STATUS_META = {
     badgeClass:
       "bg-[#242B27]/10 text-[#242B27] border border-[#242B27]/25",
     lightBadgeClass:
-      "bg-white/12 text-[#E2E8F0] border border-white/25",
+      "bg-white/12 text-[#E9F0E9] border border-white/25",
   },
   solution_concept: {
     label: "Solution Concept",
@@ -100,9 +100,9 @@ export const SYSTEM_STATUS_META = {
     description:
       "Solution architecture category that StackDrove can design and engineer custom to client requirements.",
     badgeClass:
-      "bg-[#E2E8F0] text-[#475569] border border-[#242B27]/14",
+      "bg-[#E9F0E9] text-[#4E5A53] border border-[#242B27]/14",
     lightBadgeClass:
-      "bg-transparent text-[#94A3B8] border border-white/20",
+      "bg-transparent text-[#9AA69F] border border-white/20",
   },
 } as const;
 

@@ -150,13 +150,58 @@ export function HeroStage() {
     el.style.setProperty("--tilt-x", "0deg");
   };
 
+  // Apple-keynote continuous scroll-linked pop-up physics for Operations Workspace
+  const [workspaceProgress, setWorkspaceProgress] = useState(0);
+  const workspaceWrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      const id = requestAnimationFrame(() => setWorkspaceProgress(1));
+      return () => cancelAnimationFrame(id);
+    }
+
+    let rafId = 0;
+    const measure = () => {
+      const el = workspaceWrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Smoothly pop up from 0 (entering bottom) to 1 (comfortably framed)
+      const raw = (vh * 0.96 - rect.top) / (vh * 0.58);
+      const clamped = Math.min(1, Math.max(0, raw));
+      // Ease-out cubic for silky Apple deceleration
+      const eased = 1 - Math.pow(1 - clamped, 3);
+      setWorkspaceProgress(eased);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const headlineStyle = {
-    transform: `translate3d(0, ${(scrollRatio * -16).toFixed(1)}px, 0) scale(${(1 - scrollRatio * 0.02).toFixed(3)})`,
-    opacity: Math.max(0.45, 1 - scrollRatio * 0.6),
+    transform: `translate3d(0, ${(scrollRatio * -18).toFixed(1)}px, 0) scale(${(1 - scrollRatio * 0.025).toFixed(3)})`,
+    opacity: Math.max(0.4, 1 - scrollRatio * 0.65),
   };
 
+  const popScale = 0.92 + workspaceProgress * 0.08;
+  const popLift = (1 - workspaceProgress) * 38;
+  const popTiltX = (1 - workspaceProgress) * 10;
+  const popOpacity = 0.72 + workspaceProgress * 0.28;
+
   const previewScrollStyle = {
-    transform: `translate3d(0, ${(scrollRatio * -10).toFixed(1)}px, 0)`,
+    transform: `perspective(1400px) translate3d(0, ${popLift.toFixed(1)}px, 0) rotateX(${popTiltX.toFixed(2)}deg) scale(${popScale.toFixed(3)})`,
+    opacity: popOpacity,
+    transformOrigin: "center top",
   };
 
   return (
@@ -284,9 +329,10 @@ export function HeroStage() {
           </div>
         </div>
 
-        {/* Pure Theme-Matched Interactive 3-Pane Workspace Sandbox */}
+        {/* Apple-keynote continuous 3D pop-up Interactive 3-Pane Workspace Sandbox */}
         <div
-          className="sd-hero-5 mx-auto mt-6 max-w-5xl sm:mt-8 [perspective:1400px]"
+          ref={workspaceWrapRef}
+          className="mx-auto mt-6 max-w-5xl sm:mt-8 [perspective:1400px]"
           onMouseMove={handlePointerMove}
           onMouseLeave={handlePointerLeave}
         >

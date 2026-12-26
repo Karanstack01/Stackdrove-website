@@ -307,7 +307,7 @@ export function SystemPreviewMockup({
                       className={`w-full rounded-sm ${
                         idx === cfg.barSeries.length - 1
                           ? "bg-[#263F35]"
-                          : "bg-[#475569]/65 dark:bg-slate-400/60"
+                          : "bg-[#4E5A53]/65 dark:bg-[#9AA69F]/55"
                       }`}
                       style={{ height: `${height}%` }}
                     />

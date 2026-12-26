@@ -64,8 +64,8 @@ export function FooterPipelineShowcase() {
         </span>
       </div>
 
-      {/* Slim Conveyor Stage (cards dead-center on belt, zero clipping or overlap) */}
-      <div className="relative mx-auto flex h-[126px] w-full items-center justify-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] sm:h-[132px]">
+      {/* Slim Conveyor Stage (cards dead-center on belt, isolated group fade) */}
+      <div className="fade-group relative mx-auto flex h-[126px] w-full items-center justify-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] sm:h-[132px]">
         {/* Subtle vertical circuit trace lines */}
         <div
           aria-hidden="true"
@@ -183,7 +183,7 @@ export function FooterPipelineShowcase() {
             unoptimized
             className="sd-logo-for-dark h-9 w-9 object-contain sm:h-10 sm:w-10"
           />
-          <span className="font-code text-[10px] font-semibold tracking-[0.14em] text-[var(--sd-muted)] uppercase leading-none">
+          <span className="font-code text-[11px] font-semibold tracking-[0.12em] text-[var(--sd-muted)] uppercase leading-none">
             SD Core
           </span>
         </div>

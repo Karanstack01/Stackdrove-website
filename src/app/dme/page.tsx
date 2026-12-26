@@ -67,13 +67,13 @@ export default function DmePage() {
             <h1 className="font-heading mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">
               Data Management Executive (DME)
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#E2E8F0]/85 sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#E9F0E9]/85 sm:text-lg">
               A structured data management solution concept designed to help
               growing businesses maintain clean master records, enforce data
               consistency, and build dependable operational reporting workflows.
             </p>
 
-            <div className="mt-6 flex items-start gap-2.5 glass-dark rounded-2xl p-3.5 text-xs leading-relaxed text-[#E2E8F0]/80">
+            <div className="mt-6 flex items-start gap-2.5 glass-dark rounded-2xl p-3.5 text-xs leading-relaxed text-[#E9F0E9]/80">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
               <span>
                 DME is currently positioned as a dedicated{" "}
@@ -86,7 +86,7 @@ export default function DmePage() {
               <DiscoveryCallTrigger
                 defaultService="Data Management Executive (DME)"
                 sourceLabel="DME Page — Consultation"
-                className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
+                className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
               >
                 <span>Book a DME Consultation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -117,19 +117,19 @@ export default function DmePage() {
             <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
               Automation and dashboards are only as reliable as your data.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
+            <p className="mt-4 text-base leading-relaxed text-[#4E5A53]">
               Many businesses invest in reporting spreadsheets or messaging tools
               only to discover that duplicate client names, blank fields, and
               conflicting files silently erode trust in every number.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-[#475569]">
+            <p className="mt-3 text-base leading-relaxed text-[#4E5A53]">
               DME turns data hygiene from an occasional painful cleanup into a
               structured, everyday operational workflow with clear ownership and
               validation gates.
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-7 lg:col-span-6">
+          <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-7 lg:col-span-6">
             <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
               Common Data Challenges
             </p>
@@ -170,7 +170,7 @@ export default function DmePage() {
                 <h3 className="font-heading mt-4 text-lg font-bold text-[#242B27]">
                   {cap.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-sm leading-relaxed text-[#4E5A53]">
                   {cap.description}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export default function DmePage() {
                 <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
                   {step.desc}
                 </p>
               </div>
@@ -221,7 +221,7 @@ export default function DmePage() {
             <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27]">
               Built to feed MIS & executive reviews
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+            <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
               By enforcing consistent formats, validations, and ownership
               upstream, DME reduces manual spreadsheet prep and strengthens
               confidence in sales, HR, finance, and operational dashboards.
@@ -242,7 +242,7 @@ export default function DmePage() {
             <h2 className="font-heading mt-3 text-2xl font-bold">
               Who benefits most from DME
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E2E8F0]/85">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#E9F0E9]/85">
               {[
                 "Growing SMEs managing multi-team operational spreadsheets",
                 "MIS executives tired of manual weekly file consolidation",

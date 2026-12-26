@@ -53,7 +53,7 @@ export function QuickCommandButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open quick command palette (Ctrl+K)"
-        className="focus-royal group hidden h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 xl:inline-flex"
+        className="focus-royal group inline-flex h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 dark:hover:border-[#C9EF36]/55"
       >
         <Search className="h-4 w-4 shrink-0 text-[var(--sd-muted)] transition-colors group-hover:text-[#263F35] dark:group-hover:text-[#C9EF36]" aria-hidden="true" />
         <span className="max-w-0 overflow-hidden opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[96px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100 flex items-center gap-1.5">
@@ -135,6 +135,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
       ["Insights", "/insights"],
       ["About StackDrove", "/about"],
       ["Contact & Inquiry Form", "/contact"],
+      ["Privacy & Cookies", "/privacy"],
     ].map(([label, href]) => ({
       id: `page-${href}`,
       group: "Pages",
@@ -190,7 +191,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-start justify-center bg-slate-900/45 px-4 pt-[14svh] backdrop-blur-sm dark:bg-[#141916]/75"
+      className="fixed inset-0 z-[120] flex items-start justify-center bg-[#141916]/55 px-4 pt-[14svh] backdrop-blur-sm dark:bg-[#141916]/75"
       role="dialog"
       aria-modal="true"
       aria-label="Quick command palette"
@@ -211,7 +212,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
             }}
             onKeyDown={onInputKeyDown}
             placeholder="Jump to a page, solution, system, or action…"
-            className="w-full bg-transparent text-sm text-[var(--sd-text)] placeholder-[var(--sd-muted)] outline-none"
+            className="w-full rounded-md bg-transparent text-sm text-[var(--sd-text)] placeholder-[var(--sd-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263F35] dark:focus-visible:outline-[#C9EF36]"
           />
           <button
             type="button"
@@ -256,7 +257,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
                   <span className="flex min-w-0 items-center gap-3">
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        active ? "text-[#263F35]" : "text-[var(--sd-muted)]"
+                        active ? "text-[#263F35] dark:text-[#C9EF36]" : "text-[var(--sd-muted)]"
                       }`}
                       aria-hidden="true"
                     />
@@ -266,7 +267,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
                     {item.hint && <span>{item.hint}</span>}
                     <ArrowRight
                       className={`h-3.5 w-3.5 ${
-                        active ? "text-[#263F35]" : "opacity-40"
+                        active ? "text-[#263F35] dark:text-[#C9EF36]" : "opacity-40"
                       }`}
                       aria-hidden="true"
                     />

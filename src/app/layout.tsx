@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RouteTransition } from "@/components/RouteTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { SectionChoreographer } from "@/components/SectionChoreographer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CursorAura } from "@/components/ui/CursorAura";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -170,6 +171,7 @@ export default function RootLayout({
             <ScrollProgress />
             <CursorAura />
             <Header />
+            <SectionChoreographer />
             <main className="flex flex-1 flex-col">
               <RouteTransition>{children}</RouteTransition>
             </main>

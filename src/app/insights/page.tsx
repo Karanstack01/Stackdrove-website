@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function InsightsPage() {
   return (
     <>
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
             Insights & Resources
@@ -22,14 +22,14 @@ export default function InsightsPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             Practical notes on building stronger business systems.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2E8F0]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
             Clear, no-hype operational thinking on process optimization,
             automation sequencing, data hygiene, and management reporting.
           </p>
         </div>
       </section>
 
-      <section className="ambient-light py-16 sm:py-24">
+      <section className="ambient-light py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 md:grid-cols-2 lg:px-8">
           {INSIGHT_ARTICLES.map((article) => (
             <Link
@@ -39,7 +39,7 @@ export default function InsightsPage() {
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2E8F0] px-3 py-1 text-[11px] font-semibold text-[#242B27]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F0E9] px-3 py-1 text-[11px] font-semibold text-[#242B27]">
                     <BookOpen className="h-3.5 w-3.5 text-[#263F35]" />
                     {article.category}
                   </span>
@@ -51,7 +51,7 @@ export default function InsightsPage() {
                 <h2 className="font-heading mt-4 text-xl font-bold leading-snug text-[#242B27] group-hover:text-[#263F35]">
                   {article.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
                   {article.summary}
                 </p>
               </div>

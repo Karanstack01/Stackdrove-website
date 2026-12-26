@@ -26,7 +26,7 @@ export default function SystemsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
             Systems Portfolio
@@ -34,7 +34,7 @@ export default function SystemsPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             Systems that make business operations work better.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2E8F0]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
             Explore business applications, workflow systems, management tools,
             and automation solutions engineered to improve operational
             efficiency. Every entry explains the problem solved, modules,
@@ -47,7 +47,7 @@ export default function SystemsPage() {
               <p className="font-heading text-2xl font-extrabold text-[#FFFFFF]">
                 {SYSTEMS_CATALOGUE.length}
               </p>
-              <p className="mt-1 text-xs text-[#E2E8F0]/75">
+              <p className="mt-1 text-xs text-[#E9F0E9]/75">
                 Solution Categories
               </p>
             </div>
@@ -55,19 +55,19 @@ export default function SystemsPage() {
               <p className="font-heading text-2xl font-extrabold text-white">
                 {implementedCount}
               </p>
-              <p className="mt-1 text-xs text-[#E2E8F0]/75">Implemented</p>
+              <p className="mt-1 text-xs text-[#E9F0E9]/75">Implemented</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-extrabold text-white">
                 {inDevCount}
               </p>
-              <p className="mt-1 text-xs text-[#E2E8F0]/75">In Development</p>
+              <p className="mt-1 text-xs text-[#E9F0E9]/75">In Development</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-extrabold text-white">
                 {conceptCount}
               </p>
-              <p className="mt-1 text-xs text-[#E2E8F0]/75">
+              <p className="mt-1 text-xs text-[#E9F0E9]/75">
                 Solution Concepts
               </p>
             </div>
@@ -84,7 +84,7 @@ export default function SystemsPage() {
                 <div className="mt-0.5 shrink-0">
                   <StatusBadge status={key} />
                 </div>
-                <p className="text-xs leading-relaxed text-[#475569]">
+                <p className="text-xs leading-relaxed text-[#4E5A53]">
                   {SYSTEM_STATUS_META[key].description}
                 </p>
               </div>
@@ -97,7 +97,7 @@ export default function SystemsPage() {
       <section className="ambient-light py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SystemsDirectory />
-          <p className="mt-10 text-center text-xs text-[#475569]">
+          <p className="mt-10 text-center text-xs text-[#4E5A53]">
             Note: Interface previews in the portfolio represent anonymized
             demonstration layouts showing structure, modules, and workflow logic
             — not live client records. Category counts represent portfolio

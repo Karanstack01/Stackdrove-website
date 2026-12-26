@@ -19,14 +19,14 @@ export default function PrivacyPage() {
           <h1 className="font-heading mt-3 text-3xl font-extrabold sm:text-4xl">
             Privacy & Cookie Policy
           </h1>
-          <p className="mt-3 text-sm text-[#E2E8F0]/75">
+          <p className="mt-3 text-sm text-[#E9F0E9]/75">
             Applies to the StackDrove public company website.
           </p>
         </div>
       </section>
 
       <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#475569] sm:px-6 sm:text-base lg:px-8">
+        <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#4E5A53] sm:px-6 sm:text-base lg:px-8">
           <div>
             <h2 className="font-heading text-xl font-bold text-[#242B27]">
               1. Information Collected via Inquiry Forms

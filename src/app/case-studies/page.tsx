@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return (
     <>
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
             Case Studies & Blueprints
@@ -24,12 +24,12 @@ export default function CaseStudiesPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             How connected systems solve real operational friction.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2E8F0]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
             Review representative architecture blueprints showing the shift from
             manual, disconnected workflows to structured, connected business
             systems.
           </p>
-          <div className="mt-7 flex max-w-2xl items-start gap-2.5 glass-dark rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#E2E8F0]/85">
+          <div className="mt-7 flex max-w-2xl items-start gap-2.5 glass-dark rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#E9F0E9]/85">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
             <span>
               <strong>Transparency notice:</strong> StackDrove never fabricates
@@ -42,7 +42,7 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="ambient-light py-16 sm:py-24">
+      <section className="ambient-light py-12 sm:py-16">
         <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-6 lg:px-8">
           {REFERENCE_BLUEPRINTS.map((bp) => {
             const linkedSystems = bp.linkedSystemSlugs
@@ -59,11 +59,11 @@ export default function CaseStudiesPage() {
                     <span className="font-code rounded bg-[#FFFFFF] px-2.5 py-1 text-xs font-extrabold text-[#242B27]">
                       {bp.code}
                     </span>
-                    <span className="text-xs font-semibold tracking-wider text-[#E2E8F0]/80 uppercase">
+                    <span className="text-xs font-semibold tracking-wider text-[#E9F0E9]/80 uppercase">
                       {bp.category}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3 py-1 text-[11px] font-semibold text-[#E2E8F0]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3 py-1 text-[11px] font-semibold text-[#E9F0E9]">
                     <Layers className="h-3 w-3 text-[#FFFFFF]" />
                     {bp.statusLabel}
                   </span>
@@ -73,7 +73,7 @@ export default function CaseStudiesPage() {
                   <h2 className="font-heading text-2xl font-bold text-[#242B27]">
                     {bp.title}
                   </h2>
-                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4E5A53] sm:text-base">
                     <strong className="text-[#242B27]">Scenario:</strong>{" "}
                     {bp.scenario}
                   </p>

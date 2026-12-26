@@ -63,7 +63,7 @@ export function SystemsDirectory() {
         <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
           <div className="relative lg:col-span-5">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4E5A53]"
               aria-hidden="true"
             />
             <input
@@ -72,12 +72,12 @@ export function SystemsDirectory() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search systems, modules, or problems (e.g., CRM, WhatsApp, invoices)..."
               aria-label="Search systems portfolio"
-              className="w-full rounded-xl border border-[#242B27]/15 bg-[#F5F4EC] py-2.5 pl-10 pr-4 text-sm text-[#242B27] placeholder:text-[#475569]/70 focus:border-[#263F35] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)]"
+              className="w-full rounded-xl border border-[#242B27]/15 bg-[#F5F4EC] py-2.5 pl-10 pr-4 text-sm text-[#242B27] placeholder:text-[#4E5A53]/70 focus:border-[#263F35] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)]"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 lg:col-span-7 lg:justify-end">
-            <span className="text-[11px] font-bold tracking-wider text-[#475569] uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-[#4E5A53] uppercase">
               Status:
             </span>
             {STATUS_FILTERS.map((st) => {
@@ -117,7 +117,7 @@ export function SystemsDirectory() {
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-[#242B27] text-white"
-                    : "border border-[#242B27]/12 bg-white text-[#242B27] hover:bg-[#E2E8F0]"
+                    : "border border-[#242B27]/12 bg-white text-[#242B27] hover:bg-[#E9F0E9]"
                 }`}
               >
                 <span>{category}</span>
@@ -125,7 +125,7 @@ export function SystemsDirectory() {
                   className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                     active
                       ? "bg-white/20 text-white"
-                      : "bg-[#E2E8F0] text-[#242B27]"
+                      : "bg-[#E9F0E9] text-[#242B27]"
                   }`}
                 >
                   {count}
@@ -143,7 +143,7 @@ export function SystemsDirectory() {
             {filteredSystems.length}
           </span>{" "}
           of {SYSTEMS_CATALOGUE.length} systems ·{" "}
-          <span className="text-xs text-[#475569]">
+          <span className="text-xs text-[#4E5A53]">
             Click the <strong className="text-[#242B27]">flip icon</strong> in
             any card corner to preview its interface & modules.
           </span>
@@ -165,7 +165,7 @@ export function SystemsDirectory() {
           <p className="font-heading text-lg font-bold text-[#242B27]">
             No matching systems found
           </p>
-          <p className="mt-2 text-sm text-[#475569]">
+          <p className="mt-2 text-sm text-[#4E5A53]">
             Try broadening your search term or resetting the category and status
             filters.
           </p>

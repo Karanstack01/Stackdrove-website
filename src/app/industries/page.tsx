@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
-      <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
+      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
             Target Industries
@@ -24,12 +24,12 @@ export default function IndustriesPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
             Business systems tailored to operational realities.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2E8F0]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
             StackDrove focuses on growing businesses and SMEs where manual
             coordination, spreadsheets, and disconnected tools slow down daily
             execution.
           </p>
-          <div className="mt-7 inline-flex items-start gap-2.5 glass-dark rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#E2E8F0]/85 max-w-2xl">
+          <div className="mt-5 inline-flex items-start gap-2.5 glass-dark rounded-xl px-4 py-2.5 text-xs leading-relaxed text-[#E9F0E9]/85 max-w-2xl">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
             <span>
               The sectors below represent <strong>target industries</strong> where
@@ -40,7 +40,7 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="ambient-light py-16 sm:py-24">
+      <section className="ambient-light py-10 sm:py-14">
         <div className="mx-auto max-w-7xl space-y-6 px-5 sm:px-6 lg:px-8">
           {TARGET_INDUSTRIES.map((industry) => {
             const systems = industry.relevantSystemSlugs
@@ -61,7 +61,7 @@ export default function IndustriesPage() {
                     <h2 className="font-heading mt-4 text-2xl font-bold text-[#242B27]">
                       {industry.name}
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A53]">
                       {industry.summary}
                     </p>
                   </div>

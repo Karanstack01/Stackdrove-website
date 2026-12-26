@@ -392,7 +392,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>

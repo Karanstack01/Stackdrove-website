@@ -50,21 +50,20 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie notice"
-      className="sd-panel-in glass-panel-dark fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl p-4 text-[#E2E8F0] sm:bottom-5 sm:left-5 sm:right-auto"
+      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-[0_20px_50px_-16px_rgba(36,43,39,0.28)] sm:bottom-5 sm:left-5 sm:right-auto dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.82)]"
     >
       <div className="flex items-start gap-3">
-        <ShieldCheck
-          className="mt-0.5 h-5 w-5 shrink-0 text-white"
-          aria-hidden="true"
-        />
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
+          <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+        </span>
         <div className="flex-1 text-xs leading-relaxed">
-          <p className="font-semibold text-white">Privacy & Cookie Notice</p>
-          <p className="mt-1 text-[#E2E8F0]/75">
+          <p className="font-heading font-bold text-[var(--sd-text)]">Privacy &amp; Cookie Notice</p>
+          <p className="mt-1 text-[var(--sd-muted)]">
             This website uses essential storage to remember your preferences and
             ensure secure inquiry submissions. Read our{" "}
             <Link
               href="/privacy"
-              className="underline decoration-white/50 underline-offset-2 transition-colors hover:text-white"
+              className="font-medium text-[#263F35] underline decoration-[#263F35]/40 underline-offset-2 transition-colors hover:text-[#242B27] dark:text-[#C9EF36] dark:decoration-[#C9EF36]/50"
             >
               Privacy Policy
             </Link>
@@ -74,14 +73,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="btn-sheen btn-sheen-dark rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#D7F562]"
+              className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-4 py-1.5 text-[11px] font-bold tracking-wide text-white uppercase transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => handleChoice("essential")}
-              className="rounded-full border border-white/25 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-white/15"
+              className="whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-1.5 text-[11px] font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35] dark:hover:border-[#C9EF36]"
             >
               Essential Only
             </button>
@@ -91,7 +90,7 @@ export function CookieBanner() {
           type="button"
           onClick={() => handleChoice("essential")}
           aria-label="Dismiss cookie notice"
-          className="rounded-full p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-full p-1 text-[var(--sd-muted)] transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

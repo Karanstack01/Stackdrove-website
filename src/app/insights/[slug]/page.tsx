@@ -44,7 +44,7 @@ export default async function InsightDetailPage({
         <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E2E8F0]/75 hover:text-[#FFFFFF]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9F0E9]/75 hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Insights</span>
@@ -53,7 +53,7 @@ export default async function InsightDetailPage({
             <span className="rounded bg-[#FFFFFF] px-2.5 py-1 text-[#242B27] uppercase">
               {article.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-[#E2E8F0]/75">
+            <span className="inline-flex items-center gap-1 text-[#E9F0E9]/75">
               <Clock className="h-3.5 w-3.5" />
               {article.readTime}
             </span>
@@ -61,7 +61,7 @@ export default async function InsightDetailPage({
           <h1 className="font-heading mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[42px]">
             {article.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#E2E8F0]/85 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-[#E9F0E9]/85 sm:text-lg">
             {article.summary}
           </p>
         </div>
@@ -70,7 +70,7 @@ export default async function InsightDetailPage({
       <article className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
           {/* Key Takeaways */}
-          <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-6 sm:p-7">
+          <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-6 sm:p-7">
             <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
               Key Takeaways
             </p>
@@ -94,7 +94,7 @@ export default async function InsightDetailPage({
                 <h2 className="font-heading text-2xl font-bold text-[#242B27]">
                   {section.heading}
                 </h2>
-                <div className="mt-3.5 space-y-4 text-base leading-relaxed text-[#475569]">
+                <div className="mt-3.5 space-y-4 text-base leading-relaxed text-[#4E5A53]">
                   {section.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -115,7 +115,7 @@ export default async function InsightDetailPage({
                     <Link
                       key={sys.slug}
                       href={`/systems/${sys.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#242B27] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#242B27] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#263F35]"
                     >
                       <span>{sys.shortName}</span>
                       <ArrowRight className="h-3.5 w-3.5" />

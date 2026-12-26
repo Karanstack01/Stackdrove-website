@@ -54,25 +54,33 @@ export const leadSchema = z
     leadType: z
       .enum(["business_inquiry", "discovery_call"])
       .default("business_inquiry"),
-    fullName: z.string().trim().min(2, "Please enter your full name.").max(120),
+    fullName: z
+      .string({ error: "Please enter your full name." })
+      .trim()
+      .min(2, "Please enter your full name.")
+      .max(120),
     businessEmail: z
-      .string()
+      .string({ error: "Please enter a valid business email address." })
       .trim()
       .email("Please enter a valid business email address.")
       .max(160),
     companyName: z
-      .string()
+      .string({ error: "Please enter your company name." })
       .trim()
       .min(2, "Please enter your company name.")
       .max(160),
     phoneNumber: z
-      .string()
+      .string({ error: "Please enter a valid phone number." })
       .trim()
       .min(7, "Please enter a valid phone number.")
       .max(30),
-    industry: z.string().trim().min(2, "Please select an industry.").max(120),
+    industry: z
+      .string({ error: "Please select an industry." })
+      .trim()
+      .min(2, "Please select an industry.")
+      .max(120),
     serviceRequired: z
-      .string()
+      .string({ error: "Please select a service or topic." })
       .trim()
       .min(2, "Please select a service or topic.")
       .max(140),
@@ -80,7 +88,10 @@ export const leadSchema = z
     preferredTimeSlot: z.string().trim().max(60).optional().default(""),
     timezone: z.string().trim().max(60).optional().default("IST (UTC+05:30)"),
     currentChallenge: z
-      .string()
+      .string({
+        error:
+          "Please briefly describe your challenge or goal (at least 10 characters).",
+      })
       .trim()
       .min(
         10,

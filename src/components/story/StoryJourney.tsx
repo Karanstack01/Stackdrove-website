@@ -314,7 +314,7 @@ function ChapterVisual({ index }: { index: number }) {
                       animationDelay: `${i * 60}ms`,
                     }}
                     className={`sd-bar-grow w-full rounded-[4px] ${
-                      b.accent ? "bg-[#263F35]" : "bg-[#475569]/65 dark:bg-slate-400/60"
+                      b.accent ? "bg-[#263F35]" : "bg-[#4E5A53]/65 dark:bg-[#9AA69F]/55"
                     }`}
                   />
                 </div>
@@ -467,7 +467,7 @@ export function StoryJourney() {
               <div
                 ref={progressRef}
                 style={{ transform: "scaleY(0)" }}
-                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#263F35] via-[#263F35] to-[#475569] will-change-transform"
+                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#263F35] via-[#263F35] to-[#4E5A53] will-change-transform"
               />
             </div>
 

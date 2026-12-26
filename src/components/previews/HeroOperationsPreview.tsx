@@ -430,7 +430,7 @@ export function HeroOperationsPreview({
                                 className={`w-full rounded-[4px] transition-all duration-300 ${
                                   isSel
                                     ? "bg-[#263F35]"
-                                    : "bg-[#475569]/55 group-hover:bg-[#263F35]/70 dark:bg-slate-400/50"
+                                    : "bg-[#4E5A53]/55 group-hover:bg-[#263F35]/70 dark:bg-[#9AA69F]/50"
                                 }`}
                                 style={{ height: `${bar.pct}%` }}
                               />
@@ -490,7 +490,7 @@ export function HeroOperationsPreview({
                           cy="32"
                           r="22"
                           fill="none"
-                          stroke="#475569"
+                          stroke="#4E5A53"
                           strokeOpacity="0.55"
                           strokeWidth="9"
                           strokeDasharray="36 140"
@@ -504,7 +504,7 @@ export function HeroOperationsPreview({
                           <span>Rules: {enabledRules} ON</span>
                         </li>
                         <li className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#475569]" />
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#4E5A53]" />
                           <span>Deals: {wonDealsCount} won</span>
                         </li>
                         <li className="flex items-center gap-1.5">

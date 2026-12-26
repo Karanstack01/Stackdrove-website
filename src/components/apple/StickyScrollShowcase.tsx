@@ -119,7 +119,7 @@ export function StickyScrollShowcase() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-bold tracking-[0.2em] text-[#94A3B8] uppercase">
+            <p className="font-heading text-xs font-bold tracking-[0.2em] text-[#9AA69F] uppercase">
               Our Approach · Interactive Walkthrough
             </p>
             <h2 className="font-heading text-metallic-light mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -148,7 +148,7 @@ export function StickyScrollShowcase() {
                   className={`group flex w-full flex-col rounded-2xl border p-5 text-left transition-all duration-500 ${
                     active
                       ? "glass-panel-dark border-white/30 text-white scale-[1.015]"
-                      : "border-white/8 bg-white/[0.02] text-[#94A3B8] hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
+                      : "border-white/8 bg-white/[0.02] text-[#9AA69F] hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
@@ -186,7 +186,7 @@ export function StickyScrollShowcase() {
                     <CurrentIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-[11px] font-bold tracking-[0.18em] text-[#94A3B8] uppercase">
+                    <p className="font-heading text-[11px] font-bold tracking-[0.18em] text-[#9AA69F] uppercase">
                       {current.label}
                     </p>
                     <p className="font-heading text-sm font-bold text-white">
@@ -228,7 +228,7 @@ export function StickyScrollShowcase() {
                   />
                 </div>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#94A3B8]">
+                  <span className="text-xs text-[#9AA69F]">
                     Scroll or select a step to preview the lifecycle
                   </span>
                   <Link

@@ -184,7 +184,7 @@ export default function HomePage() {
             <Link
               href="/systems"
               prefetch={true}
-              className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--sd-text)] uppercase transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+              className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--sd-text)] uppercase transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
             >
               <span>View All 12 Systems</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
