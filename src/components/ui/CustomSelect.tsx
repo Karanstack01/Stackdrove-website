@@ -78,7 +78,7 @@ export function CustomSelect({
       {open && (
         <ul
           role="listbox"
-          className="sd-panel-in no-scrollbar absolute left-0 right-0 z-50 mt-1.5 max-h-56 overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-1.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.28)]"
+          className="sd-panel-in no-scrollbar absolute left-0 right-0 z-50 mt-1.5 max-h-56 overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-1.5 shadow-[0_18px_40px_-14px_rgba(36,43,39,0.28)]"
         >
           {options.map((opt) => {
             const selected = opt === value;
@@ -92,7 +92,7 @@ export function CustomSelect({
                   }}
                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
                     selected
-                      ? "bg-[var(--sd-accent)] font-semibold text-white dark:text-[#0B1220]"
+                      ? "bg-[#263F35] font-semibold text-white"
                       : "text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
                   }`}
                 >

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Layers, RotateCw } from "lucide-react";
+import { ArrowRight, Eye, Layers, RotateCw } from "lucide-react";
 import { IconResolver } from "@/components/IconResolver";
 import { SystemPreviewMockup } from "@/components/previews/SystemPreviewMockup";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -16,34 +16,30 @@ interface SystemFlipCardProps {
 
 export function SystemFlipCard({
   system,
-  tone = "dark",
   showOrder = false,
 }: SystemFlipCardProps) {
   const [flipped, setFlipped] = useState(false);
-  const isDark = tone === "dark";
 
   return (
-    <div className="flip-perspective relative h-[455px] w-full sm:h-[445px]">
+    <div className="flip-perspective relative h-[392px] w-full sm:h-[388px]">
       {/* SINGLE FIXED FLIP ICON BUTTON — exact same spot on front & back */}
       <button
         type="button"
+        data-cursor="flip"
         onClick={() => setFlipped((prev) => !prev)}
         aria-label={
           flipped
             ? `Flip ${system.shortName} back to details`
             : `Flip ${system.shortName} to preview and architecture`
         }
-        title={flipped ? "Show Details" : "Show Architecture & Preview"}
-        className={`absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-all duration-200 ${
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           flipped
-            ? "border-[#FF8A00]/60 bg-[#FF8A00] text-[#0B1220] hover:bg-[#FFA133]"
-            : isDark
-            ? "border-white/20 bg-white/10 text-white backdrop-blur-md hover:border-[#FF8A00] hover:bg-[#FF8A00] hover:text-[#0B1220]"
-            : "border-slate-300/80 bg-white text-[#0B1220] hover:border-[#0B1220] hover:bg-[#0B1220] hover:text-[#FF8A00]"
+            ? "border-[#263F35]/50 bg-[#263F35] text-white hover:bg-[#1C3028]"
+            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
         }`}
       >
         <RotateCw
-          className={`h-4 w-4 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             flipped ? "rotate-180" : "rotate-0"
           }`}
           aria-hidden="true"
@@ -51,127 +47,73 @@ export function SystemFlipCard({
       </button>
 
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
-        {/* FRONT FACE — Header & Business Details */}
+        {/* FRONT FACE — Compact, high-contrast theme-matched card */}
         <article
-          className={`flip-face absolute inset-0 flex flex-col rounded-3xl p-6 ${
-            isDark
-              ? "glass-dark hover:border-[#FF8A00]/40"
-              : "glass-light hover:border-[#9A4E00]/40"
-          }`}
+          className="flip-face glass-light glass-light-hover absolute inset-0 flex flex-col overflow-hidden rounded-3xl p-5"
           aria-hidden={flipped}
         >
-          {/* Right padding clears the single fixed flip icon */}
-          <div className="flex flex-wrap items-center gap-2 pr-12">
-            <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                isDark
-                  ? "bg-[#FF8A00]/20 text-[#FF8A00] ring-1 ring-[#FF8A00]/30"
-                  : "bg-[#9A4E00]/10 text-[#9A4E00] ring-1 ring-[#9A4E00]/20"
-              }`}
-            >
+          <div className="flex shrink-0 items-center gap-2.5 pr-10">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] shadow-xs">
               <IconResolver name={system.iconKey} className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <p
-                className={`truncate text-[11px] font-bold tracking-wider uppercase ${
-                  isDark ? "text-[#FF8A00]" : "text-[#9A4E00]"
-                }`}
-              >
+              <p className="truncate text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase">
                 {system.category}
               </p>
               <div className="mt-1">
-                <StatusBadge
-                  status={system.status}
-                  tone={isDark ? "dark" : "light"}
-                />
+                <StatusBadge status={system.status} />
               </div>
             </div>
           </div>
 
-          <h3
-            className={`font-heading mt-5 text-xl font-bold leading-snug ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
+          <h3 className="font-heading mt-4 shrink-0 line-clamp-2 text-[17px] font-bold leading-snug text-[var(--sd-text)]">
             {showOrder && (
-              <span
-                className={`mr-1.5 text-xs font-semibold ${
-                  isDark ? "text-slate-400" : "text-slate-500"
-                }`}
-              >
+              <span className="mr-1.5 text-xs font-semibold text-[var(--sd-muted)]">
                 {system.order}.
               </span>
             )}
             {system.name}
           </h3>
 
-          <p
-            className={`mt-2.5 text-sm leading-relaxed ${
-              isDark ? "text-slate-300" : "text-slate-600"
-            }`}
-          >
+          <p className="mt-2 line-clamp-2 shrink-0 text-[13.5px] font-normal leading-relaxed text-[var(--sd-muted)]">
             {system.shortDescription}
           </p>
 
-          <div
-            className={`mt-4 rounded-2xl border p-3.5 ${
-              isDark
-                ? "border-white/10 bg-slate-950/40"
-                : "border-slate-200/80 bg-slate-50"
-            }`}
-          >
-            <p
-              className={`text-[11px] font-bold tracking-wider uppercase ${
-                isDark ? "text-[#FF8A00]" : "text-[#9A4E00]"
-              }`}
-            >
+          <div className="mt-3.5 shrink-0 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3.5 py-2.5">
+            <p className="text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase">
               Problem Solved
             </p>
-            <p
-              className={`mt-1 line-clamp-2 text-xs leading-relaxed ${
-                isDark ? "text-slate-200" : "text-slate-700"
-              }`}
-            >
+            <p className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-[var(--sd-text)]">
               {system.challengePoints[0]}
             </p>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {system.coreModules.slice(0, 3).map((mod) => (
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
+            {system.coreModules.slice(0, 2).map((mod) => (
               <span
                 key={mod}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-                  isDark
-                    ? "border-white/12 bg-white/[0.06] text-slate-200"
-                    : "border-slate-200 bg-white text-slate-700"
-                }`}
+                className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
               >
                 {mod}
               </span>
             ))}
+            {system.coreModules.length > 2 && (
+              <span className="whitespace-nowrap rounded-full border border-transparent bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+                +{system.coreModules.length - 2} more
+              </span>
+            )}
           </div>
 
-          <div
-            className={`mt-auto flex items-center justify-between gap-3 border-t pt-4 ${
-              isDark ? "border-white/10" : "border-slate-200/80"
-            }`}
-          >
-            <span
-              className={`text-[11px] font-medium ${
-                isDark ? "text-slate-400" : "text-slate-500"
-              }`}
-            >
-              Tap flip icon for preview
+          <div className="mt-auto flex shrink-0 items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--sd-muted)]">
+              <Eye className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden="true" />
+              <span>Flip for snapshot</span>
             </span>
             <Link
               href={`/systems/${system.slug}`}
               prefetch={true}
               tabIndex={flipped ? -1 : 0}
-              className={`inline-flex items-center gap-1 text-xs font-bold transition-colors ${
-                isDark
-                  ? "text-[#FF8A00] hover:text-white"
-                  : "text-[#9A4E00] hover:text-slate-900"
-              }`}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#263F35] transition-colors hover:text-[var(--sd-text)] dark:text-[#C9EF36]"
             >
               <span>View Details</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,49 +121,49 @@ export function SystemFlipCard({
           </div>
         </article>
 
-        {/* BACK FACE — Architecture & Live Interface Preview */}
+        {/* BACK FACE — Concise, readable snapshot with clear CTA */}
         <article
-          className="flip-face flip-face-back glass-panel-dark absolute inset-0 flex flex-col rounded-3xl p-5"
+          className="flip-face flip-face-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-[#263F35]/25 bg-[var(--sd-surface)] p-5 text-[var(--sd-text)] shadow-[0_4px_12px_rgba(36,43,39,0.06),0_18px_38px_-18px_rgba(38,63,53,0.2)] dark:border-[#C9EF36]/30 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)]"
           aria-hidden={!flipped}
         >
-          {/* Right padding clears the single fixed flip icon */}
-          <div className="pb-3 pr-12">
-            <p className="font-heading flex items-center gap-1.5 text-[11px] font-bold tracking-[0.16em] text-[#FF8A00] uppercase">
+          <div className="shrink-0 pb-2.5 pr-10">
+            <p className="font-heading flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">Architecture & Preview</span>
+              <span className="truncate">Architecture Snapshot</span>
             </p>
-            <h4 className="font-heading truncate text-sm font-bold text-white">
+            <h4 className="font-heading mt-0.5 truncate text-[15px] font-bold text-[var(--sd-text)]">
               {system.shortName}
             </h4>
           </div>
 
-          <div className="overflow-hidden rounded-xl">
+          <div className="shrink-0 overflow-hidden rounded-xl">
             <SystemPreviewMockup
               previewType={system.previewType}
               variant="compact"
             />
           </div>
 
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
-            {system.coreModules.slice(0, 4).map((mod) => (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {system.coreModules.slice(0, 3).map((mod) => (
               <span
                 key={mod}
-                className="rounded-md border border-white/12 bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#FFE0B8]"
+                className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
               >
                 {mod}
               </span>
             ))}
           </div>
 
-          <div className="mt-auto pt-3.5">
+          <div className="mt-auto shrink-0 border-t border-[var(--sd-border)] pt-3">
             <Link
               href={`/systems/${system.slug}`}
               prefetch={true}
               tabIndex={flipped ? 0 : -1}
-              className="btn-sheen inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#FF8A00] px-4 py-2.5 text-xs font-extrabold tracking-wide text-[#0B1220] uppercase transition-colors hover:bg-[#FFA133]"
+              className="btn-sheen inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_-8px_rgba(38,63,53,0.5)] transition-colors duration-150 hover:bg-[#1C3028]"
             >
-              <span>Open Full Architecture</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>View Full System</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </article>

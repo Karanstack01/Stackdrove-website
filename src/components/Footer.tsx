@@ -1,155 +1,146 @@
 import Link from "next/link";
-import { ArrowUpRight, Globe, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
-import { LayeredGeometry } from "@/components/LayeredGeometry";
-import { ALL_FOOTER_LINKS, SITE_CONFIG } from "@/lib/site-config";
+import { FooterUtilityControls } from "@/components/footer/FooterInteractive";
+import { FooterPipelineShowcase } from "@/components/footer/FooterPipelineShowcase";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+const FOOTER_COLUMNS = [
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Custom Systems", href: "/solutions/custom-business-systems" },
+      { label: "Workflow Automation", href: "/solutions/workflow-automation" },
+      { label: "System Integration", href: "/solutions/system-integration" },
+      { label: "SaaS Development", href: "/solutions/saas-development" },
+    ],
+  },
+  {
+    heading: "Systems",
+    links: [
+      { label: "All 12 Systems", href: "/systems" },
+      { label: "CRM & Pipeline", href: "/systems/crm" },
+      { label: "HRMS & People", href: "/systems/hrms" },
+      { label: "MIS & DME Data", href: "/dme" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "How It Works", href: "/how-we-work" },
+      { label: "Industries", href: "/industries" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "About & Contact", href: "/contact" },
+    ],
+  },
+] as const;
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#FF8A00]/18 bg-[#0B1220] text-[#F1F5F9]">
-      <LayeredGeometry
-        variant="section"
-        className="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 text-white opacity-45"
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <footer className="relative overflow-hidden border-t border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)]">
+      <div className="mx-auto max-w-7xl px-5 pb-6 pt-7 sm:px-6 lg:px-8">
+        {/* 1. Slim Operations Conveyor Animation */}
+        <FooterPipelineShowcase />
+
+        {/* 2. Balanced Compact Footer Grid */}
+        <div className="mt-7 grid gap-8 border-t border-[var(--sd-border)] pt-7 lg:grid-cols-12 lg:items-start">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link
               href="/"
               className="inline-block transition-transform duration-200 hover:scale-[1.015]"
-              aria-label="StackDrove Home"
+              aria-label="Stackdrove Home"
             >
-              <BrandLogo variant="light" />
+              <BrandLogo variant="dark" className="sd-logo-for-light h-8 sm:h-9" />
+              <BrandLogo variant="light" className="sd-logo-for-dark h-8 sm:h-9" />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
-              {SITE_CONFIG.category}. We help growing businesses eliminate
-              operational inefficiencies, connect workflows, and build scalable
-              operational infrastructure.
+            <p className="mt-2.5 max-w-md text-[13px] leading-relaxed text-[var(--sd-muted)]">
+              {SITE_CONFIG.category}. Structured workflows, clean data, and
+              scalable operational systems for growing businesses.
             </p>
-            <div className="mt-6 space-y-2.5 text-sm text-[#FFE0B8]">
-              <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                <span>{SITE_CONFIG.location}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {SITE_CONFIG.email}
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                <a
-                  href={SITE_CONFIG.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  {SITE_CONFIG.domain}
-                </a>
-              </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--sd-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+                {SITE_CONFIG.location}
+              </span>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--sd-text)] transition-colors hover:text-[#263F35] dark:hover:text-[#C9EF36]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+                {SITE_CONFIG.email}
+              </a>
             </div>
+            <FooterUtilityControls />
           </div>
 
-          {/* Link Columns */}
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8 lg:pl-10">
-            <div>
-              <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-white uppercase">
-                Company
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {ALL_FOOTER_LINKS.company.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[#94A3B8] transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-white uppercase">
-                Solutions
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {ALL_FOOTER_LINKS.solutions.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[#94A3B8] transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-white uppercase">
-                Connect
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {ALL_FOOTER_LINKS.connect.map((link) => (
-                  <li key={link.href}>
-                    {"external" in link && link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm text-[#94A3B8] transition-colors hover:text-white"
-                      >
-                        <span>{link.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ) : (
+          {/* Clean 3-Column Balanced Links */}
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:col-span-5">
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.heading}>
+                <h3 className="font-heading text-[11px] font-bold tracking-[0.14em] text-[var(--sd-text)] uppercase">
+                  {col.heading}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {col.links.map((link) => (
+                    <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-[#94A3B8] transition-colors hover:text-white"
+                        className="text-[13px] text-[var(--sd-muted)] transition-colors hover:text-[var(--sd-text)]"
                       >
                         {link.label}
                       </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="glass-dark glass-dark-hover mt-6 rounded-2xl p-4">
-                <p className="text-xs font-semibold text-white">
-                  Free 30-Min Discovery Call
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
-                  Review your current operational workflows and identify high-impact improvements.
-                </p>
-                <DiscoveryCallTrigger
-                  sourceLabel="Footer — Discovery Call"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FF8A00] hover:text-white hover:underline"
-                >
-                  <span>Schedule now</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </DiscoveryCallTrigger>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            ))}
+          </div>
+
+          {/* Right Action Column */}
+          <div className="flex flex-col items-start lg:col-span-3 lg:items-end">
+            <h3 className="font-heading text-[11px] font-bold tracking-[0.14em] text-[var(--sd-text)] uppercase">
+              Start Here
+            </h3>
+            <DiscoveryCallTrigger
+              sourceLabel="Footer — Discuss Your System"
+              className="btn-sheen focus-royal mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_-8px_rgba(38,63,53,0.45)] transition-colors hover:bg-[#1C3028]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+              <span>{SITE_CONFIG.shortCtaLabel}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </DiscoveryCallTrigger>
+            <div className="mt-3 flex items-center gap-3 text-xs text-[var(--sd-muted)]">
+              <Link href="/about" className="hover:text-[var(--sd-text)]">
+                About
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/insights" className="hover:text-[var(--sd-text)]">
+                Insights
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/privacy" className="hover:text-[var(--sd-text)]">
+                Privacy
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#94A3B8]">
-            © 2026 {SITE_CONFIG.company}. Founded by{" "}
-            {SITE_CONFIG.founder}. All rights reserved.
-          </p>
-          <p className="font-heading text-[11px] font-semibold tracking-[0.2em] text-[#94A3B8] uppercase">
-            {SITE_CONFIG.brandStatement}
-          </p>
+        {/* 3. Slim Bottom Bar */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-[var(--sd-border)] pt-4 text-[11.5px] text-[var(--sd-muted)] sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span>
+              © 2026 {SITE_CONFIG.company}. {SITE_CONFIG.brandStatement}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263F35]/20 bg-[#E9F0E9] px-2 py-0.5 text-[10.5px] font-semibold text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#263F35] sd-pulse dark:bg-[#C9EF36]" aria-hidden="true" />
+              Open for inquiries
+            </span>
+          </div>
+          <span>
+            {SITE_CONFIG.tagline} · Founded by {SITE_CONFIG.founder}
+          </span>
         </div>
       </div>
     </footer>

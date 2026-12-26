@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             Privacy & Cookie Policy
           </h1>
           <p className="mt-3 text-sm text-[#E2E8F0]/75">
-            Applies to the StackDrove public company website ({SITE_CONFIG.domain}).
+            Applies to the StackDrove public company website.
           </p>
         </div>
       </section>
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#475569] sm:px-6 sm:text-base lg:px-8">
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#0B1220]">
+            <h2 className="font-heading text-xl font-bold text-[#242B27]">
               1. Information Collected via Inquiry Forms
             </h2>
             <p className="mt-2.5">
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#0B1220]">
+            <h2 className="font-heading text-xl font-bold text-[#242B27]">
               2. Independence from Client SaaS Systems
             </h2>
             <p className="mt-2.5">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#0B1220]">
+            <h2 className="font-heading text-xl font-bold text-[#242B27]">
               3. Cookies & Local Storage
             </h2>
             <p className="mt-2.5">
@@ -59,14 +59,14 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#0B1220]">
+            <h2 className="font-heading text-xl font-bold text-[#242B27]">
               4. Contact Regarding Privacy
             </h2>
             <p className="mt-2.5">
               To request correction or deletion of an inquiry you submitted, email{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-semibold text-[#9A4E00] underline underline-offset-2"
+                className="font-semibold text-[#263F35] underline underline-offset-2"
               >
                 {SITE_CONFIG.email}
               </a>

@@ -35,27 +35,27 @@ export default function InsightsPage() {
             <Link
               key={article.slug}
               href={`/insights/${article.slug}`}
-              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#9A4E00]/45 hover:shadow-md"
+              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#263F35]/45 hover:shadow-md"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2E8F0] px-3 py-1 text-[11px] font-semibold text-[#0B1220]">
-                    <BookOpen className="h-3.5 w-3.5 text-[#9A4E00]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2E8F0] px-3 py-1 text-[11px] font-semibold text-[#242B27]">
+                    <BookOpen className="h-3.5 w-3.5 text-[#263F35]" />
                     {article.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#9A4E00]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#263F35]">
                     <Clock className="h-3.5 w-3.5" />
                     {article.readTime}
                   </span>
                 </div>
-                <h2 className="font-heading mt-4 text-xl font-bold leading-snug text-[#0B1220] group-hover:text-[#9A4E00]">
+                <h2 className="font-heading mt-4 text-xl font-bold leading-snug text-[#242B27] group-hover:text-[#263F35]">
                   {article.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                   {article.summary}
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-1.5 border-t border-[#0B1220]/10 pt-4 text-xs font-bold tracking-wider text-[#9A4E00] uppercase group-hover:text-[#0B1220]">
+              <div className="mt-6 flex items-center gap-1.5 border-t border-[#242B27]/10 pt-4 text-xs font-bold tracking-wider text-[#263F35] uppercase group-hover:text-[#242B27]">
                 <span>Read Article</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>

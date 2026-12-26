@@ -8,11 +8,11 @@ import {
   Info,
   ShieldCheck,
 } from "lucide-react";
+import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
 import { SystemPreviewMockup } from "@/components/previews/SystemPreviewMockup";
 import { StatusBadge } from "@/components/StatusBadge";
 import { DME_CAPABILITIES, DME_CHALLENGES } from "@/data/company";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "DME — Data Management Executive",
@@ -83,18 +83,17 @@ export default function DmePage() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={SITE_CONFIG.discoveryCallUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sheen btn-sheen-dark focus-orange inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0B1220] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFE0B8]"
+              <DiscoveryCallTrigger
+                defaultService="Data Management Executive (DME)"
+                sourceLabel="DME Page — Consultation"
+                className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
               >
                 <span>Book a DME Consultation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </DiscoveryCallTrigger>
               <Link
                 href="/systems/mis-dashboard"
-                className="focus-orange inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
+                className="focus-royal inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
               >
                 <span>See MIS Dashboard</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -109,13 +108,13 @@ export default function DmePage() {
       </section>
 
       {/* 2 & 3. WHY BUSINESSES NEED IT + COMMON CHALLENGES */}
-      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-24">
+      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
               Why It Matters
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+            <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
               Automation and dashboards are only as reliable as your data.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#475569]">
@@ -130,17 +129,17 @@ export default function DmePage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#0B1220]/12 bg-[#E2E8F0] p-7 lg:col-span-6">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+          <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-7 lg:col-span-6">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
               Common Data Challenges
             </p>
             <ul className="mt-5 space-y-3">
               {DME_CHALLENGES.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-lg bg-white p-3.5 text-sm font-medium text-[#0B1220]"
+                  className="flex items-start gap-3 rounded-lg bg-white p-3.5 text-sm font-medium text-[#242B27]"
                 >
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#9A4E00]" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -150,13 +149,13 @@ export default function DmePage() {
       </section>
 
       {/* 4. DME CAPABILITIES */}
-      <section className="border-b border-[#0B1220]/10 ambient-light py-16 sm:py-24">
+      <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
               Core Capabilities
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+            <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
               Six pillars of structured data operations
             </h2>
           </div>
@@ -167,8 +166,8 @@ export default function DmePage() {
                 key={cap.title}
                 className="glass-light glass-light-hover rounded-2xl p-6"
               >
-                <CheckCircle2 className="h-5 w-5 text-[#9A4E00]" />
-                <h3 className="font-heading mt-4 text-lg font-bold text-[#0B1220]">
+                <CheckCircle2 className="h-5 w-5 text-[#263F35]" />
+                <h3 className="font-heading mt-4 text-lg font-bold text-[#242B27]">
                   {cap.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -181,12 +180,12 @@ export default function DmePage() {
       </section>
 
       {/* 5. DATA MANAGEMENT WORKFLOWS */}
-      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-24">
+      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
             Workflow Blueprint
           </p>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
             From raw inputs to reliable reporting
           </h2>
 
@@ -194,12 +193,12 @@ export default function DmePage() {
             {DME_WORKFLOW.map((step) => (
               <div
                 key={step.num}
-                className="rounded-xl border border-[#0B1220]/12 bg-[#F1F5F9] p-5"
+                className="rounded-xl border border-[#242B27]/12 bg-[#F5F4EC] p-5"
               >
-                <span className="font-heading inline-flex h-8 w-10 items-center justify-center rounded bg-[#0B1220] text-xs font-bold text-[#FFFFFF]">
+                <span className="font-heading inline-flex h-8 w-10 items-center justify-center rounded bg-[#242B27] text-xs font-bold text-[#FFFFFF]">
                   {step.num}
                 </span>
-                <h3 className="font-heading mt-4 text-base font-bold text-[#0B1220]">
+                <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -215,11 +214,11 @@ export default function DmePage() {
       <section className="ambient-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="glass-light rounded-2xl p-8">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
               <ShieldCheck className="h-4 w-4" />
               <span>Reporting & Visibility</span>
             </div>
-            <h2 className="font-heading mt-3 text-2xl font-bold text-[#0B1220]">
+            <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27]">
               Built to feed MIS & executive reviews
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569]">
@@ -229,14 +228,14 @@ export default function DmePage() {
             </p>
             <Link
               href="/systems/dme"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1220] hover:text-[#9A4E00]"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#242B27] hover:text-[#263F35]"
             >
               <span>View DME technical portfolio card</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-[#0B1220] bg-[#0B1220] p-8 text-white">
+          <div className="rounded-xl border border-[#242B27] bg-[#242B27] p-8 text-white">
             <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
               Ideal For
             </p>

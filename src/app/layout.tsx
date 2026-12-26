@@ -1,19 +1,21 @@
-import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
 import { CookieBanner } from "@/components/CookieBanner";
 import { DiscoveryCallProvider } from "@/components/DiscoveryCallProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RouteTransition } from "@/components/RouteTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { CursorAura } from "@/components/ui/CursorAura";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -24,6 +26,18 @@ const inter = Inter({
   display: "swap",
 });
 
+const ogImageUrl = `${SITE_CONFIG.websiteUrl}/opengraph-image`;
+const isHttpsSite = SITE_CONFIG.websiteUrl.startsWith("https://");
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F4EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#141916" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.websiteUrl),
   title: {
@@ -31,6 +45,22 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.company}`,
   },
   description: SITE_CONFIG.primaryPositioning,
+  applicationName: SITE_CONFIG.company,
+  icons: {
+    icon: [
+      { url: "/favicons/stackdrove-favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicons/stackdrove-favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicons/stackdrove-favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicons/stackdrove-favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicons/stackdrove-favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicons/stackdrove-favicon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicons/stackdrove-favicon-32.png"],
+    apple: [
+      { url: "/favicons/stackdrove-favicon-180.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   keywords: [
     "Business Systems Engineering",
     "Business Process Automation",
@@ -46,13 +76,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE_CONFIG.founder }],
   creator: SITE_CONFIG.company,
+  publisher: SITE_CONFIG.company,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_CONFIG.websiteUrl,
+    url: "/",
     siteName: SITE_CONFIG.company,
     title: `${SITE_CONFIG.company} — ${SITE_CONFIG.brandStatement}`,
     description: SITE_CONFIG.primaryPositioning,
@@ -61,6 +92,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: `${SITE_CONFIG.company} — ${SITE_CONFIG.brandStatement}`,
       },
     ],
@@ -69,7 +101,21 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.company} — ${SITE_CONFIG.brandStatement}`,
     description: SITE_CONFIG.primaryPositioning,
-    images: ["/twitter-image"],
+    images: [
+      {
+        url: "/twitter-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.company} — ${SITE_CONFIG.brandStatement}`,
+      },
+    ],
+  },
+  other: {
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:type": "image/png",
+    "twitter:image:alt": `${SITE_CONFIG.company} — ${SITE_CONFIG.brandStatement}`,
+    ...(isHttpsSite ? { "og:image:secure_url": ogImageUrl } : {}),
   },
   robots: {
     index: true,
@@ -107,7 +153,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${montserrat.variable} ${inter.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -122,8 +168,11 @@ export default function RootLayout({
         <ThemeProvider>
           <DiscoveryCallProvider>
             <ScrollProgress />
+            <CursorAura />
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex flex-1 flex-col">
+              <RouteTransition>{children}</RouteTransition>
+            </main>
             <Footer />
             <CookieBanner />
             <BackToTop />

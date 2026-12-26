@@ -20,6 +20,19 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    service: "StackDrove Inquiries API",
+    schemaVersion: "2.0",
+    storageConfigured: {
+      googleSheet: Boolean(process.env.GOOGLE_SHEET_WEBHOOK_URL),
+      sharedSecret: Boolean(process.env.GOOGLE_SHEET_SHARED_SECRET),
+      emailFallback: Boolean(process.env.RESEND_API_KEY),
+    },
+  });
+}
+
 export async function POST(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for") ?? "unknown";
   const ip = forwarded.split(",")[0]?.trim() || "unknown";
@@ -77,6 +90,7 @@ export async function POST(request: Request) {
   const sheetRow = toGoogleSheetRow(parsed.data, referenceId);
 
   let savedToGoogleSheet = false;
+  let sheetEngine: string | null = null;
   let sheetError: string | null = null;
   let forwardedToEmail = false;
 
@@ -98,7 +112,7 @@ export async function POST(request: Request) {
         signal: controller.signal,
         body: JSON.stringify({
           secret: sheetSharedSecret,
-          schemaVersion: "1.0",
+          schemaVersion: "2.0",
           columns: SHEET_COLUMNS,
           data: sheetRow,
         }),
@@ -110,6 +124,7 @@ export async function POST(request: Request) {
         try {
           const json = JSON.parse(text);
           savedToGoogleSheet = json.ok === true;
+          sheetEngine = typeof json.engine === "string" ? json.engine : null;
           if (!savedToGoogleSheet) {
             sheetError = json.error || "Apps Script returned ok:false";
           }
@@ -209,6 +224,7 @@ export async function POST(request: Request) {
       leadType: parsed.data.leadType,
       storage: {
         googleSheet: savedToGoogleSheet,
+        sheetEngine,
         email: forwardedToEmail,
         mode: storageMode,
       },

@@ -11,11 +11,11 @@ import {
 } from "react";
 import {
   AlertCircle,
-  ArrowUpRight,
   Calendar,
   CheckCircle2,
   Clock,
   Loader2,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { CalendarPicker } from "@/components/ui/CalendarPicker";
@@ -179,11 +179,21 @@ export function DiscoveryCallProvider({
   };
 
   const inputClass = (name: string) =>
-    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)] transition-colors ${
+    `w-full rounded-xl border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-all duration-150 ${
       fieldErrors[name]
-        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600"
-        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[var(--sd-accent)] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[var(--sd-accent)]/15"
+        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
+        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
     }`;
+
+  // Live completion tracking for architectural progress indicator
+  const completedSteps = [
+    Boolean(form.preferredDate),
+    Boolean(form.preferredTimeSlot),
+    Boolean(form.fullName.trim() && form.businessEmail.trim() && form.companyName.trim() && form.phoneNumber.trim() && form.industry),
+    Boolean(form.currentChallenge.trim() && form.consent),
+  ];
+  const doneCount = completedSteps.filter(Boolean).length;
+  const progressPct = Math.round((doneCount / completedSteps.length) * 100);
 
   return (
     <DiscoveryCallContext.Provider
@@ -201,18 +211,18 @@ export function DiscoveryCallProvider({
           {/* Backdrop */}
           <div
             onClick={closeDiscoveryModal}
-            className="absolute inset-0 bg-[#060B14]/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#141916]/65 backdrop-blur-sm"
             aria-hidden="true"
           />
 
-          {/* Wide 2-column executive modal — zero visible scrollbar */}
-          <div className="sd-modal-in no-scrollbar relative max-h-[94svh] w-full max-w-[920px] overflow-y-auto rounded-[28px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_36px_90px_-24px_rgba(14,107,168,0.28)]">
+          {/* Compact 2-column executive modal — fits cleanly inside 720p+ viewports */}
+          <div className="sd-modal-in no-scrollbar relative max-h-[92svh] w-full max-w-[880px] overflow-y-auto rounded-[24px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_80px_-22px_rgba(36,43,39,0.34)]">
             {/* Floating Close Button */}
             <button
               type="button"
               onClick={closeDiscoveryModal}
               aria-label="Close booking dialog"
-              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-muted)] transition-colors hover:border-[var(--sd-accent)] hover:text-[var(--sd-text)]"
+              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-muted)] transition-colors hover:border-[#263F35] hover:text-[var(--sd-text)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -235,21 +245,12 @@ export function DiscoveryCallProvider({
                   </span>
                 </div>
                 <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                  <a
-                    href={SITE_CONFIG.discoveryCallUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sheen inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--sd-accent)] px-6 py-2.5 text-xs font-bold text-white hover:bg-[var(--sd-accent-hover)]"
-                  >
-                    <span>Open Calendar Link</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
                   <button
                     type="button"
                     onClick={closeDiscoveryModal}
-                    className="rounded-full border border-[var(--sd-border-strong)] px-6 py-2.5 text-xs font-semibold text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
+                    className="btn-sheen rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1C3028]"
                   >
-                    Back to Website
+                    Done — Back to Website
                   </button>
                 </div>
               </div>
@@ -272,28 +273,29 @@ export function DiscoveryCallProvider({
                   />
                 </div>
 
-                {/* LEFT PANEL (30% Secondary Canvas): Real Calendar + Time Slots */}
-                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)] p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sd-secondary)] text-white">
-                      <Calendar className="h-5 w-5" aria-hidden="true" />
+                {/* LEFT PANEL (Pale Sage / Graphite): Compact Calendar + Time Slots */}
+                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)] p-4 sm:p-5 lg:col-span-5 lg:border-b-0 lg:border-r">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#263F35] text-[#C9EF36] shadow-[0_6px_16px_-6px_rgba(38,63,53,0.5)]">
+                      <Calendar className="h-4.5 w-4.5" aria-hidden="true" />
                     </span>
                     <div>
                       <h2
                         id="discovery-modal-title"
-                        className="font-heading text-lg font-extrabold leading-tight text-[var(--sd-text)]"
+                        className="font-heading text-base font-bold leading-tight text-[var(--sd-text)]"
                       >
                         Book a Discovery Call
                       </h2>
-                      <p className="text-[11px] font-medium text-[var(--sd-muted)]">
-                        Free 30-min walkthrough · Few slots open weekly
+                      <p className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sd-muted)]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#263F35] sd-pulse dark:bg-[#C9EF36]" aria-hidden="true" />
+                        Free 30-min walkthrough · IST
                       </p>
                     </div>
                   </div>
 
                   {/* Real Interactive Calendar Picker */}
-                  <div className="mt-5">
-                    <p className="mb-1.5 text-[11px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
+                  <div className="mt-3.5">
+                    <p className="mb-1 text-[10.5px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
                       Select Date *
                     </p>
                     <CalendarPicker
@@ -309,8 +311,8 @@ export function DiscoveryCallProvider({
                   </div>
 
                   {/* Interactive Time Slot Chips */}
-                  <div className="mt-4">
-                    <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
+                  <div className="mt-3.5">
+                    <p className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-bold tracking-wider text-[var(--sd-muted)] uppercase">
                       <Clock className="h-3 w-3" aria-hidden="true" />
                       <span>Time Slot (IST) *</span>
                     </p>
@@ -322,10 +324,10 @@ export function DiscoveryCallProvider({
                             key={slot}
                             type="button"
                             onClick={() => update("preferredTimeSlot", slot)}
-                            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-150 ${
+                            className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-all duration-150 ${
                               active
-                                ? "border-[var(--sd-accent)] bg-[var(--sd-accent)] text-white dark:text-[#0B1220] shadow-xs"
-                                : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[var(--sd-accent)]"
+                                ? "border-[#263F35] bg-[#263F35] text-white shadow-[0_6px_14px_-6px_rgba(38,63,53,0.5)] dark:border-[#C9EF36] dark:bg-[#C9EF36] dark:text-[#141916]"
+                                : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:text-[#263F35] dark:hover:border-[#C9EF36] dark:hover:text-[#C9EF36]"
                             }`}
                           >
                             {slot}
@@ -341,29 +343,38 @@ export function DiscoveryCallProvider({
                   </div>
                 </div>
 
-                {/* RIGHT PANEL (60% Primary Canvas): Details + Custom Dropdowns */}
-                <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:pr-14">
-                  <div className="space-y-3.5">
+                {/* RIGHT PANEL: Compact Progress Header + Details + Custom Dropdowns */}
+                <div className="flex flex-col justify-between p-4 sm:p-5 lg:col-span-7 lg:pr-12">
+                  <div className="space-y-2.5">
                     <div className="pr-8">
-                      <p className="font-heading text-xs font-bold tracking-[0.14em] text-[var(--sd-accent)] uppercase">
-                        Your Details
-                      </p>
-                      <p className="mt-0.5 text-xs text-[var(--sd-muted)]">
-                        Share a quick overview so we come prepared.
-                      </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+                          Your Details
+                        </p>
+                        <span className="inline-flex items-center gap-1.5 font-code text-[11px] font-semibold text-[var(--sd-muted)]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+                          {doneCount === 4 ? "Ready" : `${progressPct}%`}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--sd-surface-2)]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-all duration-300 ease-out"
+                          style={{ width: `${Math.max(12, progressPct)}%` }}
+                        />
+                      </div>
                     </div>
 
                     {serverError && (
                       <div
                         role="alert"
-                        className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 p-2.5 text-xs text-red-800"
+                        className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 p-2 text-xs text-red-800"
                       >
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>{serverError}</span>
                       </div>
                     )}
 
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="grid gap-2.5 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="dc-fullName"
@@ -497,7 +508,7 @@ export function DiscoveryCallProvider({
                       </label>
                       <textarea
                         id="dc-challenge"
-                        rows={3}
+                        rows={2}
                         value={form.currentChallenge}
                         onChange={(e) =>
                           update("currentChallenge", e.target.value)
@@ -541,34 +552,29 @@ export function DiscoveryCallProvider({
                     </div>
                   </div>
 
-                  {/* Submit Footer */}
-                  <div className="mt-5 flex flex-col gap-2.5 border-t border-[var(--sd-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  {/* Submit Footer — built-in confirmation, no external redirects */}
+                  <div className="mt-3.5 flex flex-col gap-2.5 border-t border-[var(--sd-border)] pt-3 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sd-accent)] px-6 py-3 text-xs font-bold tracking-wide text-white uppercase shadow-sm transition-colors hover:bg-[var(--sd-accent-hover)] disabled:opacity-70"
+                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold tracking-wide text-white uppercase shadow-[0_8px_20px_-8px_rgba(38,63,53,0.5)] transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
                     >
                       {submitting ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Booking...</span>
+                          <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+                          <span>Confirming...</span>
                         </>
                       ) : (
                         <>
-                          <Calendar className="h-4 w-4" />
+                          <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>Confirm Discovery Call</span>
                         </>
                       )}
                     </button>
-                    <a
-                      href={SITE_CONFIG.discoveryCallUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[var(--sd-muted)] transition-colors hover:text-[var(--sd-accent)]"
-                    >
-                      <span>Direct booking link</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    <p className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-[var(--sd-muted)]">
+                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+                      <span>Saved securely · 1-day reply</span>
+                    </p>
                   </div>
                 </div>
               </form>

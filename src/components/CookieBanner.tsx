@@ -74,7 +74,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="btn-sheen btn-sheen-dark rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#0B1220] uppercase transition-colors hover:bg-[#FFE0B8]"
+              className="btn-sheen btn-sheen-dark rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#D7F562]"
             >
               Accept
             </button>

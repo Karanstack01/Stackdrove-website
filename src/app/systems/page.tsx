@@ -76,7 +76,7 @@ export default function SystemsPage() {
       </section>
 
       {/* Transparency Legend */}
-      <section className="border-b border-[#0B1220]/10 bg-white py-6">
+      <section className="border-b border-[#242B27]/10 bg-white py-6">
         <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-6 md:grid-cols-3 lg:px-8">
           {(["implemented", "in_development", "solution_concept"] as const).map(
             (key) => (

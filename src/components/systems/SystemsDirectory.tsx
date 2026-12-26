@@ -72,7 +72,7 @@ export function SystemsDirectory() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search systems, modules, or problems (e.g., CRM, WhatsApp, invoices)..."
               aria-label="Search systems portfolio"
-              className="w-full rounded-xl border border-[#0B1220]/15 bg-[#F1F5F9] py-2.5 pl-10 pr-4 text-sm text-[#0B1220] placeholder:text-[#475569]/70 focus:border-[#9A4E00] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)]"
+              className="w-full rounded-xl border border-[#242B27]/15 bg-[#F5F4EC] py-2.5 pl-10 pr-4 text-sm text-[#242B27] placeholder:text-[#475569]/70 focus:border-[#263F35] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)]"
             />
           </div>
 
@@ -91,8 +91,8 @@ export function SystemsDirectory() {
                   onClick={() => setSelectedStatus(st)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-[#0B1220] text-[#FF8A00]"
-                      : "border border-[#0B1220]/12 bg-[#F1F5F9] text-[#0B1220] hover:border-[#9A4E00]"
+                      ? "bg-[#263F35] text-white"
+                      : "border border-[#242B27]/12 bg-[#F5F4EC] text-[#242B27] hover:border-[#263F35]"
                   }`}
                 >
                   {label}
@@ -102,7 +102,7 @@ export function SystemsDirectory() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-[#0B1220]/10 pt-4 no-scrollbar">
+        <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-[#242B27]/10 pt-4 no-scrollbar">
           {SYSTEM_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
             const count =
@@ -116,8 +116,8 @@ export function SystemsDirectory() {
                 onClick={() => setSelectedCategory(category)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-[#0B1220] text-white"
-                    : "border border-[#0B1220]/12 bg-white text-[#0B1220] hover:bg-[#E2E8F0]"
+                    ? "bg-[#242B27] text-white"
+                    : "border border-[#242B27]/12 bg-white text-[#242B27] hover:bg-[#E2E8F0]"
                 }`}
               >
                 <span>{category}</span>
@@ -125,7 +125,7 @@ export function SystemsDirectory() {
                   className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                     active
                       ? "bg-white/20 text-white"
-                      : "bg-[#E2E8F0] text-[#0B1220]"
+                      : "bg-[#E2E8F0] text-[#242B27]"
                   }`}
                 >
                   {count}
@@ -137,14 +137,14 @@ export function SystemsDirectory() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium text-[#0B1220]">
+        <p className="text-sm font-medium text-[#242B27]">
           Showing{" "}
           <span className="font-heading font-bold">
             {filteredSystems.length}
           </span>{" "}
           of {SYSTEMS_CATALOGUE.length} systems ·{" "}
           <span className="text-xs text-[#475569]">
-            Click the <strong className="text-[#0B1220]">flip icon</strong> in
+            Click the <strong className="text-[#242B27]">flip icon</strong> in
             any card corner to preview its interface & modules.
           </span>
         </p>
@@ -152,7 +152,7 @@ export function SystemsDirectory() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9A4E00] hover:text-[#0B1220]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#263F35] hover:text-[#242B27]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset Filters</span>
@@ -162,7 +162,7 @@ export function SystemsDirectory() {
 
       {filteredSystems.length === 0 ? (
         <div className="glass-light rounded-2xl border-dashed p-12 text-center">
-          <p className="font-heading text-lg font-bold text-[#0B1220]">
+          <p className="font-heading text-lg font-bold text-[#242B27]">
             No matching systems found
           </p>
           <p className="mt-2 text-sm text-[#475569]">
@@ -172,7 +172,7 @@ export function SystemsDirectory() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#0B1220] px-5 py-2.5 text-xs font-bold text-[#FF8A00]"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1C3028]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Show All Systems</span>

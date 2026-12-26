@@ -4,19 +4,67 @@ import { useState } from "react";
 import {
   Activity,
   ArrowRight,
-  BarChart3,
+  Bell,
   Briefcase,
+  Check,
   CheckCircle2,
   Clock,
   Database,
   FileText,
   Layers,
   MessageSquare,
+  RotateCcw,
   Users,
   Workflow,
 } from "lucide-react";
 
-type ModuleKey = "overview" | "crm" | "hrms" | "invoice" | "workflow";
+export type ModuleKey = "overview" | "crm" | "hrms" | "invoice" | "workflow";
+
+interface HeroOperationsPreviewProps {
+  activeModule?: ModuleKey;
+  onModuleChange?: (next: ModuleKey) => void;
+}
+
+type TimeRange = "7D" | "30D" | "90D";
+type DealStage = "New Intake" | "Qualified" | "Proposal" | "Won";
+type ApprovalState = "Pending" | "Approved" | "On Hold";
+type InvoiceState = "Pre-Reminder" | "Reminder Sent" | "Overdue" | "Paid";
+
+interface DealRow {
+  id: string;
+  account: string;
+  owner: string;
+  stage: DealStage;
+}
+
+interface ApprovalRow {
+  id: string;
+  employee: string;
+  request: string;
+  state: ApprovalState;
+}
+
+interface InvoiceRow {
+  id: string;
+  account: string;
+  due: string;
+  state: InvoiceState;
+}
+
+interface RuleRow {
+  id: string;
+  name: string;
+  channel: string;
+  enabled: boolean;
+}
+
+interface FeedEntry {
+  id: number;
+  module: string;
+  event: string;
+  status: string;
+  time: string;
+}
 
 const MODULE_TABS: { key: ModuleKey; label: string; icon: typeof Layers }[] = [
   { key: "overview", label: "Overview", icon: Layers },
@@ -26,203 +74,415 @@ const MODULE_TABS: { key: ModuleKey; label: string; icon: typeof Layers }[] = [
   { key: "workflow", label: "Automation", icon: Workflow },
 ];
 
-const BAR_HEIGHTS = [
-  { label: "CRM", pct: 76, accent: true },
-  { label: "HRMS", pct: 92, accent: false },
-  { label: "Tasks", pct: 64, accent: true },
-  { label: "Billing", pct: 84, accent: false },
-  { label: "Alerts", pct: 70, accent: true },
-  { label: "MIS", pct: 95, accent: false },
+const STAGE_ORDER: DealStage[] = ["New Intake", "Qualified", "Proposal", "Won"];
+
+const RANGE_BARS: Record<
+  TimeRange,
+  { label: string; pct: number; module: ModuleKey; note: string }[]
+> = {
+  "7D": [
+    { label: "CRM", pct: 68, module: "crm", note: "Lead routing & follow-ups" },
+    { label: "HRMS", pct: 84, module: "hrms", note: "Attendance & leave queue" },
+    { label: "Tasks", pct: 58, module: "overview", note: "Delegated task checkpoints" },
+    { label: "Billing", pct: 74, module: "invoice", note: "Pre-due payment nudges" },
+    { label: "Alerts", pct: 64, module: "workflow", note: "Email & WhatsApp triggers" },
+    { label: "MIS", pct: 88, module: "overview", note: "Executive snapshot sync" },
+  ],
+  "30D": [
+    { label: "CRM", pct: 78, module: "crm", note: "Stage conversion cadence" },
+    { label: "HRMS", pct: 92, module: "hrms", note: "Monthly review & payroll logs" },
+    { label: "Tasks", pct: 72, module: "overview", note: "Cross-team SLA tracking" },
+    { label: "Billing", pct: 86, module: "invoice", note: "Receivables recovery cycles" },
+    { label: "Alerts", pct: 76, module: "workflow", note: "Automated escalation rules" },
+    { label: "MIS", pct: 95, module: "overview", note: "Validated monthly reporting" },
+  ],
+  "90D": [
+    { label: "CRM", pct: 88, module: "crm", note: "Quarterly pipeline hygiene" },
+    { label: "HRMS", pct: 96, module: "hrms", note: "Appraisal & asset audit cycle" },
+    { label: "Tasks", pct: 82, module: "overview", note: "SOP adherence trends" },
+    { label: "Billing", pct: 90, module: "invoice", note: "Quarterly collection discipline" },
+    { label: "Alerts", pct: 84, module: "workflow", note: "Rule reliability & logs" },
+    { label: "MIS", pct: 98, module: "overview", note: "Quarterly management review" },
+  ],
+};
+
+const INITIAL_DEALS: DealRow[] = [
+  { id: "d1", account: "Sample Account A", owner: "Sales Lead", stage: "Qualified" },
+  { id: "d2", account: "Sample Account B", owner: "Account Mgr", stage: "Proposal" },
+  { id: "d3", account: "Sample Account C", owner: "Ops Desk", stage: "New Intake" },
+  { id: "d4", account: "Sample Account D", owner: "Sales Lead", stage: "Won" },
 ];
 
-const AUTOMATION_FEED = [
-  {
-    icon: CheckCircle2,
-    module: "Invoice Flow",
-    event: "Due-date reminder queued",
-    status: "Queued",
-  },
-  {
-    icon: Briefcase,
-    module: "CRM Intake",
-    event: "Lead tagged & assigned",
-    status: "Routed",
-  },
-  {
-    icon: Users,
-    module: "HRMS Portal",
-    event: "Leave sent to manager",
-    status: "Pending",
-  },
-  {
-    icon: MessageSquare,
-    module: "WhatsApp API",
-    event: "Template alert delivered",
-    status: "Sent",
-  },
+const INITIAL_APPROVALS: ApprovalRow[] = [
+  { id: "h1", employee: "Team Member A", request: "Annual Leave · 2 days", state: "Pending" },
+  { id: "h2", employee: "Team Member B", request: "Client Travel Request", state: "Pending" },
+  { id: "h3", employee: "Team Member C", request: "Laptop Asset Handover", state: "Approved" },
 ];
 
-const DONUT_LEGEND = [
-  { label: "Core Systems", value: "Implemented", color: "#FF8A00" },
-  { label: "Automations", value: "Rule-Based", color: "#E2E8F0" },
-  { label: "Custom Scope", value: "Modular", color: "#475569" },
+const INITIAL_INVOICES: InvoiceRow[] = [
+  { id: "i1", account: "Invoice Ref 01", due: "Due in 3 days", state: "Pre-Reminder" },
+  { id: "i2", account: "Invoice Ref 02", due: "Overdue queue", state: "Overdue" },
+  { id: "i3", account: "Invoice Ref 03", due: "Due today", state: "Pre-Reminder" },
+  { id: "i4", account: "Invoice Ref 04", due: "Settled", state: "Paid" },
 ];
 
-export function HeroOperationsPreview() {
-  const [active, setActive] = useState<ModuleKey>("overview");
+const INITIAL_RULES: RuleRow[] = [
+  { id: "r1", name: "Invoice Pre-Reminder", channel: "Email + WhatsApp", enabled: true },
+  { id: "r2", name: "CRM Lead Auto-Assign", channel: "Owner Routing", enabled: true },
+  { id: "r3", name: "Leave Escalation Alert", channel: "Manager Queue", enabled: true },
+  { id: "r4", name: "Stop Alerts on Payment", channel: "Status Guard", enabled: true },
+];
+
+const INITIAL_FEED: FeedEntry[] = [
+  { id: 1, module: "Invoice Flow", event: "Due-date reminder queued", status: "Queued", time: "Now" },
+  { id: 2, module: "CRM Intake", event: "Sample lead tagged & assigned", status: "Routed", time: "2m" },
+  { id: 3, module: "HRMS Portal", event: "Leave request sent to manager", status: "Pending", time: "5m" },
+  { id: 4, module: "WhatsApp API", event: "Template alert ready", status: "Ready", time: "8m" },
+];
+
+export function HeroOperationsPreview({
+  activeModule,
+  onModuleChange,
+}: HeroOperationsPreviewProps) {
+  const [internalActive, setInternalActive] = useState<ModuleKey>("overview");
+  const active = activeModule ?? internalActive;
+  const setActive = (next: ModuleKey) => {
+    setInternalActive(next);
+    onModuleChange?.(next);
+  };
+
+  const [range, setRange] = useState<TimeRange>("30D");
+  const [selectedBar, setSelectedBar] = useState<string>("MIS");
+  const [dealFilter, setDealFilter] = useState<"All" | "Open" | "Won">("All");
+  const [deals, setDeals] = useState<DealRow[]>(INITIAL_DEALS);
+  const [approvals, setApprovals] = useState<ApprovalRow[]>(INITIAL_APPROVALS);
+  const [invoices, setInvoices] = useState<InvoiceRow[]>(INITIAL_INVOICES);
+  const [rules, setRules] = useState<RuleRow[]>(INITIAL_RULES);
+  const [feed, setFeed] = useState<FeedEntry[]>(INITIAL_FEED);
+
+  const pushFeed = (module: string, event: string, status: string) => {
+    setFeed((prev) => [
+      { id: Date.now() + Math.random(), module, event, status, time: "Just now" },
+      ...prev.slice(0, 4),
+    ]);
+  };
+
+  const advanceDeal = (id: string) => {
+    setDeals((prev) =>
+      prev.map((deal) => {
+        if (deal.id !== id) return deal;
+        const idx = STAGE_ORDER.indexOf(deal.stage);
+        const nextStage = STAGE_ORDER[(idx + 1) % STAGE_ORDER.length];
+        pushFeed("CRM Pipeline", `${deal.account} → ${nextStage}`, nextStage);
+        return { ...deal, stage: nextStage };
+      })
+    );
+  };
+
+  const setApprovalState = (id: string, state: ApprovalState) => {
+    setApprovals((prev) =>
+      prev.map((row) => {
+        if (row.id !== id) return row;
+        pushFeed("HRMS Portal", `${row.employee}: ${state}`, state);
+        return { ...row, state };
+      })
+    );
+  };
+
+  const sendReminder = (id: string) => {
+    setInvoices((prev) =>
+      prev.map((inv) => {
+        if (inv.id !== id || inv.state === "Paid") return inv;
+        pushFeed("Receivables", `${inv.account} reminder sent`, "Sent");
+        return { ...inv, state: "Reminder Sent" };
+      })
+    );
+  };
+
+  const togglePaid = (id: string) => {
+    setInvoices((prev) =>
+      prev.map((inv) => {
+        if (inv.id !== id) return inv;
+        const next: InvoiceState = inv.state === "Paid" ? "Overdue" : "Paid";
+        pushFeed(
+          "Receivables",
+          next === "Paid"
+            ? `${inv.account} marked paid · alerts paused`
+            : `${inv.account} reopened`,
+          next
+        );
+        return {
+          ...inv,
+          due: next === "Paid" ? "Settled" : "Overdue queue",
+          state: next,
+        };
+      })
+    );
+  };
+
+  const toggleRule = (id: string) => {
+    setRules((prev) =>
+      prev.map((rule) => {
+        if (rule.id !== id) return rule;
+        const enabled = !rule.enabled;
+        pushFeed(
+          "Automation",
+          `${rule.name} turned ${enabled ? "ON" : "OFF"}`,
+          enabled ? "Active" : "Paused"
+        );
+        return { ...rule, enabled };
+      })
+    );
+  };
+
+  const resetSandbox = () => {
+    setDeals(INITIAL_DEALS);
+    setApprovals(INITIAL_APPROVALS);
+    setInvoices(INITIAL_INVOICES);
+    setRules(INITIAL_RULES);
+    setDealFilter("All");
+    setRange("30D");
+    setFeed(INITIAL_FEED);
+  };
+
+  const openDealsCount = deals.filter((d) => d.stage !== "Won").length;
+  const wonDealsCount = deals.filter((d) => d.stage === "Won").length;
+  const pendingApprovals = approvals.filter((a) => a.state === "Pending").length;
+  const activeInvoices = invoices.filter((i) => i.state !== "Paid").length;
+  const enabledRules = rules.filter((r) => r.enabled).length;
+
+  const filteredDeals = deals.filter((d) =>
+    dealFilter === "All"
+      ? true
+      : dealFilter === "Won"
+      ? d.stage === "Won"
+      : d.stage !== "Won"
+  );
+
+  const currentBars = RANGE_BARS[range];
+  const barMeta = currentBars.find((b) => b.label === selectedBar) ?? currentBars[0];
+
+  const feedIcon = (module: string) => {
+    if (module.includes("CRM")) return Briefcase;
+    if (module.includes("HRMS")) return Users;
+    if (module.includes("Receivables") || module.includes("Invoice")) return Bell;
+    if (module.includes("Automation")) return Workflow;
+    return MessageSquare;
+  };
 
   return (
-    <div className="sd-float relative mx-auto w-full max-w-5xl">
-      {/* Subtle orange rim halo behind console */}
-      <div
-        className="pointer-events-none absolute -inset-3 rounded-[28px] bg-gradient-to-tr from-[#FF8A00]/15 via-transparent to-white/10 blur-2xl"
-        aria-hidden="true"
-      />
-
-      <div className="glass-panel-dark relative overflow-hidden rounded-[24px]">
+    <div id="live-workspace" className="relative mx-auto w-full max-w-5xl scroll-mt-24">
+      <div className="relative overflow-hidden rounded-[22px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_24px_60px_-28px_rgba(36,43,39,0.2)]">
         {/* Top Window Chrome */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.025] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF8A00]" />
-            <span className="ml-2 font-heading text-[11px] font-semibold tracking-wider text-[#E2E8F0] uppercase">
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-muted)]/50" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#C9EF36]" />
+            <span className="ml-2 font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)] uppercase">
               StackDrove Operations Workspace
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF8A00]/35 bg-[#FF8A00]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF8A00] whitespace-nowrap">
-            <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
-            Interactive Demo
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sd-text)]">
+              <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
+              Interactive Sandbox
+            </span>
+            <button
+              type="button"
+              onClick={resetSandbox}
+              aria-label="Reset sample data"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-muted)] transition-colors hover:border-[#263F35]/50 hover:text-[var(--sd-text)]"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>Reset</span>
+            </button>
+          </div>
         </div>
 
-        {/* 3-Pane Executive Dashboard Layout (inspired by reference structure) */}
+        {/* 3-Pane Pure Theme-Matched Executive Dashboard */}
         <div className="grid lg:grid-cols-12">
-          {/* LEFT PANE: Compact Module Sidebar */}
-          <aside className="flex gap-1.5 overflow-x-auto border-b border-white/10 bg-black/25 p-3 no-scrollbar lg:col-span-2 lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
-            <p className="mb-1.5 hidden px-2.5 text-[11px] font-bold tracking-wider text-[#94A3B8] uppercase lg:block">
+          {/* LEFT PANE: Module Sidebar */}
+          <aside className="flex gap-1.5 overflow-x-auto border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3 no-scrollbar lg:col-span-2 lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
+            <p className="mb-1.5 hidden px-2.5 text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase lg:block">
               Modules
             </p>
             {MODULE_TABS.map((tab) => {
               const Icon = tab.icon;
               const isCurrent = active === tab.key;
+              const badge =
+                tab.key === "crm"
+                  ? openDealsCount
+                  : tab.key === "hrms"
+                  ? pendingApprovals
+                  : tab.key === "invoice"
+                  ? activeInvoices
+                  : tab.key === "workflow"
+                  ? enabledRules
+                  : null;
               return (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setActive(tab.key)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
+                  className={`focus-royal inline-flex shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-all duration-150 ${
                     isCurrent
-                      ? "bg-[#FF8A00] text-[#0B1220]"
-                      : "text-[#94A3B8] hover:bg-white/8 hover:text-white"
+                      ? "bg-[var(--sd-surface)] font-semibold text-[var(--sd-text)] shadow-sm ring-1 ring-[var(--sd-border-strong)]"
+                      : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface)]/70 hover:text-[var(--sd-text)]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{tab.label}</span>
+                  <span className="inline-flex items-center gap-2">
+                    <Icon
+                      className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? "text-[#263F35]" : ""}`}
+                      aria-hidden="true"
+                    />
+                    <span>{tab.label}</span>
+                  </span>
+                  {badge !== null && (
+                    <span
+                      className={`font-code rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
+                        isCurrent
+                          ? "bg-[#263F35] text-white"
+                          : "bg-[var(--sd-surface-2)] text-[var(--sd-muted)]"
+                      }`}
+                    >
+                      {badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
-            <div className="mt-auto hidden rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-[11px] text-[#94A3B8] lg:block">
-              <p className="font-semibold text-white">Clean Data</p>
+            <div className="mt-auto hidden rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] p-2.5 text-[11px] text-[var(--sd-muted)] lg:block">
+              <p className="font-semibold text-[var(--sd-text)]">Try It Live</p>
               <p className="mt-0.5 leading-snug">
-                Anonymized preview layout
+                Advance stages, approve items, or toggle rules.
               </p>
             </div>
           </aside>
 
-          {/* CENTER PANE: Dynamic Module Analytics & Flow */}
-          <div
-            key={active}
-            className="sd-panel-in p-4 sm:p-5 lg:col-span-7"
-          >
+          {/* CENTER PANE: Dynamic Interactive Views */}
+          <div key={active} className="sd-panel-in p-4 sm:p-5 lg:col-span-7">
             {active === "overview" && (
               <div className="space-y-4">
-                {/* 4 Clean Status Tiles */}
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {[
-                    { k: "CRM", v: "Structured", icon: Briefcase },
-                    { k: "HRMS", v: "Unified", icon: Users },
-                    { k: "Workflows", v: "Rule-Based", icon: Workflow },
-                    { k: "Data (DME)", v: "Validated", icon: Database },
+                    { k: "Open Deals", v: `${openDealsCount} active`, icon: Briefcase, target: "crm" as ModuleKey },
+                    { k: "HR Approvals", v: `${pendingApprovals} pending`, icon: Users, target: "hrms" as ModuleKey },
+                    { k: "Invoices", v: `${activeInvoices} tracked`, icon: FileText, target: "invoice" as ModuleKey },
+                    { k: "Rules Active", v: `${enabledRules} / ${rules.length}`, icon: Database, target: "workflow" as ModuleKey },
                   ].map((tile) => {
                     const Icon = tile.icon;
                     return (
-                      <div
+                      <button
                         key={tile.k}
-                        className="rounded-xl border border-white/10 bg-white/[0.045] p-3"
+                        type="button"
+                        onClick={() => setActive(tile.target)}
+                        className="focus-royal rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3 text-left transition-colors hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)]"
                       >
-                        <div className="flex items-center justify-between text-[#94A3B8]">
-                          <span className="text-[11px] font-medium">
-                            {tile.k}
-                          </span>
-                          <Icon className="h-3.5 w-3.5 text-[#FF8A00]" />
+                        <div className="flex items-center justify-between text-[var(--sd-muted)]">
+                          <span className="text-[11px] font-medium">{tile.k}</span>
+                          <Icon className="h-3.5 w-3.5 text-[var(--sd-muted)]" aria-hidden="true" />
                         </div>
-                        <p className="font-heading mt-1.5 text-sm font-bold text-white">
+                        <p className="font-heading mt-1.5 text-sm font-bold text-[var(--sd-text)]">
                           {tile.v}
                         </p>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
 
-                {/* Middle Row: Signal Orange Bar Chart + Crisp SVG Donut */}
                 <div className="grid gap-3 sm:grid-cols-12">
-                  <div className="rounded-xl border border-white/10 bg-black/30 p-3.5 sm:col-span-7">
-                    <div className="mb-3 flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-[#E2E8F0]">
+                  <div className="rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5 sm:col-span-7">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[var(--sd-text)]">
                         Operational Rhythm
                       </span>
-                      <span className="text-[11px] text-[#94A3B8]">Demo</span>
+                      <div className="flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] p-0.5">
+                        {(["7D", "30D", "90D"] as TimeRange[]).map((tf) => (
+                          <button
+                            key={tf}
+                            type="button"
+                            onClick={() => setRange(tf)}
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                              range === tf
+                                ? "bg-[var(--sd-text)] text-[var(--sd-surface)]"
+                                : "text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                            }`}
+                          >
+                            {tf}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex h-24 items-end gap-2.5">
-                      {BAR_HEIGHTS.map((bar) => (
-                        <div
-                          key={bar.label}
-                          className="flex flex-1 flex-col items-center gap-1.5"
-                        >
-                          <div className="flex h-20 w-full items-end rounded-md bg-white/[0.05] p-0.5">
-                            <div
-                              className={`w-full rounded-[4px] transition-all duration-300 ${
-                                bar.accent ? "bg-[#FF8A00]" : "bg-[#E2E8F0]/75"
+
+                    <div className="flex h-24 items-end gap-2">
+                      {currentBars.map((bar) => {
+                        const isSel = selectedBar === bar.label;
+                        return (
+                          <button
+                            key={bar.label}
+                            type="button"
+                            onClick={() => setSelectedBar(bar.label)}
+                            className="focus-royal group flex flex-1 flex-col items-center gap-1.5 rounded-md"
+                          >
+                            <div className="flex h-20 w-full items-end rounded-md bg-[var(--sd-surface-2)]/70 p-0.5">
+                              <div
+                                className={`w-full rounded-[4px] transition-all duration-300 ${
+                                  isSel
+                                    ? "bg-[#263F35]"
+                                    : "bg-[#475569]/55 group-hover:bg-[#263F35]/70 dark:bg-slate-400/50"
+                                }`}
+                                style={{ height: `${bar.pct}%` }}
+                              />
+                            </div>
+                            <span
+                              className={`text-[11px] font-medium ${
+                                isSel ? "text-[var(--sd-text)] font-semibold" : "text-[var(--sd-muted)]"
                               }`}
-                              style={{ height: `${bar.pct}%` }}
-                            />
-                          </div>
-                          <span className="text-[11px] text-[#94A3B8]">
-                            {bar.label}
-                          </span>
-                        </div>
-                      ))}
+                            >
+                              {bar.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-2 text-[11px]">
+                      <span className="truncate text-[var(--sd-muted)]">
+                        <strong className="font-semibold text-[var(--sd-text)]">
+                          {barMeta.label}:
+                        </strong>{" "}
+                        {barMeta.note}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActive(barMeta.module)}
+                        className="shrink-0 font-semibold text-[#263F35] hover:underline"
+                      >
+                        Open →
+                      </button>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-black/30 p-3.5 sm:col-span-5">
-                    <span className="text-[11px] font-semibold text-[#E2E8F0]">
+                  <div className="flex flex-col justify-between rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5 sm:col-span-5">
+                    <span className="text-xs font-semibold text-[var(--sd-text)]">
                       System Mix
                     </span>
-                    <div className="mt-2.5 flex items-center gap-3.5">
-                      {/* Crisp SVG Donut */}
+                    <div className="my-2 flex items-center gap-3.5">
                       <svg
                         viewBox="0 0 64 64"
                         className="h-20 w-20 shrink-0 -rotate-90"
                         aria-hidden="true"
                       >
+                        <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="9" />
                         <circle
                           cx="32"
                           cy="32"
                           r="22"
                           fill="none"
-                          stroke="#334155"
+                          stroke="#263F35"
                           strokeWidth="9"
-                        />
-                        <circle
-                          cx="32"
-                          cy="32"
-                          r="22"
-                          fill="none"
-                          stroke="#FF8A00"
-                          strokeWidth="9"
-                          strokeDasharray="68 140"
+                          strokeDasharray={`${Math.max(18, Math.round((enabledRules / rules.length) * 86))} 140`}
                           strokeLinecap="round"
                         />
                         <circle
@@ -230,56 +490,66 @@ export function HeroOperationsPreview() {
                           cy="32"
                           r="22"
                           fill="none"
-                          stroke="#E2E8F0"
+                          stroke="#475569"
+                          strokeOpacity="0.55"
                           strokeWidth="9"
-                          strokeDasharray="42 140"
-                          strokeDashoffset="-72"
+                          strokeDasharray="36 140"
+                          strokeDashoffset="-90"
                           strokeLinecap="round"
                         />
                       </svg>
-                      <ul className="space-y-1.5 text-[11px]">
-                        {DONUT_LEGEND.map((item) => (
-                          <li key={item.label} className="flex items-center gap-1.5">
-                            <span
-                              className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: item.color }}
-                            />
-                            <span className="text-[#CBD5E1]">{item.label}</span>
-                          </li>
-                        ))}
+                      <ul className="space-y-1.5 text-[11px] text-[var(--sd-muted)]">
+                        <li className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
+                          <span>Rules: {enabledRules} ON</span>
+                        </li>
+                        <li className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#475569]" />
+                          <span>Deals: {wonDealsCount} won</span>
+                        </li>
+                        <li className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)]" />
+                          <span>Modular scope</span>
+                        </li>
                       </ul>
                     </div>
+                    <p className="text-[11px] text-[var(--sd-muted)]">
+                      Updates live as you edit tabs
+                    </p>
                   </div>
                 </div>
 
-                {/* Connected Workflow Strip */}
-                <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+                <div className="rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5">
                   <div className="mb-2.5 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-[#E2E8F0]">
+                    <span className="text-xs font-semibold text-[var(--sd-text)]">
                       Connected Workflow Pipeline
                     </span>
-                    <Activity className="h-3.5 w-3.5 text-[#FF8A00]" />
+                    <Activity className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    {[
-                      "Lead Intake",
-                      "CRM Stage",
-                      "Task Handoff",
-                      "Invoice Alert",
-                      "MIS View",
-                    ].map((node, idx, arr) => (
+                    {(
+                      [
+                        ["Lead Intake", "crm"],
+                        ["CRM Stage", "crm"],
+                        ["HR Approval", "hrms"],
+                        ["Invoice Alert", "invoice"],
+                        ["Rule Engine", "workflow"],
+                      ] as const
+                    ).map(([node, target], idx, arr) => (
                       <div key={node} className="flex items-center gap-1.5">
-                        <span
-                          className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap ${
+                        <button
+                          type="button"
+                          onClick={() => setActive(target)}
+                          className={`whitespace-nowrap rounded-md px-2.5 py-1 font-semibold transition-colors ${
                             idx === arr.length - 1
-                              ? "bg-[#FF8A00] text-[#0B1220]"
-                              : "border border-white/15 bg-white/[0.06] text-white"
+                              ? "bg-[#263F35] text-white hover:bg-[#1C3028]"
+                              : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35]/60"
                           }`}
                         >
                           {node}
-                        </span>
+                        </button>
                         {idx < arr.length - 1 && (
-                          <ArrowRight className="h-3 w-3 text-[#94A3B8]" />
+                          <ArrowRight className="h-3 w-3 text-[var(--sd-muted)]" aria-hidden="true" />
                         )}
                       </div>
                     ))}
@@ -289,37 +559,78 @@ export function HeroOperationsPreview() {
             )}
 
             {active === "crm" && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-heading text-sm font-bold text-white">
-                      Sales Pipeline Overview
+                    <p className="font-heading text-sm font-bold text-[var(--sd-text)]">
+                      Sales Pipeline Console
                     </p>
-                    <p className="text-xs text-[#94A3B8]">
-                      Stage progression & follow-up accountability
+                    <p className="text-xs text-[var(--sd-muted)]">
+                      Click <strong className="text-[var(--sd-text)]">Advance</strong> to move any sample deal through stages.
                     </p>
                   </div>
-                  <span className="rounded-full bg-[#FF8A00]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FF8A00]">
-                    CRM Module
-                  </span>
+                  <div className="flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-0.5">
+                    {(["All", "Open", "Won"] as const).map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setDealFilter(f)}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                          dealFilter === f
+                            ? "bg-[var(--sd-text)] text-[var(--sd-surface)]"
+                            : "text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-3 rounded-xl border border-white/10 bg-black/30 p-4">
-                  {[
-                    ["New Leads", 86, "Captured"],
-                    ["Qualified", 68, "Assigned"],
-                    ["Proposal", 52, "Review"],
-                    ["Closed", 36, "Won"],
-                  ].map(([label, pct, state]) => (
-                    <div key={String(label)}>
-                      <div className="mb-1 flex justify-between text-xs">
-                        <span className="font-medium text-white">{label}</span>
-                        <span className="text-[#94A3B8]">{state}</span>
+
+                <div className="grid grid-cols-4 gap-2">
+                  {STAGE_ORDER.map((stage) => {
+                    const count = deals.filter((d) => d.stage === stage).length;
+                    return (
+                      <div
+                        key={stage}
+                        className="rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-2"
+                      >
+                        <p className="truncate text-[11px] text-[var(--sd-muted)]">{stage}</p>
+                        <p className="font-heading mt-0.5 text-sm font-bold text-[var(--sd-text)]">
+                          {count}
+                        </p>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#FF8A00] to-[#FF8A00]"
-                          style={{ width: `${pct}%` }}
-                        />
+                    );
+                  })}
+                </div>
+
+                <div className="overflow-hidden rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)]">
+                  {filteredDeals.map((deal) => (
+                    <div
+                      key={deal.id}
+                      className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border)] px-3.5 py-2.5 text-xs last:border-none"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[var(--sd-text)]">{deal.account}</p>
+                        <p className="text-[11px] text-[var(--sd-muted)]">{deal.owner}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                            deal.stage === "Won"
+                              ? "bg-[#263F35] text-white"
+                              : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)]"
+                          }`}
+                        >
+                          {deal.stage}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => advanceDeal(deal.id)}
+                          className="rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+                        >
+                          {deal.stage === "Won" ? "Reset" : "Advance →"}
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -328,35 +639,73 @@ export function HeroOperationsPreview() {
             )}
 
             {active === "hrms" && (
-              <div className="space-y-2.5">
-                <div className="mb-3 flex items-center justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-heading text-sm font-bold text-white">
-                      Employee Operations Portal
+                    <p className="font-heading text-sm font-bold text-[var(--sd-text)]">
+                      Employee Approval Queue
                     </p>
-                    <p className="text-xs text-[#94A3B8]">
-                      Directory, attendance, leave & asset allocation
+                    <p className="text-xs text-[var(--sd-muted)]">
+                      Approve or hold sample requests and watch the live feed update.
                     </p>
                   </div>
-                  <BarChart3 className="h-4 w-4 text-[#FF8A00]" />
+                  <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sd-text)]">
+                    {pendingApprovals} pending
+                  </span>
                 </div>
-                {[
-                  ["Employee Directory", "Structured"],
-                  ["Attendance & Holiday Calendar", "Active"],
-                  ["Leave & Travel Approvals", "Routed"],
-                  ["Document Vault & HR Letters", "Role-Scoped"],
-                  ["Asset Allocation & Exit Log", "Auditable"],
-                ].map(([label, state]) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-xs"
-                  >
-                    <span className="font-medium text-white">{label}</span>
-                    <span className="rounded-full border border-[#FF8A00]/35 bg-[#FF8A00]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF8A00]">
-                      {state}
-                    </span>
-                  </div>
-                ))}
+                <div className="space-y-2.5">
+                  {approvals.map((row) => (
+                    <div
+                      key={row.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3.5 py-3 text-xs"
+                    >
+                      <div>
+                        <p className="font-semibold text-[var(--sd-text)]">{row.employee}</p>
+                        <p className="text-[11px] text-[var(--sd-muted)]">{row.request}</p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {row.state === "Pending" ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setApprovalState(row.id, "Approved")}
+                              className="inline-flex items-center gap-1 rounded-full bg-[#263F35] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#1C3028]"
+                            >
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                              <span>Approve</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setApprovalState(row.id, "On Hold")}
+                              className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                            >
+                              Hold
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                                row.state === "Approved"
+                                  ? "border border-[#263F35]/30 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]"
+                                  : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-muted)]"
+                              }`}
+                            >
+                              {row.state}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setApprovalState(row.id, "Pending")}
+                              className="rounded-full px-2 py-0.5 text-[11px] text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                            >
+                              Undo
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -364,101 +713,144 @@ export function HeroOperationsPreview() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-heading text-sm font-bold text-white">
+                    <p className="font-heading text-sm font-bold text-[var(--sd-text)]">
                       Receivables Follow-up Register
                     </p>
-                    <p className="text-xs text-[#94A3B8]">
-                      Due-date monitoring & automated payment reminders
+                    <p className="text-xs text-[var(--sd-muted)]">
+                      Marking an invoice <strong className="text-[var(--sd-text)]">Paid</strong> automatically pauses reminders.
                     </p>
                   </div>
-                  <Clock className="h-4 w-4 text-[#FF8A00]" />
+                  <Clock className="h-4 w-4 text-[#263F35]" aria-hidden="true" />
                 </div>
-                <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30">
-                  <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.04] px-3.5 py-2 text-[11px] font-semibold tracking-wider text-[#94A3B8] uppercase">
-                    <span>Account</span>
-                    <span>Window</span>
-                    <span className="text-right">Status</span>
-                  </div>
-                  {[
-                    ["Client Ref A", "Due in 3 days", "Pre-Reminder"],
-                    ["Client Ref B", "Due today", "Notified"],
-                    ["Client Ref C", "Overdue queue", "Follow-up"],
-                    ["Client Ref D", "Settled", "Paused"],
-                  ].map(([acct, win, st]) => (
-                    <div
-                      key={acct}
-                      className="grid grid-cols-3 items-center border-b border-white/5 px-3.5 py-2.5 text-xs last:border-none"
-                    >
-                      <span className="font-medium text-white">{acct}</span>
-                      <span className="text-[#94A3B8]">{win}</span>
-                      <span className="text-right text-[11px] font-semibold text-[#FF8A00]">
-                        {st}
-                      </span>
-                    </div>
-                  ))}
+                <div className="overflow-hidden rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)]">
+                  {invoices.map((inv) => {
+                    const isPaid = inv.state === "Paid";
+                    return (
+                      <div
+                        key={inv.id}
+                        className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border)] px-3.5 py-2.5 text-xs last:border-none"
+                      >
+                        <div>
+                          <p className="font-semibold text-[var(--sd-text)]">{inv.account}</p>
+                          <p className="text-[11px] text-[var(--sd-muted)]">{inv.due}</p>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              isPaid
+                                ? "bg-[var(--sd-surface-2)] text-[var(--sd-muted)]"
+                                : inv.state === "Reminder Sent"
+                                ? "border border-[#263F35]/40 bg-[#263F35]/12 text-[#263F35] dark:text-[#C9EF36]"
+                                : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)]"
+                            }`}
+                          >
+                            {isPaid ? "Alerts Paused" : inv.state}
+                          </span>
+                          {!isPaid && (
+                            <button
+                              type="button"
+                              onClick={() => sendReminder(inv.id)}
+                              className="rounded-full bg-[#263F35] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#1C3028]"
+                            >
+                              Remind
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => togglePaid(inv.id)}
+                            className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
+                          >
+                            {isPaid ? "Reopen" : "Mark Paid"}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
 
             {active === "workflow" && (
-              <div className="space-y-2.5">
-                <p className="font-heading text-sm font-bold text-white">
-                  Approval & Trigger Engine
-                </p>
-                <p className="mb-3 text-xs text-[#94A3B8]">
-                  Deterministic rules, multi-channel alerts & audit history
-                </p>
-                {[
-                  ["01", "Trigger Event", "Form / Status / Due Date"],
-                  ["02", "Rule Check", "Department & Priority Match"],
-                  ["03", "Action Dispatch", "Email + WhatsApp Cloud API"],
-                  ["04", "Audit Record", "Timestamped Status History"],
-                ].map(([num, title, desc]) => (
-                  <div
-                    key={num}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5"
-                  >
-                    <span className="font-code flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FF8A00] text-xs font-bold text-[#0B1220]">
-                      {num}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-white">
-                        {title}
-                      </p>
-                      <p className="text-[11px] text-[#94A3B8]">{desc}</p>
-                    </div>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-heading text-sm font-bold text-[var(--sd-text)]">
+                      Approval &amp; Trigger Engine
+                    </p>
+                    <p className="text-xs text-[var(--sd-muted)]">
+                      Toggle automation rules live to test status updates.
+                    </p>
                   </div>
-                ))}
+                  <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sd-text)]">
+                    {enabledRules} / {rules.length} active
+                  </span>
+                </div>
+                <div className="space-y-2.5">
+                  {rules.map((rule) => (
+                    <div
+                      key={rule.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3.5 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[var(--sd-text)]">{rule.name}</p>
+                        <p className="text-[11px] text-[var(--sd-muted)]">{rule.channel}</p>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={rule.enabled}
+                        onClick={() => toggleRule(rule.id)}
+                        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
+                          rule.enabled
+                            ? "border-[#263F35] bg-[#263F35]"
+                            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]"
+                        }`}
+                      >
+                        <span
+                          className={`h-5 w-5 rounded-full shadow transition-transform ${
+                            rule.enabled
+                              ? "translate-x-6 bg-white"
+                              : "translate-x-1 bg-[var(--sd-muted)]"
+                          }`}
+                        />
+                        <span className="sr-only">Toggle {rule.name}</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
           {/* RIGHT PANE: Live Activity Feed */}
-          <aside className="hidden border-l border-white/10 bg-black/20 p-3.5 lg:col-span-3 lg:block">
+          <aside className="hidden border-l border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5 lg:col-span-3 lg:block">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider text-[#E2E8F0] uppercase">
-                Activity Feed
+              <span className="text-[11px] font-semibold tracking-wider text-[var(--sd-text)] uppercase">
+                Live Activity Feed
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A00]" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#263F35] dark:text-[#C9EF36]">
+                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                Live
+              </span>
             </div>
             <div className="space-y-2.5">
-              {AUTOMATION_FEED.map((item) => {
-                const Icon = item.icon;
+              {feed.map((item) => {
+                const Icon = feedIcon(item.module);
                 return (
                   <div
-                    key={item.event}
-                    className="rounded-xl border border-white/8 bg-white/[0.035] p-2.5"
+                    key={item.id}
+                    className="sd-panel-in rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] p-2.5"
                   >
                     <div className="flex items-start gap-2">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#FF8A00]/15 text-[#FF8A00]">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--sd-surface-2)] text-[var(--sd-text)]">
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-[11px] font-semibold text-white">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-semibold leading-snug text-[var(--sd-text)]">
                           {item.event}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[#94A3B8]">
-                          {item.module} · {item.status}
+                        <p className="mt-0.5 text-[11px] text-[var(--sd-muted)]">
+                          {item.module} · {item.time}
                         </p>
                       </div>
                     </div>
@@ -470,9 +862,9 @@ export function HeroOperationsPreview() {
         </div>
 
         {/* Footer Disclaimer Bar */}
-        <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2 text-[11px] text-[#94A3B8]">
-          <span>Interactive interface preview · Switch modules on left</span>
-          <span>Anonymized structure</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-4 py-2 text-[11px] text-[var(--sd-muted)]">
+          <span>Interactive sandbox · Every button &amp; switch updates state live</span>
+          <span>Anonymized sample data</span>
         </div>
       </div>
     </div>

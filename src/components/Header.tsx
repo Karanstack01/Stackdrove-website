@@ -2,11 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Database,
+  Layers,
+  Menu,
+  X,
+} from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
+import { IconResolver } from "@/components/IconResolver";
 import { ThemeToggle } from "@/components/ThemeProvider";
+import { PullLampToggle } from "@/components/ui/PullLampToggle";
+import { QuickCommandButton } from "@/components/ui/QuickCommand";
+import { SOLUTION_PILLARS } from "@/data/solution-pillars";
 import {
   PRIMARY_NAV_ITEMS,
   SECONDARY_NAV_ITEMS,
@@ -16,7 +28,19 @@ import {
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const headerRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const closeTimerRef = useRef<number | null>(null);
+  const [hoverHref, setHoverHref] = useState<string | null>(null);
+  const [pill, setPill] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -25,134 +49,346 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setSolutionsOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSolutionsOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      window.removeEventListener("keydown", onKey);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  const activeHref =
+    PRIMARY_NAV_ITEMS.find((item) => isActive(item.href))?.href ?? null;
+  const targetHref = hoverHref ?? activeHref;
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl || !targetHref) {
+      const id = requestAnimationFrame(() =>
+        setPill((prev) => ({ ...prev, opacity: 0 }))
+      );
+      return () => cancelAnimationFrame(id);
+    }
+    const targetEl = itemRefs.current[targetHref];
+    if (!targetEl) return;
+    const id = requestAnimationFrame(() => {
+      const navRect = navEl.getBoundingClientRect();
+      const itemRect = targetEl.getBoundingClientRect();
+      setPill({
+        left: itemRect.left - navRect.left,
+        width: itemRect.width,
+        opacity: 1,
+      });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [targetHref, scrolled]);
+
+  const openMenu = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    setSolutionsOpen(true);
+    setHoverHref("/solutions");
+  };
+
+  const scheduleCloseMenu = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => {
+      setSolutionsOpen(false);
+    }, 150);
+  };
+
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      {/* Midnight Navigation Pill */}
-      <div
-        className={`pointer-events-auto mx-auto flex items-center justify-between gap-3 rounded-full border border-[#FF8A00]/18 bg-[#0B1220]/96 backdrop-blur-xl transition-all duration-200 ${
-          scrolled
-            ? "h-[58px] max-w-6xl px-4 shadow-[0_14px_34px_-16px_rgba(6, 11, 20,0.48)] sm:px-5"
-            : "h-[64px] max-w-7xl px-5 shadow-[0_10px_24px_-16px_rgba(6, 11, 20,0.36)] sm:px-6"
-        }`}
-      >
-        <Link
-          href="/"
-          prefetch={true}
-          className="flex items-center rounded-full py-1"
-          aria-label="StackDrove Home"
-          onClick={() => setMobileOpen(false)}
-        >
-          <BrandLogo
-            variant="light"
-            className={`transition-all duration-200 ${
-              scrolled ? "h-7 sm:h-[30px]" : "h-7 sm:h-8"
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-3 sm:px-5 sm:pt-4 lg:pr-24 xl:pr-28">
+        <div ref={headerRef} className="relative mx-auto max-w-7xl">
+          {/* Liquid Frosted Glass Navigation Pill */}
+          <div
+            data-scrolled={scrolled ? "true" : "false"}
+            className={`sd-glass-nav pointer-events-auto mx-auto flex items-center justify-between gap-3 rounded-full text-[var(--sd-text)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              scrolled
+                ? "h-[60px] max-w-6xl px-4 sm:px-5"
+                : "h-[66px] max-w-7xl px-5 sm:px-6"
             }`}
-          />
-        </Link>
-
-        {/* Clean 6-item consultancy + SaaS navigation */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-0.5"
-        >
-          {PRIMARY_NAV_ITEMS.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={true}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                  active
-                    ? "bg-[#FF8A00] font-bold text-[#0B1220]"
-                    : "text-[#E2E8F0]/85 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Theme Switch + Primary CTA: Discuss Your System */}
-        <div className="hidden lg:flex items-center gap-2.5">
-          <ThemeToggle />
-          <DiscoveryCallTrigger
-            sourceLabel="Header — Discuss Your System"
-            className="btn-sheen focus-orange inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF8A00] px-4.5 py-2 text-xs font-extrabold tracking-wide text-[#0B1220] transition-colors duration-150 hover:bg-[#FFA133]"
           >
-            <span>{SITE_CONFIG.primaryCtaLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </DiscoveryCallTrigger>
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="focus-orange inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
-            aria-expanded={mobileOpen}
-            aria-label={
-              mobileOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-          >
-            {mobileOpen ? (
-              <X className="h-4.5 w-4.5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4.5 w-4.5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="pointer-events-auto sd-drawer-in mx-auto mt-2.5 max-w-md rounded-3xl border border-[#FF8A00]/20 bg-[#0E1626]/98 p-4 text-white shadow-[0_20px_50px_-16px_rgba(6, 11, 20,0.65)] backdrop-blur-xl lg:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {[...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS].map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={true}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
-                    active
-                      ? "bg-[#FF8A00] font-bold text-[#0B1220]"
-                      : "text-[#E2E8F0] hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0B1220]" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="mt-4 border-t border-white/12 pt-4">
-            <DiscoveryCallTrigger
-              sourceLabel="Mobile Menu — Discuss Your System"
-              onBeforeOpen={() => setMobileOpen(false)}
-              className="btn-sheen flex w-full items-center justify-center gap-2 rounded-full bg-[#FF8A00] px-4 py-3 text-xs font-extrabold tracking-wide text-[#0B1220]"
+            {/* Brand Logo (dual zero-flash theme switch using exact 4K SD logo) */}
+            <Link
+              href="/"
+              prefetch={true}
+              className="flex shrink-0 items-center px-1 py-1 transition-transform duration-200 hover:scale-[1.02]"
+              aria-label="Stackdrove Home"
+              onClick={() => {
+                setMobileOpen(false);
+                setSolutionsOpen(false);
+              }}
             >
-              <span>{SITE_CONFIG.primaryCtaLabel}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </DiscoveryCallTrigger>
-            <p className="mt-2.5 text-center text-[11px] text-[#94A3B8]">
-              {SITE_CONFIG.location} · {SITE_CONFIG.email}
-            </p>
+              <BrandLogo
+                variant="dark"
+                className={`sd-logo-for-light transition-all duration-300 ${
+                  scrolled ? "h-8 sm:h-[34px]" : "h-8 sm:h-9"
+                }`}
+              />
+              <BrandLogo
+                variant="light"
+                className={`sd-logo-for-dark transition-all duration-300 ${
+                  scrolled ? "h-8 sm:h-[34px]" : "h-8 sm:h-9"
+                }`}
+              />
+            </Link>
+
+            {/* Advanced Center Nav with Gliding Glass Pill + Solutions Mega-Dropdown */}
+            <nav
+              ref={navRef}
+              aria-label="Primary navigation"
+              onMouseLeave={() => {
+                setHoverHref(null);
+                scheduleCloseMenu();
+              }}
+              className="relative hidden items-center gap-0.5 lg:flex"
+            >
+              {/* Gliding indicator pill with subtle top-dot */}
+              <span
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${pill.left.toFixed(1)}px, 0, 0)`,
+                  width: `${pill.width.toFixed(1)}px`,
+                  opacity: pill.opacity,
+                }}
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/80 shadow-sm backdrop-blur-md transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                <span className="absolute -bottom-[2px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
+              </span>
+
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const active = isActive(item.href);
+                if (item.href === "/solutions") {
+                  return (
+                    <div
+                      key={item.href}
+                      onMouseEnter={openMenu}
+                      onMouseLeave={scheduleCloseMenu}
+                      className="relative z-10"
+                    >
+                      <button
+                        type="button"
+                        ref={(el) => {
+                          itemRefs.current[item.href] = el;
+                        }}
+                        aria-expanded={solutionsOpen}
+                        onClick={() => setSolutionsOpen((prev) => !prev)}
+                        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] transition-colors duration-200 ${
+                          active || solutionsOpen || hoverHref === item.href
+                            ? "font-semibold text-[var(--sd-text)]"
+                            : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            solutionsOpen ? "rotate-180 text-[#263F35] dark:text-[#C9EF36]" : "opacity-70"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    ref={(el) => {
+                      itemRefs.current[item.href] = el;
+                    }}
+                    prefetch={true}
+                    onMouseEnter={() => {
+                      setHoverHref(item.href);
+                      setSolutionsOpen(false);
+                    }}
+                    onFocus={() => setHoverHref(item.href)}
+                    onBlur={() => setHoverHref(null)}
+                    className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] transition-colors duration-200 ${
+                      active || hoverHref === item.href
+                        ? "font-semibold text-[var(--sd-text)]"
+                        : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right Controls: Divider + Expanding Search Icon + Primary CTA */}
+            <div className="hidden items-center gap-2 lg:flex">
+              <QuickCommandButton />
+              <span
+                aria-hidden="true"
+                className="mx-0.5 hidden h-5 w-[1px] bg-[var(--sd-border-strong)] xl:block"
+              />
+              <DiscoveryCallTrigger
+                sourceLabel="Header — Discuss Your System"
+                className="btn-sheen focus-royal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-4.5 py-2 text-xs font-bold tracking-wide text-white shadow-[0_8px_22px_-10px_rgba(38,63,53,0.55)] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#1C3028]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+                <span>{SITE_CONFIG.primaryCtaLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </DiscoveryCallTrigger>
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                className="focus-royal inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] backdrop-blur-md transition-colors hover:bg-[var(--sd-surface-2)]"
+                aria-expanded={mobileOpen}
+                aria-label={
+                  mobileOpen ? "Close navigation menu" : "Open navigation menu"
+                }
+              >
+                {mobileOpen ? (
+                  <X className="h-4.5 w-4.5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
+
+          {/* Desktop High-Opacity Frosted Mega-Dropdown for Solutions */}
+          {solutionsOpen && (
+            <div
+              onMouseEnter={() => {
+                if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+              }}
+              onMouseLeave={scheduleCloseMenu}
+              className="sd-dropdown-panel sd-drawer-in pointer-events-auto relative z-50 mx-auto mt-2.5 hidden max-w-3xl rounded-3xl p-4 text-[var(--sd-text)] lg:block"
+            >
+              <div className="grid gap-2 sm:grid-cols-2">
+                {SOLUTION_PILLARS.map((pillar) => (
+                  <Link
+                    key={pillar.slug}
+                    href={`/solutions/${pillar.slug}`}
+                    prefetch={true}
+                    onClick={() => setSolutionsOpen(false)}
+                    className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-all duration-150 hover:border-[var(--sd-border)] hover:bg-[var(--sd-surface)]/80"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] transition-colors group-hover:border-[#263F35]/40 group-hover:bg-[#263F35] group-hover:text-white">
+                      <IconResolver name={pillar.iconKey} className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <p className="font-heading truncate text-xs font-bold text-[var(--sd-text)]">
+                          {pillar.title}
+                        </p>
+                        <span className="font-code text-[11px] text-[var(--sd-muted)]">
+                          {pillar.code}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[var(--sd-muted)]">
+                        {pillar.headline}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-3 px-2 text-xs">
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/systems"
+                    prefetch={true}
+                    onClick={() => setSolutionsOpen(false)}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)] hover:text-[#263F35] dark:hover:text-[#C9EF36]"
+                  >
+                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>12-System Portfolio</span>
+                  </Link>
+                  <Link
+                    href="/dme"
+                    prefetch={true}
+                    onClick={() => setSolutionsOpen(false)}
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
+                  >
+                    <Database className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Data Mgmt (DME)</span>
+                  </Link>
+                </div>
+                <Link
+                  href="/solutions"
+                  prefetch={true}
+                  onClick={() => setSolutionsOpen(false)}
+                  className="inline-flex items-center gap-1 font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+                >
+                  <span>All Solutions</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Mobile Drawer */}
+          {mobileOpen && (
+            <div className="sd-dropdown-panel pointer-events-auto sd-drawer-in mx-auto mt-2.5 max-w-md rounded-3xl p-4 text-[var(--sd-text)] lg:hidden">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                {[...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS].map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      prefetch={true}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
+                        active
+                          ? "bg-[var(--sd-surface-2)]/85 font-semibold text-[var(--sd-text)]"
+                          : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)]/55 hover:text-[var(--sd-text)]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {active && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="mt-4 border-t border-[var(--sd-border)] pt-4">
+                <DiscoveryCallTrigger
+                  sourceLabel="Mobile Menu — Discuss Your System"
+                  onBeforeOpen={() => setMobileOpen(false)}
+                  className="btn-sheen flex w-full items-center justify-center gap-2 rounded-full bg-[#263F35] px-4 py-3 text-xs font-bold tracking-wide text-white"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.primaryCtaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </DiscoveryCallTrigger>
+                <p className="mt-2.5 text-center text-xs text-[var(--sd-muted)]">
+                  {SITE_CONFIG.location} · {SITE_CONFIG.email}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-    </header>
+      </header>
+
+      {/* Hanging Pull-Cord Lamp Theme Switcher (Desktop lg+) */}
+      <PullLampToggle />
+    </>
   );
 }

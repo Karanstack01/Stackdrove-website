@@ -19,7 +19,7 @@ export default function ServicesPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-16 pt-28 text-white sm:pb-20 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FF8A00] uppercase">
+          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
             Services
           </p>
           <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -35,7 +35,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#FF8A00]/60 hover:text-white"
+                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#263F35]/60 hover:text-white"
               >
                 {service.order}. {service.shortTitle}
               </a>
@@ -60,12 +60,12 @@ export default function ServicesPage() {
               >
                 <div className="grid lg:grid-cols-12">
                   {/* Left Summary */}
-                  <div className="bg-[#0B1220] p-7 text-white lg:col-span-4 lg:p-8">
+                  <div className="bg-[#242B27] p-7 text-white lg:col-span-4 lg:p-8">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9A4E00]/20 text-[#FF8A00] ring-1 ring-[#FF8A00]/30">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9F0E9] text-[#263F35] ring-1 ring-[#263F35]/20 dark:bg-[#263F35] dark:text-[#C9EF36] dark:ring-[#C9EF36]/30">
                         <IconResolver name={service.iconKey} className="h-6 w-6" />
                       </span>
-                      <span className="font-heading text-xs font-bold tracking-[0.2em] text-[#FF8A00]">
+                      <span className="font-heading text-xs font-bold tracking-[0.2em] text-[#263F35]">
                         PILLAR {service.order}
                       </span>
                     </div>
@@ -76,7 +76,7 @@ export default function ServicesPage() {
                       {service.summary}
                     </p>
                     <div className="mt-6 border-t border-white/12 pt-5">
-                      <p className="text-[11px] font-bold tracking-wider text-[#FF8A00] uppercase">
+                      <p className="text-[11px] font-bold tracking-wider text-[#263F35] uppercase">
                         Business Problem Addressed
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]/90">
@@ -86,7 +86,7 @@ export default function ServicesPage() {
                     <DiscoveryCallTrigger
                       defaultService={service.title}
                       sourceLabel={`Service Pillar: ${service.title} — Discovery Call`}
-                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 rounded-full bg-[#FF8A00] px-5 py-2.5 text-xs font-extrabold tracking-wide text-[#0B1220] uppercase transition-colors hover:bg-[#FFA133]"
+                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#263F35] hover:text-white"
                     >
                       <span>Discuss This Service</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

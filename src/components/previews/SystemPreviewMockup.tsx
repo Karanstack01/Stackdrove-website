@@ -24,37 +24,37 @@ interface PreviewConfig {
 
 const PREVIEW_CONFIGS: Record<SystemItem["previewType"], PreviewConfig> = {
   crm: {
-    header: "CRM · Lead & Pipeline Console",
-    badge: "Sales Pipeline",
-    columns: ["Lead Reference", "Stage", "Next Action"],
+    header: "CRM Console",
+    badge: "Pipeline",
+    columns: ["Account", "Stage", "Action"],
     rows: [
-      { col1: "Account Alpha", col2: "Qualified", col3: "Discovery call", accent: true },
-      { col1: "Account Beta", col2: "Proposal", col3: "Follow-up due" },
-      { col1: "Account Gamma", col2: "New Intake", col3: "Assign owner" },
-      { col1: "Account Delta", col2: "Negotiation", col3: "Scope review" },
+      { col1: "Account Alpha", col2: "Qualified", col3: "Call booked", accent: true },
+      { col1: "Account Beta", col2: "Proposal", col3: "Follow-up" },
+      { col1: "Account Gamma", col2: "Intake", col3: "Assign" },
+      { col1: "Account Delta", col2: "Review", col3: "Scope" },
     ],
     metrics: [
-      { label: "Pipeline Stages", value: "Structured" },
-      { label: "Lead Ownership", value: "Assigned" },
-      { label: "Follow-ups", value: "Scheduled" },
+      { label: "Stages", value: "Structured" },
+      { label: "Owners", value: "Assigned" },
+      { label: "Follow-up", value: "Scheduled" },
     ],
     barSeries: [82, 66, 54, 72, 48, 60],
     footerNote: "Centralized customer timeline & stage tracking",
   },
   hrms: {
-    header: "HRMS · Employee Operations Portal",
+    header: "HRMS Portal",
     badge: "People Ops",
     columns: ["Workflow", "Scope", "Control"],
     rows: [
-      { col1: "Employee Directory", col2: "All Depts", col3: "Role-Scoped", accent: true },
-      { col1: "Leave Requests", col2: "Multi-Level", col3: "Manager Queue" },
-      { col1: "Asset Allocation", col2: "Handover Log", col3: "Tracked" },
-      { col1: "HR Letters & Docs", col2: "Vault", col3: "Verified" },
+      { col1: "Directory", col2: "All Depts", col3: "Role-Based", accent: true },
+      { col1: "Leave Queue", col2: "Multi-Level", col3: "Manager" },
+      { col1: "Assets Log", col2: "Handover", col3: "Tracked" },
+      { col1: "HR Vault", col2: "Letters", col3: "Verified" },
     ],
     metrics: [
       { label: "Records", value: "Unified" },
       { label: "Approvals", value: "Audited" },
-      { label: "Access", value: "Role-Based" },
+      { label: "Access", value: "Scoped" },
     ],
     barSeries: [70, 88, 76, 92, 84, 90],
     footerNote: "Self-service employee & HR lifecycle workflows",
@@ -114,9 +114,9 @@ const PREVIEW_CONFIGS: Record<SystemItem["previewType"], PreviewConfig> = {
     footerNote: "Visibility across stock movements & company assets",
   },
   invoice: {
-    header: "Invoice & Payment Recovery Register",
+    header: "Invoice Register",
     badge: "Receivables",
-    columns: ["Account Ref", "Due Window", "Reminder State"],
+    columns: ["Reference", "Window", "State"],
     rows: [
       { col1: "Invoice Ref-01", col2: "Upcoming", col3: "Scheduled", accent: true },
       { col1: "Invoice Ref-02", col2: "Due Today", col3: "Dispatched" },
@@ -124,12 +124,12 @@ const PREVIEW_CONFIGS: Record<SystemItem["previewType"], PreviewConfig> = {
       { col1: "Invoice Ref-04", col2: "Received", col3: "Stopped" },
     ],
     metrics: [
-      { label: "Monitoring", value: "Automated" },
-      { label: "Reminders", value: "Email / WA" },
-      { label: "Stop Rule", value: "On Payment" },
+      { label: "Monitor", value: "Automated" },
+      { label: "Alerts", value: "Email / WA" },
+      { label: "Stop Rule", value: "On Paid" },
     ],
     barSeries: [88, 72, 64, 50, 78, 60],
-    footerNote: "Automated due-date monitoring & polite follow-up cadence",
+    footerNote: "Automated due-date monitoring & follow-up cadence",
   },
   expense: {
     header: "Expense & Reimbursement Ledger",
@@ -250,39 +250,39 @@ export function SystemPreviewMockup({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-white/15 bg-gradient-to-br from-[#1E293B]/95 via-[#0B1220]/95 to-[#0B1220]/98 text-[#E2E8F0] backdrop-blur-xl transition-all duration-500 ${
+      className={`overflow-hidden rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] transition-all duration-300 ${
         isCompact
-          ? "shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_24px_-12px_rgba(0,0,0,0.45)]"
-          : "shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_32px_68px_-24px_rgba(0,0,0,0.75)]"
+          ? "shadow-[0_6px_18px_-12px_rgba(36,43,39,0.16)]"
+          : "shadow-[0_24px_56px_-24px_rgba(36,43,39,0.28)]"
       }`}
     >
       {/* Window Header */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3.5 py-2.5">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-white/20" />
-          <span className="h-2 w-2 rounded-full bg-[#9A4E00]" />
-          <span className="h-2 w-2 rounded-full bg-[#FFFFFF]" />
-          <span className="ml-1 truncate font-heading text-[11px] font-semibold tracking-wider text-white/85 uppercase sm:text-[11px]">
+      <div className={`flex items-center justify-between gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface)] ${isCompact ? "px-3 py-2" : "px-3.5 py-2.5"}`}>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)]" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-muted)]/50" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
+          <span className="ml-1 truncate font-heading text-[11px] font-semibold tracking-wider text-[var(--sd-text)] uppercase">
             {cfg.header}
           </span>
         </div>
-        <span className="shrink-0 rounded border border-white/15 bg-white/8 px-2 py-0.5 text-[11px] font-semibold text-[#FFFFFF]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-text)]">
           {cfg.badge}
         </span>
       </div>
 
-      <div className={isCompact ? "space-y-3 p-3.5" : "space-y-5 p-5 sm:p-6"}>
+      <div className={isCompact ? "space-y-2 p-2.5" : "space-y-5 p-5 sm:p-6"}>
         {/* Top Metrics Strip */}
-        <div className="grid grid-cols-3 gap-2">
+        <div className={`grid grid-cols-3 ${isCompact ? "gap-1.5" : "gap-2"}`}>
           {cfg.metrics.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-md border border-white/10 bg-[#0B1220]/70 px-2.5 py-2"
+              className={`rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] ${isCompact ? "px-2 py-1.5" : "px-2.5 py-2"}`}
             >
-              <p className="text-[11px] font-medium tracking-wider text-[#E2E8F0]/55 uppercase">
+              <p className="truncate whitespace-nowrap text-[11px] font-medium tracking-wider text-[var(--sd-muted)] uppercase">
                 {metric.label}
               </p>
-              <p className="font-heading mt-0.5 truncate text-[11px] font-bold text-white sm:text-xs">
+              <p className="font-heading mt-0.5 truncate whitespace-nowrap text-[11.5px] font-bold text-[var(--sd-text)]">
                 {metric.value}
               </p>
             </div>
@@ -291,28 +291,28 @@ export function SystemPreviewMockup({
 
         {/* Mini Bar Chart for visual rhythm on detailed view */}
         {!isCompact && (
-          <div className="rounded-md border border-white/10 bg-[#101A2E] p-4">
-            <div className="mb-3 flex items-center justify-between text-[11px] font-semibold tracking-wider text-[#E2E8F0]/65 uppercase">
+          <div className="rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] p-4">
+            <div className="mb-3 flex items-center justify-between text-[11px] font-semibold tracking-wider text-[var(--sd-text)] uppercase">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#FFFFFF]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#263F35]" />
                 Representative Operational Rhythm
               </span>
-              <span className="text-[#E2E8F0]/45">Illustrative Layout</span>
+              <span className="text-[var(--sd-muted)]">Illustrative Layout</span>
             </div>
             <div className="flex h-20 items-end gap-2">
               {cfg.barSeries.map((height, idx) => (
                 <div key={idx} className="flex flex-1 flex-col items-center gap-1">
-                  <div className="flex h-16 w-full items-end rounded-sm bg-white/5 p-0.5">
+                  <div className="flex h-16 w-full items-end rounded-sm bg-[var(--sd-surface-2)]/60 p-0.5">
                     <div
                       className={`w-full rounded-sm ${
                         idx === cfg.barSeries.length - 1
-                          ? "bg-[#FFFFFF]"
-                          : "bg-[#9A4E00]"
+                          ? "bg-[#263F35]"
+                          : "bg-[#475569]/65 dark:bg-slate-400/60"
                       }`}
                       style={{ height: `${height}%` }}
                     />
                   </div>
-                  <span className="text-[11px] text-[#E2E8F0]/45">
+                  <span className="text-[11px] text-[var(--sd-muted)]">
                     P{idx + 1}
                   </span>
                 </div>
@@ -322,47 +322,47 @@ export function SystemPreviewMockup({
         )}
 
         {/* Structured Table */}
-        <div className="overflow-hidden rounded-md border border-white/10 bg-[#101A2E]">
-          <div className="grid grid-cols-12 border-b border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-[#E2E8F0]/55 uppercase">
-            <span className="col-span-5">{cfg.columns[0]}</span>
-            <span className="col-span-4">{cfg.columns[1]}</span>
-            <span className="col-span-3 text-right">{cfg.columns[2]}</span>
+        <div className="overflow-hidden rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)]">
+          <div className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}>
+            <span className="col-span-5 truncate whitespace-nowrap">{cfg.columns[0]}</span>
+            <span className="col-span-4 truncate whitespace-nowrap">{cfg.columns[1]}</span>
+            <span className="col-span-3 truncate whitespace-nowrap text-right">{cfg.columns[2]}</span>
           </div>
-          {(isCompact ? cfg.rows.slice(0, 3) : cfg.rows).map((row) => (
+          {(isCompact ? cfg.rows.slice(0, 2) : cfg.rows).map((row) => (
             <div
               key={row.col1}
-              className="grid grid-cols-12 items-center border-b border-white/5 px-3 py-2 text-[11px] last:border-none sm:text-[11px]"
+              className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] text-[11px] last:border-none ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}
             >
-              <span className="col-span-5 flex items-center gap-1.5 truncate font-medium text-white">
+              <span className="col-span-5 flex min-w-0 items-center gap-1.5 font-medium text-[var(--sd-text)]">
                 {row.accent ? (
-                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#FFFFFF]" />
+                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#263F35]" />
                 ) : (
-                  <Clock className="h-3 w-3 shrink-0 text-[#FFE0B8]" />
+                  <Clock className="h-3 w-3 shrink-0 text-[var(--sd-muted)]" />
                 )}
                 <span className="truncate">{row.col1}</span>
               </span>
-              <span className="col-span-4 truncate text-[#E2E8F0]/70">
+              <span className="col-span-4 truncate text-[var(--sd-muted)]">
                 {row.col2}
               </span>
-              <span className="col-span-3 truncate text-right font-semibold text-[#FFFFFF]">
+              <span className="col-span-3 truncate text-right font-semibold text-[var(--sd-text)]">
                 {row.col3}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Footer note */}
-        <div className="flex items-center justify-between gap-2 text-[11px] text-[#E2E8F0]/55">
-          <span className="inline-flex items-center gap-1.5 truncate">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#FFE0B8]" />
-            <span className="truncate">{cfg.footerNote}</span>
-          </span>
-          {!isCompact && (
-            <span className="inline-flex shrink-0 items-center gap-1 text-[#E2E8F0]/45">
+        {/* Footer note (detailed view only to keep flipped card concise) */}
+        {!isCompact && (
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--sd-muted)]">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--sd-muted)]" />
+              <span className="truncate">{cfg.footerNote}</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-[var(--sd-muted)]">
               Demo UI <ArrowRight className="h-3 w-3" />
             </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

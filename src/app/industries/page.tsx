@@ -55,10 +55,10 @@ export default function IndustriesPage() {
               >
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                   <div className="lg:col-span-5">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#0B1220] text-[#FFFFFF]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#242B27] text-[#FFFFFF]">
                       <IconResolver name={industry.iconKey} className="h-6 w-6" />
                     </span>
-                    <h2 className="font-heading mt-4 text-2xl font-bold text-[#0B1220]">
+                    <h2 className="font-heading mt-4 text-2xl font-bold text-[#242B27]">
                       {industry.name}
                     </h2>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
@@ -67,16 +67,16 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="lg:col-span-4">
-                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                       Common Operational Friction
                     </h3>
                     <ul className="mt-3.5 space-y-2.5">
                       {industry.challenges.map((c) => (
                         <li
                           key={c}
-                          className="flex items-start gap-2.5 text-sm text-[#0B1220]"
+                          className="flex items-start gap-2.5 text-sm text-[#242B27]"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A4E00]" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#263F35]" />
                           <span>{c}</span>
                         </li>
                       ))}
@@ -84,7 +84,7 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="lg:col-span-3">
-                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                       Relevant Systems
                     </h3>
                     <div className="mt-3.5 flex flex-col gap-2">
@@ -93,7 +93,7 @@ export default function IndustriesPage() {
                           <Link
                             key={sys.slug}
                             href={`/systems/${sys.slug}`}
-                            className="inline-flex items-center justify-between rounded-md border border-[#0B1220]/12 bg-[#F1F5F9] px-3 py-2 text-xs font-semibold text-[#0B1220] transition-colors hover:border-[#9A4E00] hover:bg-[#0B1220] hover:text-white"
+                            className="inline-flex items-center justify-between rounded-md border border-[#242B27]/12 bg-[#F5F4EC] px-3 py-2 text-xs font-semibold text-[#242B27] transition-colors hover:border-[#263F35] hover:bg-[#242B27] hover:text-white"
                           >
                             <span className="truncate">{sys.shortName}</span>
                             <ArrowRight className="h-3.5 w-3.5 shrink-0" />

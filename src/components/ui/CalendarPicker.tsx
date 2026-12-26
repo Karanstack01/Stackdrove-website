@@ -98,13 +98,13 @@ export function CalendarPicker({
 
   return (
     <div
-      className={`rounded-2xl border bg-[var(--sd-surface)] p-3.5 ${
+      className={`rounded-2xl border bg-[var(--sd-surface)] p-2.5 ${
         hasError ? "border-red-500" : "border-[var(--sd-border-strong)]"
       }`}
     >
       {/* Month Header */}
-      <div className="mb-3 flex items-center justify-between">
-        <span className="font-heading text-sm font-bold text-[var(--sd-text)]">
+      <div className="mb-2 flex items-center justify-between">
+        <span className="font-heading text-[13px] font-bold text-[var(--sd-text)]">
           {MONTHS[viewMonth]} {viewYear}
         </span>
         <div className="flex items-center gap-1">
@@ -141,10 +141,10 @@ export function CalendarPicker({
       </div>
 
       {/* Day Grid */}
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 gap-0.5">
         {cells.map((cell, idx) => {
           if (!cell) {
-            return <span key={`empty-${idx}`} className="h-8 w-full" />;
+            return <span key={`empty-${idx}`} className="h-7 w-full" />;
           }
           const isSelected = cell.iso === value;
           const isToday = cell.iso === today.iso;
@@ -156,44 +156,59 @@ export function CalendarPicker({
               disabled={cell.isPast}
               onClick={() => onChange(cell.iso)}
               aria-pressed={isSelected}
-              className={`relative flex h-8 w-full items-center justify-center rounded-lg text-xs font-semibold transition-all duration-150 ${
+              className={`relative flex h-7 w-full items-center justify-center rounded-md text-xs font-semibold transition-all duration-150 ${
                 isSelected
-                  ? "bg-[var(--sd-accent)] text-white dark:text-[#0B1220] shadow-sm"
+                  ? "bg-[#263F35] text-white shadow-[0_6px_14px_-6px_rgba(38,63,53,0.55)]"
                   : cell.isPast
                   ? "cursor-not-allowed text-[var(--sd-muted)]/35"
                   : isToday
-                  ? "border border-[var(--sd-accent)]/60 bg-[var(--sd-accent-soft)] text-[var(--sd-accent)]"
+                  ? "border border-[#263F35]/45 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/50 dark:bg-[#263F35]/25 dark:text-[#D7F562]"
                   : "text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
               }`}
             >
               {cell.day}
               {isToday && !isSelected && (
-                <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[var(--sd-accent)]" />
+                <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Selected Summary Footer */}
-      <div className="mt-3 flex items-center justify-between border-t border-[var(--sd-border)] pt-2.5 text-[11px]">
+      {/* Selected Summary Footer with 1-click Today / Tomorrow */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-2 text-[11px]">
         <span className="text-[var(--sd-muted)]">
           Selected:{" "}
           <strong className="text-[var(--sd-text)]">
             {value || "Pick a date"}
           </strong>
         </span>
-        <button
-          type="button"
-          onClick={() => {
-            setViewYear(today.year);
-            setViewMonth(today.month);
-            onChange(today.iso);
-          }}
-          className="font-semibold text-[var(--sd-accent)] hover:underline"
-        >
-          Today
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setViewYear(today.year);
+              setViewMonth(today.month);
+              onChange(today.iso);
+            }}
+            className="font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+          >
+            Today
+          </button>
+          <span className="text-[var(--sd-border-strong)]" aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => {
+              const tmr = new Date(today.year, today.month, today.day + 1);
+              setViewYear(tmr.getFullYear());
+              setViewMonth(tmr.getMonth());
+              onChange(toIsoDate(tmr.getFullYear(), tmr.getMonth(), tmr.getDate()));
+            }}
+            className="font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+          >
+            Tomorrow
+          </button>
+        </div>
       </div>
     </div>
   );

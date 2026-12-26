@@ -50,7 +50,7 @@ export default async function InsightDetailPage({
             <span>Back to Insights</span>
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
-            <span className="rounded bg-[#FFFFFF] px-2.5 py-1 text-[#0B1220] uppercase">
+            <span className="rounded bg-[#FFFFFF] px-2.5 py-1 text-[#242B27] uppercase">
               {article.category}
             </span>
             <span className="inline-flex items-center gap-1 text-[#E2E8F0]/75">
@@ -70,17 +70,17 @@ export default async function InsightDetailPage({
       <article className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
           {/* Key Takeaways */}
-          <div className="rounded-xl border border-[#0B1220]/12 bg-[#E2E8F0] p-6 sm:p-7">
-            <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+          <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-6 sm:p-7">
+            <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
               Key Takeaways
             </p>
             <ul className="mt-4 space-y-2.5">
               {article.keyTakeaways.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm font-medium text-[#0B1220]"
+                  className="flex items-start gap-2.5 text-sm font-medium text-[#242B27]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9A4E00]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -91,7 +91,7 @@ export default async function InsightDetailPage({
           <div className="mt-10 space-y-10">
             {article.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="font-heading text-2xl font-bold text-[#0B1220]">
+                <h2 className="font-heading text-2xl font-bold text-[#242B27]">
                   {section.heading}
                 </h2>
                 <div className="mt-3.5 space-y-4 text-base leading-relaxed text-[#475569]">
@@ -105,8 +105,8 @@ export default async function InsightDetailPage({
 
           {/* Related Systems */}
           {relatedSystems.length > 0 && (
-            <div className="mt-12 rounded-xl border border-[#0B1220]/12 bg-[#F1F5F9] p-6">
-              <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+            <div className="mt-12 rounded-xl border border-[#242B27]/12 bg-[#F5F4EC] p-6">
+              <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                 Related Systems in Our Portfolio
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
@@ -115,7 +115,7 @@ export default async function InsightDetailPage({
                     <Link
                       key={sys.slug}
                       href={`/systems/${sys.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#0B1220] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#242B27] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B]"
                     >
                       <span>{sys.shortName}</span>
                       <ArrowRight className="h-3.5 w-3.5" />

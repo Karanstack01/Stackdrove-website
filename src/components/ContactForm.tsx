@@ -143,10 +143,10 @@ export function ContactForm() {
   }
 
   const inputClass = (name: string) =>
-    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)] transition-colors ${
+    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-all duration-150 ${
       fieldErrors[name]
-        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600"
-        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[var(--sd-accent)] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[var(--sd-accent)]/15"
+        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
+        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
     }`;
 
   return (
@@ -392,7 +392,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sd-accent)] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[var(--sd-accent-hover)] disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>

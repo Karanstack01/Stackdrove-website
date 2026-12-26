@@ -32,14 +32,14 @@ export function ServiceInteractiveCard({
     <div className="flex flex-col justify-between p-7 lg:col-span-8 lg:p-8">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-full border border-[#0B1220]/12 bg-[#E2E8F0] p-1">
+          <div className="inline-flex rounded-full border border-[#242B27]/12 bg-[#E9F0E9] p-1 dark:border-[#F5F4EC]/14 dark:bg-[#171C19]">
             <button
               type="button"
               onClick={() => setTab("deliverables")}
               className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                 tab === "deliverables"
-                  ? "bg-[#0B1220] text-white"
-                  : "text-[#475569] hover:text-[#0B1220]"
+                  ? "bg-[#263F35] text-white dark:bg-[#C9EF36] dark:text-[#141916]"
+                  : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-[#F5F4EC]"
               }`}
             >
               Deliverables ({deliverables.length})
@@ -49,15 +49,15 @@ export function ServiceInteractiveCard({
               onClick={() => setTab("applications")}
               className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                 tab === "applications"
-                  ? "bg-[#FF8A00] text-[#0B1220]"
-                  : "text-[#475569] hover:text-[#0B1220]"
+                  ? "bg-[#263F35] text-white dark:bg-[#C9EF36] dark:text-[#141916]"
+                  : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-[#F5F4EC]"
               }`}
             >
               Use Cases ({typicalApplications.length})
             </button>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#475569]">
-            <IconResolver name={iconKey} className="h-3.5 w-3.5 text-[#9A4E00]" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4E5A53] dark:text-[#B2BDB6]">
+            <IconResolver name={iconKey} className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" />
             Pillar {order}
           </span>
         </div>
@@ -68,10 +68,10 @@ export function ServiceInteractiveCard({
               {deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 rounded-xl border border-[#0B1220]/8 bg-[#F1F5F9] p-3.5 text-sm text-[#0B1220]"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#242B27]/10 bg-[#F5F4EC] p-3.5 text-sm text-[#242B27] dark:border-[#F5F4EC]/12 dark:bg-[#171C19] dark:text-[#F5F4EC]"
                 >
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9A4E00]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35] dark:text-[#C9EF36]"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -83,9 +83,9 @@ export function ServiceInteractiveCard({
               {typicalApplications.map((app) => (
                 <li
                   key={app}
-                  className="flex items-start gap-2.5 rounded-xl border border-[#9A4E00]/20 bg-[#0B1220] p-3.5 text-sm text-[#FFE0B8]"
+                  className="flex items-start gap-2.5 rounded-xl border border-[#263F35]/20 bg-[#242B27] p-3.5 text-sm text-[#F5F4EC] dark:border-[#C9EF36]/25 dark:bg-[#171C19] dark:text-[#D7F562]"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A4E00]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9EF36]" />
                   <span>{app}</span>
                 </li>
               ))}
@@ -95,9 +95,9 @@ export function ServiceInteractiveCard({
       </div>
 
       {relatedSystems.length > 0 && (
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#0B1220]/10 pt-5">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#242B27]/10 pt-5 dark:border-[#F5F4EC]/12">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold tracking-[0.12em] text-[#475569] uppercase">
+            <span className="text-[11px] font-bold tracking-[0.12em] text-[#4E5A53] uppercase dark:text-[#B2BDB6]">
               Related Systems:
             </span>
             {relatedSystems.map((sys) => (
@@ -105,14 +105,14 @@ export function ServiceInteractiveCard({
                 key={sys.slug}
                 href={`/systems/${sys.slug}`}
                 prefetch={true}
-                className="inline-flex items-center gap-1 rounded-full border border-[#0B1220]/12 bg-[#E2E8F0] px-3 py-1 text-xs font-semibold text-[#0B1220] transition-colors hover:bg-[#0B1220] hover:text-[#FF8A00]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#242B27]/15 bg-[#E9F0E9] px-3 py-1 text-xs font-semibold text-[#242B27] transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white dark:border-[#C9EF36]/30 dark:bg-[#242B27] dark:text-[#F5F4EC] dark:hover:border-[#C9EF36] dark:hover:bg-[#C9EF36] dark:hover:text-[#141916]"
               >
                 <span>{sys.shortName}</span>
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
               </Link>
             ))}
           </div>
-          <span className="hidden text-[11px] text-[#475569] xl:inline">
+          <span className="hidden text-[11px] text-[#4E5A53] xl:inline dark:text-[#B2BDB6]">
             {summary.length > 0 && problem.length > 0 ? title : ""}
           </span>
         </div>

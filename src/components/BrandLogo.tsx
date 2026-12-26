@@ -1,26 +1,36 @@
 import Image from "next/image";
 
 interface BrandLogoProps {
-  variant?: "light" | "dark" | "mark";
+  variant?: "light" | "dark" | "forest" | "mark" | "mark-light" | "mark-forest";
   className?: string;
 }
 
 /**
- * Renders the official StackDrove Brand Book logo assets.
- * Source files originate from /Brand/ (stackdrove-brand-book (1).pdf).
- * - "dark":  #0B1220 logo for white / light backgrounds (stackdrove-color.svg)
- * - "light": #FFFFFF logo for #0B1220 / dark backgrounds (stackdrove-inverse.svg)
- * - "mark":  Standalone flowing-piping S mark
+ * Renders the official Stackdrove logo assets sourced directly from /SD/logos/.
+ * - "dark":        Exact stackdrove-primary-black-transparent-4k.png (light backgrounds)
+ * - "light":       Exact stackdrove-primary-white-transparent-4k.png (dark backgrounds)
+ * - "forest":      Deep forest green (#263F35) variant
+ * - "mark":        Standalone architectural SD symbol (#000000)
+ * - "mark-light":  Standalone architectural SD symbol (#FFFFFF)
+ * - "mark-forest": Standalone architectural SD symbol (#263F35)
  */
 export function BrandLogo({ variant = "dark", className = "" }: BrandLogoProps) {
-  if (variant === "mark") {
+  if (variant === "mark" || variant === "mark-light" || variant === "mark-forest") {
+    const src =
+      variant === "mark-light"
+        ? "/brand/sd-symbol-light.png"
+        : variant === "mark-forest"
+        ? "/brand/sd-symbol-forest.png"
+        : "/brand/sd-symbol-dark.png";
+
     return (
       <Image
-        src="/brand/stackdrove-mark.svg"
-        alt="StackDrove"
+        src={src}
+        alt="Stackdrove"
         width={36}
         height={36}
-        className={`h-9 w-9 shrink-0 ${className}`}
+        unoptimized
+        className={`h-9 w-9 shrink-0 object-contain ${className}`}
         priority
       />
     );
@@ -28,16 +38,19 @@ export function BrandLogo({ variant = "dark", className = "" }: BrandLogoProps) 
 
   const src =
     variant === "light"
-      ? "/brand/stackdrove-logo-light.svg"
-      : "/brand/stackdrove-logo-dark.svg";
+      ? "/brand/stackdrove-primary-white-transparent-4k.png"
+      : variant === "forest"
+      ? "/brand/sd-logo-forest.png"
+      : "/brand/stackdrove-primary-black-transparent-4k.png";
 
   return (
     <Image
       src={src}
-      alt="StackDrove"
-      width={150}
-      height={40}
-      className={`h-8 w-auto shrink-0 sm:h-9 ${className}`}
+      alt="Stackdrove"
+      width={5325}
+      height={1240}
+      unoptimized
+      className={`h-8 w-auto shrink-0 object-contain sm:h-9 ${className}`}
       priority
     />
   );

@@ -9,12 +9,12 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
 import { IconResolver } from "@/components/IconResolver";
 import { SystemPreviewMockup } from "@/components/previews/SystemPreviewMockup";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getRelatedSystems, type SystemItem } from "@/data/systems";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 interface SystemDetailViewProps {
   system: SystemItem;
@@ -65,18 +65,17 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={SITE_CONFIG.discoveryCallUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sheen btn-sheen-dark focus-orange inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0B1220] transition-all duration-300 hover:-translate-y-0.5 transition-colors hover:bg-[#FFE0B8]"
+                <DiscoveryCallTrigger
+                  defaultService={system.name}
+                  sourceLabel={`System Detail — ${system.shortName}`}
+                  className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
                 >
                   <span>Discuss This System</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </DiscoveryCallTrigger>
                 <Link
                   href="/contact"
-                  className="glass-pill-dark focus-orange inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+                  className="glass-pill-dark focus-royal inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
                 >
                   <span>Request Walkthrough</span>
                 </Link>
@@ -97,13 +96,13 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       </section>
 
       {/* 02 & 03. BUSINESS CHALLENGE & SOLUTION */}
-      <section className="border-b border-[#0B1220]/10 ambient-light py-16 sm:py-20">
+      <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="glass-light rounded-2xl p-7 sm:p-8">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
               02 · Business Challenge
             </p>
-            <h2 className="font-heading mt-3 text-2xl font-bold text-[#0B1220]">
+            <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27]">
               Where manual operations break down
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
@@ -113,16 +112,16 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               {system.challengePoints.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm text-[#0B1220]"
+                  className="flex items-start gap-2.5 text-sm text-[#242B27]"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#242B27]" />
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-[#0B1220] bg-[#0B1220] p-7 text-white sm:p-8">
+          <div className="rounded-xl border border-[#242B27] bg-[#242B27] p-7 text-white sm:p-8">
             <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
               03 · Our Solution
             </p>
@@ -154,13 +153,13 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       </section>
 
       {/* 04. CORE MODULES */}
-      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-20">
+      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
             <Layers className="h-4 w-4" aria-hidden="true" />
             <span>04 · Core Modules</span>
           </div>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
             System architecture components
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,10 +168,10 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 key={mod}
                 className="flex items-center gap-3.5 glass-light glass-light-hover rounded-2xl p-5"
               >
-                <span className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0B1220] text-xs font-bold text-[#FFFFFF]">
+                <span className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#242B27] text-xs font-bold text-[#FFFFFF]">
                   0{idx + 1}
                 </span>
-                <span className="font-heading text-sm font-bold text-[#0B1220]">
+                <span className="font-heading text-sm font-bold text-[#242B27]">
                   {mod}
                 </span>
               </div>
@@ -182,12 +181,12 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       </section>
 
       {/* 05. HOW THE WORKFLOW OPERATES */}
-      <section className="border-b border-[#0B1220]/10 ambient-light py-16 sm:py-20">
+      <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
             05 · Workflow Operation
           </p>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#0B1220]">
+          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
             How the workflow operates end to end
           </h2>
 
@@ -198,17 +197,17 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 className="flex flex-col glass-light rounded-2xl p-5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-heading flex h-8 w-8 items-center justify-center rounded-full bg-[#9A4E00] text-xs font-bold text-white">
+                  <span className="font-heading flex h-8 w-8 items-center justify-center rounded-full bg-[#263F35] text-xs font-bold text-white">
                     {ws.step}
                   </span>
                   {idx < system.workflowSteps.length - 1 && (
                     <ArrowRight
-                      className="hidden h-4 w-4 text-[#0B1220]/30 md:block"
+                      className="hidden h-4 w-4 text-[#242B27]/30 md:block"
                       aria-hidden="true"
                     />
                   )}
                 </div>
-                <h3 className="font-heading mt-4 text-sm font-bold text-[#0B1220]">
+                <h3 className="font-heading mt-4 text-sm font-bold text-[#242B27]">
                   {ws.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#475569]">
@@ -221,25 +220,25 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       </section>
 
       {/* 06 & 07. FEATURES, BUSINESS VALUE, INTEGRATIONS, CAPABILITIES */}
-      <section className="border-b border-[#0B1220]/10 bg-white py-16 sm:py-20">
+      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-12 px-5 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Detailed Feature List */}
             <div className="lg:col-span-7">
-              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
                 06 · Detailed Capabilities
               </p>
-              <h2 className="font-heading mt-3 text-2xl font-bold text-[#0B1220] sm:text-3xl">
+              <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27] sm:text-3xl">
                 What this system includes
               </h2>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {system.features.map((feat) => (
                   <div
                     key={feat}
-                    className="flex items-start gap-2.5 glass-light glass-light-hover rounded-2xl p-3.5 text-sm text-[#0B1220]"
+                    className="flex items-start gap-2.5 glass-light glass-light-hover rounded-2xl p-3.5 text-sm text-[#242B27]"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#9A4E00]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]"
                       aria-hidden="true"
                     />
                     <span>{feat}</span>
@@ -250,17 +249,17 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
 
             {/* Business Value + Integrations */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-xl border border-[#0B1220]/12 bg-[#E2E8F0] p-6">
-                <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+              <div className="rounded-xl border border-[#242B27]/12 bg-[#E2E8F0] p-6">
+                <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                   07 · Business Value Supported
                 </p>
                 <ul className="mt-4 space-y-2.5">
                   {system.businessValue.map((val) => (
                     <li
                       key={val}
-                      className="flex items-start gap-2.5 text-sm font-medium text-[#0B1220]"
+                      className="flex items-start gap-2.5 text-sm font-medium text-[#242B27]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#242B27]" />
                       <span>{val}</span>
                     </li>
                   ))}
@@ -268,7 +267,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               </div>
 
               <div className="glass-light rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                   <Link2 className="h-4 w-4" aria-hidden="true" />
                   <span>Supported Integrations</span>
                 </div>
@@ -276,7 +275,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                   {system.supportedIntegrations.map((item) => (
                     <span
                       key={item}
-                      className="rounded-md border border-[#0B1220]/15 bg-[#F1F5F9] px-3 py-1.5 text-xs font-medium text-[#0B1220]"
+                      className="rounded-md border border-[#242B27]/15 bg-[#F5F4EC] px-3 py-1.5 text-xs font-medium text-[#242B27]"
                     >
                       {item}
                     </span>
@@ -285,7 +284,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               </div>
 
               <div className="glass-light rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9A4E00] uppercase">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Platform Controls</span>
                 </div>
@@ -293,7 +292,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                   {system.systemCapabilities.map((cap) => (
                     <div
                       key={cap}
-                      className="rounded-md bg-[#E2E8F0]/70 px-3 py-2 text-xs font-semibold text-[#0B1220]"
+                      className="rounded-md bg-[#E9F0E9] px-3 py-2 text-xs font-semibold text-[#242B27] dark:bg-[#242B27] dark:text-[#F5F4EC]"
                     >
                       {cap}
                     </div>
@@ -311,16 +310,16 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#9A4E00] uppercase">
+                <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
                   Connected Architecture
                 </p>
-                <h2 className="font-heading mt-2 text-2xl font-bold text-[#0B1220]">
+                <h2 className="font-heading mt-2 text-2xl font-bold text-[#242B27]">
                   Related systems in the portfolio
                 </h2>
               </div>
               <Link
                 href="/systems"
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#0B1220] hover:text-[#9A4E00]"
+                className="inline-flex items-center gap-1 text-sm font-bold text-[#242B27] hover:text-[#263F35]"
               >
                 <span>View All Systems</span>
                 <ArrowRight className="h-4 w-4" />
@@ -331,23 +330,23 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <Link
                   key={rel.slug}
                   href={`/systems/${rel.slug}`}
-                  className="group flex flex-col justify-between glass-light rounded-2xl p-6 transition-all hover:border-[#9A4E00] hover:shadow-md"
+                  className="group flex flex-col justify-between glass-light rounded-2xl p-6 transition-all hover:border-[#263F35] hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#0B1220] group-hover:bg-[#0B1220] group-hover:text-[#FFFFFF]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#242B27] group-hover:bg-[#242B27] group-hover:text-[#FFFFFF]">
                         <IconResolver name={rel.iconKey} className="h-5 w-5" />
                       </span>
                       <StatusBadge status={rel.status} />
                     </div>
-                    <h3 className="font-heading mt-4 text-base font-bold text-[#0B1220]">
+                    <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
                       {rel.name}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                       {rel.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#9A4E00] group-hover:text-[#0B1220]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#263F35] group-hover:text-[#242B27]">
                     Explore System <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>

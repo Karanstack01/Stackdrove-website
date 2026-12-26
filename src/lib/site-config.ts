@@ -1,3 +1,10 @@
+const resolvedSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "")
+).replace(/\/+$/, "");
+
 export const SITE_CONFIG = {
   company: "StackDrove",
   founder: "Karan Singh",
@@ -5,8 +12,7 @@ export const SITE_CONFIG = {
   founderPositioning:
     "Business Systems Engineering | IT Operations | Workflow Automation | Operational Intelligence",
   location: "New Delhi, India",
-  websiteUrl: "https://stackdrove-gpvl.arcada.app",
-  domain: "stackdrove-gpvl.arcada.app",
+  websiteUrl: resolvedSiteUrl || "http://localhost:3000",
   email: "stackdrove@gmail.com",
   tagline: "Build. Automate. Scale.",
   brandStatement: "Smarter Systems. Stronger Business.",
@@ -14,7 +20,6 @@ export const SITE_CONFIG = {
   primaryMarket: "Growing businesses and SMEs",
   primaryCtaLabel: "Discuss Your System",
   shortCtaLabel: "Discuss Your System",
-  discoveryCallUrl: "https://shorturl.at/CtVnw",
   primaryPositioning:
     "StackDrove is a Business Systems Engineering and Operations Automation company that helps businesses eliminate operational inefficiencies, automate repetitive processes, improve management visibility, and build scalable business infrastructure.",
   extendedDescription:
@@ -63,7 +68,7 @@ export const ALL_FOOTER_LINKS = {
   ],
   connect: [
     { label: "Contact & Inquiry", href: "/contact" },
-    { label: "Calendar Booking", href: SITE_CONFIG.discoveryCallUrl, external: true },
+    { label: "How It Works", href: "/how-we-work" },
     { label: "Privacy & Cookies", href: "/privacy" },
   ],
 } as const;
@@ -75,9 +80,9 @@ export const SYSTEM_STATUS_META = {
     description:
       "Core capability or automation genuinely engineered and demonstrated by StackDrove.",
     badgeClass:
-      "bg-[#0B1220] text-[#FF8A00] border border-[#0B1220]",
+      "bg-[#242B27] text-[#C9EF36] border border-[#242B27]",
     lightBadgeClass:
-      "bg-[#FF8A00]/18 text-[#FF8A00] border border-[#FF8A00]/40",
+      "bg-[#263F35] text-[#C9EF36] border border-[#C9EF36]/35",
   },
   in_development: {
     label: "In Development",
@@ -85,7 +90,7 @@ export const SYSTEM_STATUS_META = {
     description:
       "Backed by system development experience; actively being refined and expanded.",
     badgeClass:
-      "bg-[#0B1220]/10 text-[#0B1220] border border-[#0B1220]/25",
+      "bg-[#242B27]/10 text-[#242B27] border border-[#242B27]/25",
     lightBadgeClass:
       "bg-white/12 text-[#E2E8F0] border border-white/25",
   },
@@ -95,7 +100,7 @@ export const SYSTEM_STATUS_META = {
     description:
       "Solution architecture category that StackDrove can design and engineer custom to client requirements.",
     badgeClass:
-      "bg-[#E2E8F0] text-[#475569] border border-[#0B1220]/14",
+      "bg-[#E2E8F0] text-[#475569] border border-[#242B27]/14",
     lightBadgeClass:
       "bg-transparent text-[#94A3B8] border border-white/20",
   },

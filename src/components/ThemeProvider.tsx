@@ -91,21 +91,18 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className="focus-orange relative inline-flex h-9 w-[58px] shrink-0 items-center rounded-full border border-white/25 bg-white/10 p-1 transition-colors duration-200 hover:border-[#FF8A00]/60"
+      className="focus-royal inline-flex items-center gap-2 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/80 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-[var(--sd-text)] transition-colors duration-200 hover:border-[var(--sd-text)]/40"
     >
-      <span
-        className={`flex h-7 w-7 items-center justify-center rounded-full bg-[#FF8A00] text-[#0B1220] shadow-sm transition-transform duration-200 ${
-          isDark ? "translate-x-[22px]" : "translate-x-0"
-        }`}
-      >
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-sm">
         {isDark ? (
           <Moon className="h-3.5 w-3.5" aria-hidden="true" />
         ) : (
           <Sun className="h-3.5 w-3.5" aria-hidden="true" />
         )}
       </span>
-      <span className="sr-only">Toggle color theme</span>
+      <span className="whitespace-nowrap">
+        {isDark ? "Dark" : "Light"}
+      </span>
     </button>
   );
 }

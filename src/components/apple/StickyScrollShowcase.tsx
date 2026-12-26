@@ -112,7 +112,7 @@ export function StickyScrollShowcase() {
   return (
     <section className="ambient-dark relative border-y border-white/10 py-24 text-white sm:py-32">
       <div
-        className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#9A4E00]/[0.22] blur-[120px]"
+        className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#263F35]/[0.22] blur-[120px]"
         aria-hidden="true"
       />
 
@@ -126,7 +126,7 @@ export function StickyScrollShowcase() {
               We understand the business before engineering the solution.
             </h2>
           </div>
-          <p className="glass-pill-dark hanging-quote max-w-md rounded-2xl px-6 py-3.5 text-sm font-medium leading-relaxed text-[#FFE0B8]">
+          <p className="glass-pill-dark hanging-quote max-w-md rounded-2xl px-6 py-3.5 text-sm font-medium leading-relaxed text-[#D7F562]">
             &ldquo;{SITE_CONFIG.coreDifferentiator}&rdquo;
           </p>
         </div>
@@ -154,7 +154,7 @@ export function StickyScrollShowcase() {
                   <div className="flex w-full items-center justify-between">
                     <span
                       className={`font-heading text-xs font-bold tracking-[0.2em] uppercase transition-colors ${
-                        active ? "text-white" : "text-[#9A4E00]"
+                        active ? "text-white" : "text-[#263F35]"
                       }`}
                     >
                       STEP {item.step}
@@ -182,7 +182,7 @@ export function StickyScrollShowcase() {
               {/* Top stage status bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#0B1220]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#242B27]">
                     <CurrentIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -210,7 +210,7 @@ export function StickyScrollShowcase() {
                   {current.items.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-[#FFE0B8] backdrop-blur-md"
+                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-[#D7F562] backdrop-blur-md"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-white" />
                       <span>{point}</span>
@@ -223,7 +223,7 @@ export function StickyScrollShowcase() {
               <div className="border-t border-white/10 pt-6">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#9A4E00] via-[#9A4E00] to-[#FF8A00] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#263F35] via-[#263F35] to-[#263F35] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{ width: `${current.progress}%` }}
                   />
                 </div>

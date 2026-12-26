@@ -15,15 +15,15 @@ export function BlueprintShiftToggle({
   const [mode, setMode] = useState<"before" | "after">("after");
 
   return (
-    <div className="mt-6 rounded-2xl border border-[#0B1220]/10 bg-[#E2E8F0]/80 p-5">
+    <div className="mt-6 rounded-2xl border border-[#242B27]/10 bg-[#E9F0E9]/85 p-5 dark:border-[#F5F4EC]/12 dark:bg-[#171C19]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[11px] font-bold tracking-[0.14em] text-[#9A4E00] uppercase">
+        <p className="text-[11px] font-bold tracking-[0.14em] text-[#263F35] uppercase">
           Workflow Transformation View
         </p>
         <div
           role="tablist"
           aria-label="Compare before and after workflow"
-          className="inline-flex rounded-full border border-[#0B1220]/12 bg-white p-1"
+          className="inline-flex rounded-full border border-[#242B27]/12 bg-white p-1"
         >
           <button
             type="button"
@@ -32,8 +32,8 @@ export function BlueprintShiftToggle({
             onClick={() => setMode("before")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
               mode === "before"
-                ? "bg-[#0B1220] text-white"
-                : "text-[#475569] hover:text-[#0B1220]"
+                ? "bg-[#242B27] text-white"
+                : "text-[#475569] hover:text-[#242B27]"
             }`}
           >
             <Clock className="h-3 w-3" aria-hidden="true" />
@@ -46,8 +46,8 @@ export function BlueprintShiftToggle({
             onClick={() => setMode("after")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
               mode === "after"
-                ? "bg-[#FF8A00] text-[#0B1220]"
-                : "text-[#475569] hover:text-[#0B1220]"
+                ? "bg-[#263F35] text-white"
+                : "text-[#475569] hover:text-[#242B27]"
             }`}
           >
             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
@@ -60,13 +60,13 @@ export function BlueprintShiftToggle({
         key={mode}
         className={`sd-panel-in mt-4 rounded-xl border p-4 ${
           mode === "after"
-            ? "border-[#9A4E00]/30 bg-[#0B1220] text-white"
-            : "border-[#0B1220]/10 bg-white text-[#0B1220]"
+            ? "border-[#263F35]/30 bg-[#242B27] text-white"
+            : "border-[#242B27]/10 bg-white text-[#242B27]"
         }`}
       >
         <div className="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase">
           {mode === "after" ? (
-            <span className="inline-flex items-center gap-1.5 text-[#FF8A00]">
+            <span className="inline-flex items-center gap-1.5 text-[#263F35]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               Structured System State
             </span>
@@ -79,7 +79,7 @@ export function BlueprintShiftToggle({
         </div>
         <p
           className={`mt-2 text-sm leading-relaxed ${
-            mode === "after" ? "text-[#FFE0B8]" : "text-[#0B1220]"
+            mode === "after" ? "text-[#D7F562]" : "text-[#242B27]"
           }`}
         >
           {mode === "after" ? after : before}
