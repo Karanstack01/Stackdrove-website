@@ -39,7 +39,7 @@ export function OutcomeFlipCard({
             ? `Flip card ${number} back to summary`
             : `Flip card ${number} to see how we build it`
         }
-        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-all duration-200 ${
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ${
           flipped
             ? "border-[#263F35]/50 bg-[#263F35]/15 text-[var(--sd-text)] hover:bg-[#1C3028] hover:text-white"
             : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
@@ -60,16 +60,16 @@ export function OutcomeFlipCard({
           aria-hidden={flipped}
         >
           <div>
-            <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg bg-[var(--sd-surface-2)] text-xs font-bold text-[var(--sd-text)]">
+            <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg bg-[var(--sd-surface-2)] text-xs font-semibold text-[var(--sd-text)]">
               {number}
             </span>
             <p className="mt-4 pr-10 text-xs font-medium text-[var(--sd-muted)]">
-              <span className="mr-1.5 font-semibold tracking-wider text-[var(--sd-text)] uppercase">
+              <span className="mr-1.5 font-semibold tracking-wider text-[var(--sd-text)]">
                 Replaces:
               </span>
               {problem}
             </p>
-            <h3 className="font-heading mt-2 text-lg font-bold leading-snug text-[var(--sd-text)]">
+            <h3 className="font-heading mt-2 text-lg font-semibold leading-snug text-[var(--sd-text)]">
               {outcome}
             </h3>
             <p className="mt-2 text-sm font-normal leading-relaxed text-[var(--sd-muted)]">
@@ -98,7 +98,7 @@ export function OutcomeFlipCard({
           aria-hidden={!flipped}
         >
           <div>
-            <span className="font-heading block pr-12 text-[11px] font-semibold tracking-[0.16em] text-[var(--sd-muted)] uppercase">
+            <span className="font-heading block pr-12 text-xs font-semibold tracking-[0.01em] text-[var(--sd-muted)]">
               Architecture Flow · {number}
             </span>
             <p className="mt-2.5 text-[13px] font-normal leading-relaxed text-[var(--sd-muted)]">
@@ -110,7 +110,7 @@ export function OutcomeFlipCard({
                   key={step}
                   className="flex items-center gap-2.5 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3 py-2 text-xs font-medium text-[var(--sd-text)]"
                 >
-                  <span className="font-heading flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--sd-surface-2)] text-[11px] font-bold text-[var(--sd-text)]">
+                  <span className="font-heading flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--sd-surface-2)] text-xs font-semibold text-[var(--sd-text)]">
                     {i + 1}
                   </span>
                   <span>{step}</span>

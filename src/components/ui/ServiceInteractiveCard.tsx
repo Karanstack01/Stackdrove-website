@@ -36,7 +36,7 @@ export function ServiceInteractiveCard({
             <button
               type="button"
               onClick={() => setTab("deliverables")}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 tab === "deliverables"
                   ? "bg-[#263F35] text-white dark:bg-[#C9EF36] dark:text-[#141916]"
                   : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-[#F5F4EC]"
@@ -47,7 +47,7 @@ export function ServiceInteractiveCard({
             <button
               type="button"
               onClick={() => setTab("applications")}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 tab === "applications"
                   ? "bg-[#263F35] text-white dark:bg-[#C9EF36] dark:text-[#141916]"
                   : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-[#F5F4EC]"
@@ -56,7 +56,7 @@ export function ServiceInteractiveCard({
               Use Cases ({typicalApplications.length})
             </button>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4E5A53] dark:text-[#B2BDB6]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E5A53] dark:text-[#B2BDB6]">
             <IconResolver name={iconKey} className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" />
             Pillar {order}
           </span>
@@ -97,7 +97,7 @@ export function ServiceInteractiveCard({
       {relatedSystems.length > 0 && (
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#242B27]/10 pt-5 dark:border-[#F5F4EC]/12">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold tracking-[0.12em] text-[#4E5A53] uppercase dark:text-[#B2BDB6]">
+            <span className="text-xs font-semibold tracking-[0.01em] text-[#4E5A53] dark:text-[#B2BDB6]">
               Related Systems:
             </span>
             {relatedSystems.map((sys) => (
@@ -112,7 +112,7 @@ export function ServiceInteractiveCard({
               </Link>
             ))}
           </div>
-          <span className="hidden text-[11px] text-[#4E5A53] xl:inline dark:text-[#B2BDB6]">
+          <span className="hidden text-xs text-[#4E5A53] xl:inline dark:text-[#B2BDB6]">
             {summary.length > 0 && problem.length > 0 ? title : ""}
           </span>
         </div>

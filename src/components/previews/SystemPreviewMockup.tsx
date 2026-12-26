@@ -250,7 +250,7 @@ export function SystemPreviewMockup({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] transition-all duration-300 ${
+      className={`overflow-hidden rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
         isCompact
           ? "shadow-[0_6px_18px_-12px_rgba(36,43,39,0.16)]"
           : "shadow-[0_24px_56px_-24px_rgba(36,43,39,0.28)]"
@@ -262,11 +262,11 @@ export function SystemPreviewMockup({
           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)]" />
           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-muted)]/50" />
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
-          <span className="ml-1 truncate font-heading text-[11px] font-semibold tracking-wider text-[var(--sd-text)] uppercase">
+          <span className="ml-1 truncate font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)]">
             {cfg.header}
           </span>
         </div>
-        <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-text)]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-xs font-semibold text-[var(--sd-text)]">
           {cfg.badge}
         </span>
       </div>
@@ -279,10 +279,10 @@ export function SystemPreviewMockup({
               key={metric.label}
               className={`rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] ${isCompact ? "px-2 py-1.5" : "px-2.5 py-2"}`}
             >
-              <p className="truncate whitespace-nowrap text-[11px] font-medium tracking-wider text-[var(--sd-muted)] uppercase">
+              <p className="truncate whitespace-nowrap text-xs font-medium tracking-wider text-[var(--sd-muted)]">
                 {metric.label}
               </p>
-              <p className="font-heading mt-0.5 truncate whitespace-nowrap text-[11.5px] font-bold text-[var(--sd-text)]">
+              <p className="font-heading mt-0.5 truncate whitespace-nowrap text-xs font-semibold text-[var(--sd-text)]">
                 {metric.value}
               </p>
             </div>
@@ -292,7 +292,7 @@ export function SystemPreviewMockup({
         {/* Mini Bar Chart for visual rhythm on detailed view */}
         {!isCompact && (
           <div className="rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] p-4">
-            <div className="mb-3 flex items-center justify-between text-[11px] font-semibold tracking-wider text-[var(--sd-text)] uppercase">
+            <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-wider text-[var(--sd-text)]">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-[#263F35]" />
                 Representative Operational Rhythm
@@ -312,7 +312,7 @@ export function SystemPreviewMockup({
                       style={{ height: `${height}%` }}
                     />
                   </div>
-                  <span className="text-[11px] text-[var(--sd-muted)]">
+                  <span className="text-xs text-[var(--sd-muted)]">
                     P{idx + 1}
                   </span>
                 </div>
@@ -323,7 +323,7 @@ export function SystemPreviewMockup({
 
         {/* Structured Table */}
         <div className="overflow-hidden rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)]">
-          <div className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}>
+          <div className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 text-xs font-semibold tracking-wider text-[var(--sd-muted)] ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}>
             <span className="col-span-5 truncate whitespace-nowrap">{cfg.columns[0]}</span>
             <span className="col-span-4 truncate whitespace-nowrap">{cfg.columns[1]}</span>
             <span className="col-span-3 truncate whitespace-nowrap text-right">{cfg.columns[2]}</span>
@@ -331,7 +331,7 @@ export function SystemPreviewMockup({
           {(isCompact ? cfg.rows.slice(0, 2) : cfg.rows).map((row) => (
             <div
               key={row.col1}
-              className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] text-[11px] last:border-none ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}
+              className={`grid grid-cols-12 items-center gap-2 border-b border-[var(--sd-border)] text-xs last:border-none ${isCompact ? "px-2.5 py-1.5" : "px-3 py-2"}`}
             >
               <span className="col-span-5 flex min-w-0 items-center gap-1.5 font-medium text-[var(--sd-text)]">
                 {row.accent ? (
@@ -353,7 +353,7 @@ export function SystemPreviewMockup({
 
         {/* Footer note (detailed view only to keep flipped card concise) */}
         {!isCompact && (
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--sd-muted)]">
+          <div className="flex items-center justify-between gap-2 text-xs text-[var(--sd-muted)]">
             <span className="inline-flex min-w-0 items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--sd-muted)]" />
               <span className="truncate">{cfg.footerNote}</span>

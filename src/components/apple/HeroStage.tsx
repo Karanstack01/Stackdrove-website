@@ -207,7 +207,7 @@ export function HeroStage() {
   return (
     <section
       ref={sectionRef}
-      className="ambient-mist relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32"
+      className="ambient-mist relative overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32"
     >
       {/* Theme-matched isometric layered-geometry brand backdrop */}
       <GeometryBackdrop variant="hero" className="absolute inset-0" />
@@ -221,7 +221,7 @@ export function HeroStage() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Heading zone with wide zero-overlap 60fps orbiting module pills */}
         <div
-          className="fade-group relative mx-auto flex min-h-[400px] max-w-6xl items-center justify-center py-12 lg:min-h-[560px] lg:py-16"
+          className="fade-group relative mx-auto flex min-h-[288px] max-w-6xl items-center justify-center py-6 sm:min-h-[360px] sm:py-10 lg:min-h-[560px] lg:py-16"
           onMouseEnter={() => {
             pausedRef.current = true;
           }}
@@ -269,7 +269,7 @@ export function HeroStage() {
                     <p className="font-heading whitespace-nowrap text-xs font-semibold text-[var(--sd-text)]">
                       {node.label}
                     </p>
-                    <p className="whitespace-nowrap text-[11px] font-normal text-[var(--sd-muted)]">
+                    <p className="whitespace-nowrap text-xs font-normal text-[var(--sd-muted)]">
                       {node.sub}
                     </p>
                   </div>
@@ -286,9 +286,9 @@ export function HeroStage() {
             <Link
               href="/systems"
               prefetch={true}
-              className="sd-hero-1 glass-pill-light group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full py-1.5 pl-2 pr-4 text-xs font-semibold text-[var(--sd-text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#263F35]/60 sm:text-sm"
+              className="sd-hero-1 glass-pill-light group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full py-1.5 pl-2 pr-4 text-xs font-semibold text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 hover:border-[#263F35]/60 sm:text-sm"
             >
-              <span className="font-code rounded-full bg-[var(--sd-surface-2)] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[var(--sd-text)] uppercase">
+              <span className="font-code rounded-full bg-[var(--sd-surface-2)] px-2.5 py-0.5 text-xs font-semibold tracking-wide text-[var(--sd-text)]">
                 12 Modules
               </span>
               <span>Business Systems Engineering</span>
@@ -298,7 +298,7 @@ export function HeroStage() {
               />
             </Link>
 
-            <h1 className="sd-hero-2 font-heading mt-6 text-[clamp(2.1rem,4.3vw,3.45rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--sd-text)]">
+            <h1 className="sd-hero-2 font-heading mt-6 text-[clamp(2.1rem,4.3vw,3.45rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--sd-text)]">
               Smarter Systems.
               <br />
               Stronger Business.
@@ -312,7 +312,7 @@ export function HeroStage() {
             <div className="sd-hero-4 mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <DiscoveryCallTrigger
                 sourceLabel="Hero — Discuss Your System"
-                className="btn-sheen shadow-royal inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1C3028] sm:w-auto"
+                className="btn-sheen shadow-royal inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-semibold text-white transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 hover:bg-[#1C3028] sm:w-auto"
               >
                 <span>{SITE_CONFIG.primaryCtaLabel}</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -320,7 +320,7 @@ export function HeroStage() {
               <Link
                 href="/solutions"
                 prefetch={true}
-                className="glass-pill-light inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-semibold text-[var(--sd-text)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--sd-text)]/40 sm:w-auto"
+                className="glass-pill-light inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-semibold text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 hover:border-[var(--sd-text)]/40 sm:w-auto"
               >
                 <Layers className="h-4 w-4 shrink-0 text-[var(--sd-muted)]" aria-hidden="true" />
                 <span>Explore Solutions</span>
@@ -356,7 +356,7 @@ export function HeroStage() {
 
         {/* Interactive Core System Domains Strip */}
         <div className="mx-auto mt-12 max-w-5xl border-t border-[var(--sd-border)] pt-7">
-          <p className="font-code mb-4 text-center text-[11px] font-semibold tracking-[0.18em] text-[var(--sd-muted)] uppercase">
+          <p className="font-code mb-4 text-center text-xs font-semibold tracking-[0.01em] text-[var(--sd-muted)]">
             Core System Domains // Hover ring to pause · Click to preview
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -368,7 +368,7 @@ export function HeroStage() {
                   key={domain.label}
                   type="button"
                   onClick={() => jumpToModule(domain.target)}
-                  className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 sm:text-sm ${
+                  className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 sm:text-sm ${
                     selected
                       ? "border-[#263F35]/65 bg-[var(--sd-surface)] text-[var(--sd-text)]"
                       : "border-[var(--sd-border)] bg-[var(--sd-surface)]/75 text-[var(--sd-muted)] hover:border-[var(--sd-border-strong)] hover:text-[var(--sd-text)]"

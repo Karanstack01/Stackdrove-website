@@ -48,7 +48,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className={`group fixed bottom-5 right-5 z-40 flex h-[54px] w-[54px] items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_14px_34px_-12px_rgba(36,43,39,0.28)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-[#263F35] hover:bg-[#263F35] hover:text-[#C9EF36] ${
+      className={`group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_14px_34px_-12px_rgba(36,43,39,0.28)] backdrop-blur-xl transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 hover:border-[#263F35] hover:bg-[#263F35] hover:text-[#C9EF36] ${
         visible
           ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-4 scale-90 opacity-0"
@@ -83,7 +83,7 @@ export function BackToTop() {
       </svg>
 
       <ArrowUp
-        className="relative h-4.5 w-4.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+        className="relative h-4.5 w-4.5 transition-transform duration-200 group-"
         aria-hidden="true"
       />
     </button>

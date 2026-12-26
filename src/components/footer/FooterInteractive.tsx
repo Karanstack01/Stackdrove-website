@@ -29,7 +29,7 @@ export function FooterUtilityControls() {
       <button
         type="button"
         onClick={copyEmail}
-        className={`focus-royal inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
+        className={`focus-royal inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
           copied
             ? "border-[#263F35]/35 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]"
             : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] hover:border-[#263F35]"
@@ -38,7 +38,7 @@ export function FooterUtilityControls() {
         {copied ? (
           <>
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Copied!</span>
+            <span>Copied</span>
           </>
         ) : (
           <>
@@ -55,7 +55,7 @@ export function FooterUtilityControls() {
       >
         <Search className="h-3.5 w-3.5 text-[var(--sd-muted)]" aria-hidden="true" />
         <span>Search</span>
-        <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface)] px-1 py-0.5 text-[11px] leading-none text-[var(--sd-muted)]">
+        <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface)] px-1 py-0.5 text-xs leading-none text-[var(--sd-muted)]">
           ⌘K
         </kbd>
       </button>

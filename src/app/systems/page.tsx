@@ -28,10 +28,10 @@ export default function SystemsPage() {
       {/* Hero */}
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Systems Portfolio
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Systems that make business operations work better.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -44,7 +44,7 @@ export default function SystemsPage() {
           {/* Portfolio Summary Counters (honest catalogue breakdown) */}
           <div className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="glass-dark rounded-2xl p-4">
-              <p className="font-heading text-2xl font-extrabold text-[#FFFFFF]">
+              <p className="font-heading text-2xl font-semibold text-[#FFFFFF]">
                 {SYSTEMS_CATALOGUE.length}
               </p>
               <p className="mt-1 text-xs text-[#E9F0E9]/75">
@@ -52,19 +52,19 @@ export default function SystemsPage() {
               </p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
-              <p className="font-heading text-2xl font-extrabold text-white">
+              <p className="font-heading text-2xl font-semibold text-white">
                 {implementedCount}
               </p>
               <p className="mt-1 text-xs text-[#E9F0E9]/75">Implemented</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
-              <p className="font-heading text-2xl font-extrabold text-white">
+              <p className="font-heading text-2xl font-semibold text-white">
                 {inDevCount}
               </p>
               <p className="mt-1 text-xs text-[#E9F0E9]/75">In Development</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
-              <p className="font-heading text-2xl font-extrabold text-white">
+              <p className="font-heading text-2xl font-semibold text-white">
                 {conceptCount}
               </p>
               <p className="mt-1 text-xs text-[#E9F0E9]/75">

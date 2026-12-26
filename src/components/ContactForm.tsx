@@ -108,7 +108,7 @@ export function ContactForm() {
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sd-accent-soft)] text-[var(--sd-accent)]">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="font-heading mt-5 text-2xl font-bold text-[var(--sd-text)]">
+        <h2 className="font-heading mt-5 text-2xl font-semibold text-[var(--sd-text)]">
           Inquiry submitted successfully
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--sd-muted)]">
@@ -116,7 +116,7 @@ export function ContactForm() {
         </p>
         <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--sd-text)]">
           <span>Reference ID:</span>
-          <span className="font-code font-bold text-[var(--sd-accent)]">
+          <span className="font-code font-semibold text-[var(--sd-accent)]">
             {success.referenceId}
           </span>
         </div>
@@ -124,7 +124,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setSuccess(null)}
-            className="rounded-full bg-[var(--sd-secondary)] px-5 py-2.5 text-xs font-bold text-white hover:opacity-90"
+            className="rounded-full bg-[var(--sd-secondary)] px-5 py-2.5 text-xs font-semibold text-white hover:opacity-90"
           >
             Submit Another Inquiry
           </button>
@@ -133,7 +133,7 @@ export function ContactForm() {
             onClick={() =>
               openDiscoveryModal(undefined, "Contact Success — Discovery Call")
             }
-            className="rounded-full bg-[var(--sd-accent)] px-5 py-2.5 text-xs font-bold text-white hover:bg-[var(--sd-accent-hover)]"
+            className="rounded-full bg-[var(--sd-accent)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[var(--sd-accent-hover)]"
           >
             Book a Discovery Call
           </button>
@@ -143,7 +143,7 @@ export function ContactForm() {
   }
 
   const inputClass = (name: string) =>
-    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-all duration-150 ${
+    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
       fieldErrors[name]
         ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
         : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
@@ -156,7 +156,7 @@ export function ContactForm() {
       className="glass-light rounded-3xl p-6 sm:p-8"
     >
       <div className="mb-6">
-        <h2 className="font-heading text-2xl font-bold text-[var(--sd-text)]">
+        <h2 className="font-heading text-2xl font-semibold text-[var(--sd-text)]">
           Business Inquiry Form
         </h2>
         <p className="mt-1.5 text-sm text-[var(--sd-muted)]">
@@ -193,7 +193,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Full Name *
           </label>
@@ -214,7 +214,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="businessEmail"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Business Email *
           </label>
@@ -237,7 +237,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="companyName"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Company Name *
           </label>
@@ -260,7 +260,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phoneNumber"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Phone Number *
           </label>
@@ -283,7 +283,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="industry"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Industry *
           </label>
@@ -303,7 +303,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="serviceRequired"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+            className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
           >
             Service Required *
           </label>
@@ -326,7 +326,7 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="currentChallenge"
-          className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+          className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
         >
           Current Business Challenge *
         </label>
@@ -349,7 +349,7 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="additionalRequirements"
-          className="mb-1.5 block text-xs font-bold tracking-wide text-[var(--sd-text)] uppercase"
+          className="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--sd-text)]"
         >
           Additional Requirements (Optional)
         </label>
@@ -392,7 +392,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>

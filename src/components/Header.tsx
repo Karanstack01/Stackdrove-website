@@ -10,6 +10,7 @@ import {
   Database,
   Layers,
   Menu,
+  Search,
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -113,22 +114,22 @@ export function Header() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-4 pt-3 sm:px-6 sm:pt-3.5 lg:pr-24 xl:pr-28">
-        <div ref={headerRef} className="relative mx-auto max-w-[1200px]">
-          {/* Balanced 3-zone floating frosted pill — generous optical inset on logo */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-2.5 sm:px-5 sm:pt-3.5 lg:pr-24 xl:pr-28">
+        <div ref={headerRef} className="relative mx-auto max-w-[1216px]">
+          {/* Balanced 3-zone floating frosted pill — responsive from 320px to 4K */}
           <div
             data-scrolled={scrolled ? "true" : "false"}
-            className={`sd-glass-nav pointer-events-auto mx-auto flex items-center justify-between gap-4 rounded-full text-[var(--sd-text)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center ${
+            className={`sd-glass-nav pointer-events-auto mx-auto flex items-center justify-between gap-2 rounded-full text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-2 xl:gap-4 ${
               scrolled
-                ? "h-[60px] max-w-[1120px] pl-6 pr-3 sm:pl-7 sm:pr-3"
-                : "h-[66px] max-w-[1220px] pl-7 pr-3.5 sm:pl-8 sm:pr-3.5"
+                ? "h-14 max-w-[1120px] pl-4 pr-2 sm:h-14 sm:pl-6 sm:pr-2.5 lg:pl-5 xl:h-[60px] xl:pl-7 xl:pr-3"
+                : "h-14 max-w-[1216px] pl-4 pr-2 sm:h-16 sm:pl-7 sm:pr-3 lg:pl-6 xl:h-16 xl:pl-8 xl:pr-3.5"
             }`}
           >
             {/* LEFT ZONE: Brand Logo with clean optical breathing room inside pill arc */}
             <Link
               href="/"
               prefetch={true}
-              className="flex shrink-0 items-center justify-self-start py-1 transition-transform duration-200 hover:scale-[1.02]"
+              className="flex shrink-0 items-center justify-self-start py-1 transition-opacity duration-200 hover:opacity-90"
               aria-label="Stackdrove Home"
               onClick={() => {
                 setMobileOpen(false);
@@ -137,14 +138,18 @@ export function Header() {
             >
               <BrandLogo
                 variant="dark"
-                className={`sd-logo-for-light transition-all duration-300 ${
-                  scrolled ? "h-[30px] sm:h-[34px]" : "h-[34px] sm:h-[38px]"
+                className={`sd-logo-for-light transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
+                  scrolled
+                    ? "h-6 sm:h-7 lg:h-7 xl:h-8"
+                    : "h-7 sm:h-8 lg:h-7 xl:h-9"
                 }`}
               />
               <BrandLogo
                 variant="light"
-                className={`sd-logo-for-dark transition-all duration-300 ${
-                  scrolled ? "h-[30px] sm:h-[34px]" : "h-[34px] sm:h-[38px]"
+                className={`sd-logo-for-dark transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
+                  scrolled
+                    ? "h-6 sm:h-7 lg:h-7 xl:h-8"
+                    : "h-7 sm:h-8 lg:h-7 xl:h-9"
                 }`}
               />
             </Link>
@@ -157,7 +162,7 @@ export function Header() {
                 setHoverHref(null);
                 scheduleCloseMenu();
               }}
-              className="relative hidden items-center justify-self-center gap-1 lg:flex"
+              className="relative hidden items-center justify-self-center gap-0.5 lg:flex xl:gap-1"
             >
               {/* Gliding indicator pill with crisp Signal Lime underline */}
               <span
@@ -189,7 +194,7 @@ export function Header() {
                         }}
                         aria-expanded={solutionsOpen}
                         onClick={() => setSolutionsOpen((prev) => !prev)}
-                        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors duration-200 ${
+                        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[12px] transition-colors duration-200 xl:px-3 xl:text-[13px] ${
                           active || solutionsOpen || hoverHref === item.href
                             ? "font-semibold text-[var(--sd-text)]"
                             : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
@@ -221,7 +226,7 @@ export function Header() {
                     }}
                     onFocus={() => setHoverHref(item.href)}
                     onBlur={() => setHoverHref(null)}
-                    className={`relative z-10 inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[13px] transition-colors duration-200 ${
+                    className={`relative z-10 inline-flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-[12px] transition-colors duration-200 xl:px-3 xl:text-[13px] ${
                       active || hoverHref === item.href
                         ? "font-semibold text-[var(--sd-text)]"
                         : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
@@ -242,7 +247,7 @@ export function Header() {
               />
               <DiscoveryCallTrigger
                 sourceLabel="Header — Discuss Your System"
-                className="btn-sheen focus-royal inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-4 text-[12.5px] font-semibold tracking-[0.01em] text-white shadow-[0_8px_20px_-10px_rgba(38,63,53,0.5)] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#1C3028]"
+                className="btn-sheen focus-royal inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-3 text-xs font-semibold tracking-[0.01em] text-white shadow-sm transition-colors duration-200 hover:bg-[#1C3028] xl:px-4 xl:text-[13px]"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9EF36]" aria-hidden="true" />
                 <span>{SITE_CONFIG.primaryCtaLabel}</span>
@@ -251,12 +256,20 @@ export function Header() {
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("stackdrove-open-command"))}
+                aria-label="Open quick search"
+                className="focus-royal inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] transition-colors hover:bg-[var(--sd-surface-2)]"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </button>
               <ThemeToggle />
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="focus-royal inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] backdrop-blur-md transition-colors hover:bg-[var(--sd-surface-2)]"
+                className="focus-royal inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] backdrop-blur-md transition-colors hover:bg-[var(--sd-surface-2)]"
                 aria-expanded={mobileOpen}
                 aria-label={
                   mobileOpen ? "Close navigation menu" : "Open navigation menu"
@@ -287,21 +300,21 @@ export function Header() {
                     href={`/solutions/${pillar.slug}`}
                     prefetch={true}
                     onClick={() => setSolutionsOpen(false)}
-                    className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-all duration-150 hover:border-[var(--sd-border)] hover:bg-[var(--sd-surface)]/80"
+                    className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 hover:border-[var(--sd-border)] hover:bg-[var(--sd-surface)]/80"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] transition-colors group-hover:border-[#263F35]/40 group-hover:bg-[#263F35] group-hover:text-white">
                       <IconResolver name={pillar.iconKey} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="font-heading truncate text-xs font-bold text-[var(--sd-text)]">
+                        <p className="font-heading truncate text-xs font-semibold text-[var(--sd-text)]">
                           {pillar.title}
                         </p>
-                        <span className="font-code text-[11px] text-[var(--sd-muted)]">
+                        <span className="font-code text-xs text-[var(--sd-muted)]">
                           {pillar.code}
                         </span>
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[var(--sd-muted)]">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[var(--sd-muted)]">
                         {pillar.headline}
                       </p>
                     </div>
@@ -372,7 +385,7 @@ export function Header() {
                 <DiscoveryCallTrigger
                   sourceLabel="Mobile Menu — Discuss Your System"
                   onBeforeOpen={() => setMobileOpen(false)}
-                  className="btn-sheen flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-3 text-xs font-bold tracking-wide text-white"
+                  className="btn-sheen flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-3 text-xs font-semibold tracking-wide text-white"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
                   <span>{SITE_CONFIG.primaryCtaLabel}</span>

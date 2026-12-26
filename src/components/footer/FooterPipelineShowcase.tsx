@@ -54,7 +54,7 @@ export function FooterPipelineShowcase() {
     >
       {/* Compact single-line header */}
       <div className="relative z-20 mx-auto mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 text-center">
-        <span className="inline-flex items-center gap-1.5 font-heading text-[11px] font-semibold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+        <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36] sd-pulse" aria-hidden="true" />
           <span>Operations Engine</span>
         </span>
@@ -113,7 +113,7 @@ export function FooterPipelineShowcase() {
                 className="sd-doc-in absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
               >
                 <div
-                  className={`${doc.tilt} flex h-[74px] w-[108px] flex-col justify-between rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)]/95 p-2.5 shadow-[0_8px_18px_-10px_rgba(36,43,39,0.2)] sm:w-[116px] dark:bg-[#1D2420]/95`}
+                  className={`${doc.tilt} flex h-16 w-[92px] flex-col justify-between rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)]/95 p-2 shadow-[0_8px_18px_-10px_rgba(36,43,39,0.2)] sm:h-[74px] sm:w-[116px] sm:p-2.5 dark:bg-[#1D2420]/95`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--sd-surface-inset)] text-[var(--sd-muted)]">
@@ -121,7 +121,7 @@ export function FooterPipelineShowcase() {
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--sd-border-strong)]" />
                   </div>
-                  <p className="truncate font-heading text-[11px] font-bold text-[var(--sd-text)]">
+                  <p className="truncate font-heading text-xs font-semibold text-[var(--sd-text)]">
                     {doc.title}
                   </p>
                 </div>
@@ -141,9 +141,9 @@ export function FooterPipelineShowcase() {
               style={{ animationDelay: card.delay }}
               className="sd-card-out absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
             >
-              <div className="flex h-[68px] w-[142px] flex-col justify-between rounded-xl border border-[#263F35]/22 bg-[var(--sd-surface)]/96 px-3 py-2.5 shadow-[0_8px_20px_-10px_rgba(38,63,53,0.22)] sm:w-[158px] dark:border-[#C9EF36]/30 dark:bg-[#1D2420]/96">
+              <div className="flex h-[62px] w-[124px] flex-col justify-between rounded-xl border border-[#263F35]/22 bg-[var(--sd-surface)]/96 px-2.5 py-2 shadow-sm sm:h-[68px] sm:w-[158px] sm:px-3 sm:py-2.5 dark:border-[#C9EF36]/30 dark:bg-[#1D2420]/96">
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="truncate font-heading text-[11.5px] font-bold text-[var(--sd-text)]">
+                  <span className="truncate font-heading text-xs font-semibold text-[var(--sd-text)]">
                     {card.title}
                   </span>
                   <CheckCircle2
@@ -151,7 +151,7 @@ export function FooterPipelineShowcase() {
                     aria-hidden="true"
                   />
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#263F35] dark:text-[#C9EF36]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#263F35] dark:text-[#C9EF36]">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9EF36]" />
                   <span className="truncate">{card.status}</span>
                 </span>
@@ -161,7 +161,7 @@ export function FooterPipelineShowcase() {
         </div>
 
         {/* COMPACT CENTER PROCESSOR CHIP: Stackdrove SD Symbol */}
-        <div className="relative z-20 flex h-[86px] w-[86px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-10px_rgba(36,43,39,0.24)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[94px] sm:w-[94px] dark:bg-[#1D2420] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,239,54,0.22)]">
+        <div className="relative z-20 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-10px_rgba(36,43,39,0.24)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[94px] sm:w-[94px] dark:bg-[#1D2420] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,239,54,0.22)]">
           <span className="absolute left-2 top-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
           <span className="absolute right-2 top-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
           <span className="absolute bottom-2 left-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
@@ -183,7 +183,7 @@ export function FooterPipelineShowcase() {
             unoptimized
             className="sd-logo-for-dark h-9 w-9 object-contain sm:h-10 sm:w-10"
           />
-          <span className="font-code text-[11px] font-semibold tracking-[0.12em] text-[var(--sd-muted)] uppercase leading-none">
+          <span className="font-code text-xs font-semibold tracking-[0.01em] text-[var(--sd-muted)] leading-none">
             SD Core
           </span>
         </div>

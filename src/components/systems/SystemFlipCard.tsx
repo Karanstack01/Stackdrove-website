@@ -21,7 +21,7 @@ export function SystemFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="flip-perspective relative h-[412px] w-full sm:h-[408px]">
+    <div className="flip-perspective relative h-[416px] w-full sm:h-[408px]">
       {/* SINGLE FIXED FLIP ICON BUTTON — exact same spot on front & back */}
       <button
         type="button"
@@ -32,7 +32,7 @@ export function SystemFlipCard({
             ? `Flip ${system.shortName} back to details`
             : `Flip ${system.shortName} to preview and architecture`
         }
-        className={`focus-royal absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           flipped
             ? "border-[#263F35]/50 bg-[#263F35] text-white hover:bg-[#1C3028]"
             : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
@@ -49,7 +49,7 @@ export function SystemFlipCard({
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
         {/* FRONT FACE — Compact, high-contrast theme-matched card */}
         <article
-          className="flip-face glass-light glass-light-hover absolute inset-0 flex flex-col overflow-hidden rounded-3xl p-5"
+          className="flip-face glass-light glass-light-hover absolute inset-0 flex flex-col overflow-hidden rounded-3xl p-4 sm:p-5"
           aria-hidden={flipped}
         >
           <div className="flex shrink-0 items-center gap-2.5 pr-10">
@@ -57,7 +57,7 @@ export function SystemFlipCard({
               <IconResolver name={system.iconKey} className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase">
+              <p className="truncate text-xs font-semibold tracking-wider text-[var(--sd-muted)]">
                 {system.category}
               </p>
               <div className="mt-1">
@@ -66,7 +66,7 @@ export function SystemFlipCard({
             </div>
           </div>
 
-          <h3 className="font-heading mt-4 shrink-0 line-clamp-2 text-[17px] font-bold leading-snug text-[var(--sd-text)]">
+          <h3 className="font-heading mt-4 shrink-0 line-clamp-2 text-[17px] font-semibold leading-snug text-[var(--sd-text)]">
             {showOrder && (
               <span className="mr-1.5 text-xs font-semibold text-[var(--sd-muted)]">
                 {system.order}.
@@ -75,12 +75,12 @@ export function SystemFlipCard({
             {system.name}
           </h3>
 
-          <p className="mt-2 line-clamp-2 shrink-0 text-[13.5px] font-normal leading-relaxed text-[var(--sd-muted)]">
+          <p className="mt-2 line-clamp-2 shrink-0 text-sm font-normal leading-relaxed text-[var(--sd-muted)]">
             {system.shortDescription}
           </p>
 
           <div className="mt-3.5 shrink-0 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3.5 py-2.5">
-            <p className="text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase">
+            <p className="text-xs font-semibold tracking-wider text-[var(--sd-muted)]">
               Problem Solved
             </p>
             <p className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-[var(--sd-text)]">
@@ -92,13 +92,13 @@ export function SystemFlipCard({
             {system.coreModules.slice(0, 2).map((mod) => (
               <span
                 key={mod}
-                className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
+                className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-text)]"
               >
                 {mod}
               </span>
             ))}
             {system.coreModules.length > 2 && (
-              <span className="whitespace-nowrap rounded-full border border-transparent bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+              <span className="whitespace-nowrap rounded-full border border-transparent bg-[var(--sd-surface-2)]/70 px-2 py-0.5 text-xs font-semibold text-[var(--sd-muted)]">
                 +{system.coreModules.length - 2} more
               </span>
             )}
@@ -123,15 +123,15 @@ export function SystemFlipCard({
 
         {/* BACK FACE — Concise, readable snapshot with clear CTA */}
         <article
-          className="flip-face flip-face-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-[#263F35]/25 bg-[var(--sd-surface)] p-5 text-[var(--sd-text)] shadow-[0_4px_12px_rgba(36,43,39,0.06),0_18px_38px_-18px_rgba(38,63,53,0.2)] dark:border-[#C9EF36]/30 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)]"
+          className="flip-face flip-face-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-[#263F35]/25 bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-sm sm:p-5 dark:border-[#C9EF36]/30 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)]"
           aria-hidden={!flipped}
         >
           <div className="shrink-0 pb-2.5 pr-10">
-            <p className="font-heading flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+            <p className="font-heading flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">Architecture Snapshot</span>
             </p>
-            <h4 className="font-heading mt-0.5 truncate text-[15px] font-bold text-[var(--sd-text)]">
+            <h4 className="font-heading mt-0.5 truncate text-[15px] font-semibold text-[var(--sd-text)]">
               {system.shortName}
             </h4>
           </div>
@@ -147,13 +147,13 @@ export function SystemFlipCard({
             {system.coreModules.slice(0, 2).map((mod) => (
               <span
                 key={mod}
-                className="truncate whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]"
+                className="truncate whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-text)]"
               >
                 {mod}
               </span>
             ))}
             {system.coreModules.length > 2 && (
-              <span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--sd-surface-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--sd-surface-2)] px-2 py-0.5 text-xs font-semibold text-[var(--sd-muted)]">
                 +{system.coreModules.length - 2}
               </span>
             )}
@@ -164,7 +164,7 @@ export function SystemFlipCard({
               href={`/systems/${system.slug}`}
               prefetch={true}
               tabIndex={flipped ? 0 : -1}
-              className="btn-sheen inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_6px_18px_-8px_rgba(38,63,53,0.5)] transition-colors duration-150 hover:bg-[#1C3028]"
+              className="btn-sheen inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-colors duration-150 hover:bg-[#1C3028]"
             >
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>View Full System</span>

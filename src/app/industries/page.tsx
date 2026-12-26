@@ -18,10 +18,10 @@ export default function IndustriesPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Target Industries
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Business systems tailored to operational realities.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -58,7 +58,7 @@ export default function IndustriesPage() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#242B27] text-[#FFFFFF]">
                       <IconResolver name={industry.iconKey} className="h-6 w-6" />
                     </span>
-                    <h2 className="font-heading mt-4 text-2xl font-bold text-[#242B27]">
+                    <h2 className="font-heading mt-4 text-2xl font-semibold text-[#242B27]">
                       {industry.name}
                     </h2>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A53]">
@@ -67,7 +67,7 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="lg:col-span-4">
-                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                       Common Operational Friction
                     </h3>
                     <ul className="mt-3.5 space-y-2.5">
@@ -84,7 +84,7 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="lg:col-span-3">
-                    <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                       Relevant Systems
                     </h3>
                     <div className="mt-3.5 flex flex-col gap-2">

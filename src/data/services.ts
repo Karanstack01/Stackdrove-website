@@ -123,16 +123,16 @@ export const CORE_SERVICES: ServiceItem[] = [
     iconKey: "bar-chart-3",
   },
   {
-    id: "ai-powered-operations",
+    id: "intelligent-operations-automation",
     order: "05",
-    title: "AI-Powered Operations",
-    shortTitle: "AI-Powered Operations",
+    title: "Intelligent Operations Automation",
+    shortTitle: "Intelligent Automation",
     summary:
-      "Apply AI and intelligent automation to reduce manual effort, process information, and improve operational workflows.",
+      "Apply practical automation and structured data extraction to reduce manual effort, classify requests, and speed up operational workflows.",
     problem:
       "High-volume unstructured information—inquiries, documents, updates, and notes—slows teams down when every classification or summary requires manual effort.",
     deliverables: [
-      "Practical AI workflow integrations",
+      "Practical workflow automation integrations",
       "Structured information extraction & tagging",
       "Automated summaries & operational routing",
       "Human-in-the-loop review checkpoints",

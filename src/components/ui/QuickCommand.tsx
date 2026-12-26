@@ -53,12 +53,12 @@ export function QuickCommandButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open quick command palette (Ctrl+K)"
-        className="focus-royal group inline-flex h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 dark:hover:border-[#C9EF36]/55"
+        className="focus-royal group inline-flex h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 dark:hover:border-[#C9EF36]/55"
       >
         <Search className="h-4 w-4 shrink-0 text-[var(--sd-muted)] transition-colors group-hover:text-[#263F35] dark:group-hover:text-[#C9EF36]" aria-hidden="true" />
-        <span className="max-w-0 overflow-hidden opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[96px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100 flex items-center gap-1.5">
+        <span className="max-w-0 overflow-hidden opacity-0 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[96px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100 flex items-center gap-1.5">
           <span>Search</span>
-          <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface-2)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+          <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface-2)] px-1.5 py-0.5 text-xs font-semibold text-[var(--sd-muted)]">
             ⌘K
           </kbd>
         </span>

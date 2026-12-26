@@ -13,10 +13,10 @@ export default function PrivacyPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-14 pt-28 text-white sm:pt-32">
         <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Legal & Governance
           </p>
-          <h1 className="font-heading mt-3 text-3xl font-extrabold sm:text-4xl">
+          <h1 className="font-heading mt-3 text-3xl font-semibold sm:text-4xl">
             Privacy & Cookie Policy
           </h1>
           <p className="mt-3 text-sm text-[#E9F0E9]/75">
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#4E5A53] sm:px-6 sm:text-base lg:px-8">
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
               1. Information Collected via Inquiry Forms
             </h2>
             <p className="mt-2.5">
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
               2. Independence from Client SaaS Systems
             </h2>
             <p className="mt-2.5">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
               3. Cookies & Local Storage
             </h2>
             <p className="mt-2.5">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
               4. Contact Regarding Privacy
             </h2>
             <p className="mt-2.5">

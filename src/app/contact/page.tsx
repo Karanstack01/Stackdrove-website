@@ -16,10 +16,10 @@ export default function ContactPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Contact StackDrove
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Let&apos;s identify where your operations can improve.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -43,7 +43,7 @@ export default function ContactPage() {
               <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#242B27]">
                 <Calendar className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="font-heading mt-5 text-xl font-bold">
+              <h2 className="font-heading mt-5 text-xl font-semibold">
                 Prefer a live walkthrough?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#E9F0E9]/80">
@@ -52,7 +52,7 @@ export default function ContactPage() {
               </p>
               <DiscoveryCallTrigger
                 sourceLabel="Contact Side Card — Discovery Call"
-                className="btn-sheen mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-xs font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#263F35] hover:text-white"
+                className="btn-sheen mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-xs font-semibold tracking-wide text-[#242B27] transition-colors hover:bg-[#263F35] hover:text-white"
               >
                 <span>{SITE_CONFIG.shortCtaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -61,14 +61,14 @@ export default function ContactPage() {
 
             {/* Direct Info */}
             <div className="glass-light rounded-2xl p-7">
-              <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+              <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 Official Contact Details
               </h3>
               <ul className="mt-5 space-y-4 text-sm text-[#242B27]">
                 <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]" />
                   <div>
-                    <p className="text-[11px] font-semibold text-[#263F35] uppercase">
+                    <p className="text-xs font-semibold text-[#263F35]">
                       Email
                     </p>
                     <a
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]" />
                   <div>
-                    <p className="text-[11px] font-semibold text-[#263F35] uppercase">
+                    <p className="text-xs font-semibold text-[#263F35]">
                       Location
                     </p>
                     <p className="font-semibold text-[#242B27]">
@@ -94,7 +94,7 @@ export default function ContactPage() {
             </div>
 
             <div className="glass-light rounded-2xl p-6">
-              <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 What Happens Next
               </p>
               <ol className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#4E5A53]">

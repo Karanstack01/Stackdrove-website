@@ -141,11 +141,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="font-heading text-[11px] font-semibold tracking-[0.18em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
                 Why Businesses Call StackDrove
               </p>
-              <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
-                Stop running a growing business on manual workarounds.
+              <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
+                Stop running a growing business on manual workarounds
               </h2>
               <p className="mt-3 text-sm font-normal leading-relaxed text-[var(--sd-muted)] sm:text-[15px]">
                 {SITE_CONFIG.coreDifferentiator} Tap the flip icon on any card
@@ -169,11 +169,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
-              <p className="font-heading text-[11px] font-semibold tracking-[0.18em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
                 Featured Systems
               </p>
-              <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
-                Real systems built for daily operations.
+              <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
+                Real systems built for daily operations
               </h2>
               <p className="mt-2 text-sm font-normal text-[var(--sd-muted)]">
                 Click the <strong className="font-semibold text-[var(--sd-text)]">flip icon</strong> in
@@ -184,7 +184,7 @@ export default function HomePage() {
             <Link
               href="/systems"
               prefetch={true}
-              className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--sd-text)] uppercase transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+              className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--sd-text)] transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
             >
               <span>View All 12 Systems</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,11 +212,11 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
-              <p className="font-heading text-[11px] font-semibold tracking-[0.18em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
                 Explore StackDrove
               </p>
-              <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
-                Jump straight to what you need.
+              <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
+                Jump straight to what you need
               </h2>
             </div>
             <Link
@@ -241,21 +241,21 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] shadow-xs transition-all duration-200 group-hover:border-[#263F35] group-hover:bg-[#263F35] group-hover:text-white group-hover:shadow-[0_8px_20px_-8px_rgba(38,63,53,0.55)]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] shadow-xs transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 group-hover:border-[#263F35] group-hover:bg-[#263F35] group-hover:text-white group-hover:shadow-sm">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="whitespace-nowrap rounded-full border border-[#263F35]/18 bg-[#E9F0E9] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#263F35] uppercase dark:border-[#C9EF36]/30 dark:bg-[#263F35]/25 dark:text-[#D7F562]">
+                      <span className="whitespace-nowrap rounded-full border border-[#263F35]/18 bg-[#E9F0E9] px-2.5 py-1 text-xs font-semibold tracking-wider text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/25 dark:text-[#D7F562]">
                         {item.badge}
                       </span>
                     </div>
-                    <h3 className="font-heading mt-4 text-[17px] font-bold text-[var(--sd-text)]">
+                    <h3 className="font-heading mt-4 text-[17px] font-semibold text-[var(--sd-text)]">
                       {item.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--sd-muted)]">
                       {item.description}
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[var(--sd-border)] pt-3.5 text-xs font-bold tracking-wider text-[#263F35] uppercase transition-colors group-hover:text-[var(--sd-text)] dark:text-[#C9EF36]">
+                  <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[var(--sd-border)] pt-3.5 text-xs font-semibold tracking-wider text-[#263F35] transition-colors group-hover:text-[var(--sd-text)] dark:text-[#C9EF36]">
                     <span>Open Section</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
@@ -267,7 +267,7 @@ export default function HomePage() {
           <div className="mt-8 rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] p-5 shadow-[0_6px_20px_-14px_rgba(36,43,39,0.12)] sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-code text-[11px] font-bold tracking-[0.18em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+                <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
                   Essential Solution Pillars
                 </p>
                 <p className="mt-1 text-sm text-[var(--sd-muted)]">
@@ -280,7 +280,7 @@ export default function HomePage() {
                     key={pillar.slug}
                     href={`/solutions/${pillar.slug}`}
                     prefetch={true}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--sd-text)] shadow-xs transition-all duration-150 hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--sd-text)] shadow-xs transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
                   >
                     <span>{pillar.title}</span>
                     <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />

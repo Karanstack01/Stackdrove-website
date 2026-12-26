@@ -39,13 +39,13 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#E9F0E9] uppercase">
+                <span className="rounded bg-white/10 px-2.5 py-1 text-xs font-semibold tracking-wider text-[#E9F0E9]">
                   {system.order} · {system.category}
                 </span>
                 <StatusBadge status={system.status} tone="dark" />
               </div>
 
-              <h1 className="font-heading mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
+              <h1 className="font-heading mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
                 {system.name}
               </h1>
 
@@ -68,14 +68,14 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <DiscoveryCallTrigger
                   defaultService={system.name}
                   sourceLabel={`System Detail — ${system.shortName}`}
-                  className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(38,63,53,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1C3028]"
+                  className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 hover:bg-[#1C3028]"
                 >
                   <span>Discuss This System</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </DiscoveryCallTrigger>
                 <Link
                   href="/contact"
-                  className="glass-pill-dark focus-royal inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+                  className="glass-pill-dark focus-royal inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 hover:bg-white/15"
                 >
                   <span>Request Walkthrough</span>
                 </Link>
@@ -99,10 +99,10 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="glass-light rounded-2xl p-7 sm:p-8">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
               02 · Business Challenge
             </p>
-            <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-2xl font-semibold text-[#242B27]">
               Where manual operations break down
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4E5A53] sm:text-base">
@@ -122,10 +122,10 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           </div>
 
           <div className="rounded-xl border border-[#242B27] bg-[#242B27] p-7 text-white sm:p-8">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
               03 · Our Solution
             </p>
-            <h2 className="font-heading mt-3 text-2xl font-bold">
+            <h2 className="font-heading mt-3 text-2xl font-semibold">
               Structured systems engineering
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#E9F0E9]/85 sm:text-base">
@@ -133,7 +133,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
             </p>
 
             <div className="mt-6 border-t border-white/15 pt-5">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#FFFFFF] uppercase">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#FFFFFF]">
                 <Users className="h-4 w-4" aria-hidden="true" />
                 <span>Target Users</span>
               </div>
@@ -155,11 +155,11 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       {/* 04. CORE MODULES */}
       <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
             <Layers className="h-4 w-4" aria-hidden="true" />
             <span>04 · Core Modules</span>
           </div>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
+          <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
             System architecture components
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -168,10 +168,10 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 key={mod}
                 className="flex items-center gap-3.5 glass-light glass-light-hover rounded-2xl p-5"
               >
-                <span className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#242B27] text-xs font-bold text-[#FFFFFF]">
+                <span className="font-heading flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#242B27] text-xs font-semibold text-[#FFFFFF]">
                   0{idx + 1}
                 </span>
-                <span className="font-heading text-sm font-bold text-[#242B27]">
+                <span className="font-heading text-sm font-semibold text-[#242B27]">
                   {mod}
                 </span>
               </div>
@@ -183,21 +183,21 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
       {/* 05. HOW THE WORKFLOW OPERATES */}
       <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
             05 · Workflow Operation
           </p>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
+          <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
             How the workflow operates end to end
           </h2>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-5">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {system.workflowSteps.map((ws, idx) => (
               <div
                 key={ws.step}
                 className="flex flex-col glass-light rounded-2xl p-5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-heading flex h-8 w-8 items-center justify-center rounded-full bg-[#263F35] text-xs font-bold text-white">
+                  <span className="font-heading flex h-8 w-8 items-center justify-center rounded-full bg-[#263F35] text-xs font-semibold text-white">
                     {ws.step}
                   </span>
                   {idx < system.workflowSteps.length - 1 && (
@@ -207,7 +207,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                     />
                   )}
                 </div>
-                <h3 className="font-heading mt-4 text-sm font-bold text-[#242B27]">
+                <h3 className="font-heading mt-4 text-sm font-semibold text-[#242B27]">
                   {ws.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
@@ -225,10 +225,10 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Detailed Feature List */}
             <div className="lg:col-span-7">
-              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 06 · Detailed Capabilities
               </p>
-              <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27] sm:text-3xl">
+              <h2 className="font-heading mt-3 text-2xl font-semibold text-[#242B27] sm:text-3xl">
                 What this system includes
               </h2>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -250,7 +250,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
             {/* Business Value + Integrations */}
             <div className="space-y-6 lg:col-span-5">
               <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-6">
-                <p className="font-heading text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+                <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   07 · Business Value Supported
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -267,7 +267,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               </div>
 
               <div className="glass-light rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+                <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   <Link2 className="h-4 w-4" aria-hidden="true" />
                   <span>Supported Integrations</span>
                 </div>
@@ -284,7 +284,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
               </div>
 
               <div className="glass-light rounded-2xl p-6">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#263F35] uppercase">
+                <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Platform Controls</span>
                 </div>
@@ -310,16 +310,16 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+                <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   Connected Architecture
                 </p>
-                <h2 className="font-heading mt-2 text-2xl font-bold text-[#242B27]">
+                <h2 className="font-heading mt-2 text-2xl font-semibold text-[#242B27]">
                   Related systems in the portfolio
                 </h2>
               </div>
               <Link
                 href="/systems"
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#242B27] hover:text-[#263F35]"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#242B27] hover:text-[#263F35]"
               >
                 <span>View All Systems</span>
                 <ArrowRight className="h-4 w-4" />
@@ -330,7 +330,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <Link
                   key={rel.slug}
                   href={`/systems/${rel.slug}`}
-                  className="group flex flex-col justify-between glass-light rounded-2xl p-6 transition-all hover:border-[#263F35] hover:shadow-md"
+                  className="group flex flex-col justify-between glass-light rounded-2xl p-6 transition-[background-color,border-color,color,opacity,transform,box-shadow] hover:border-[#263F35] hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -339,14 +339,14 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                       </span>
                       <StatusBadge status={rel.status} />
                     </div>
-                    <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
+                    <h3 className="font-heading mt-4 text-base font-semibold text-[#242B27]">
                       {rel.name}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
                       {rel.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#263F35] group-hover:text-[#242B27]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#263F35] group-hover:text-[#242B27]">
                     Explore System <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>

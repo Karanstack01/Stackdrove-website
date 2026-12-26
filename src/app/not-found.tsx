@@ -8,10 +8,10 @@ export default function NotFound() {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-[#242B27] text-[#FFFFFF]">
           <Compass className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="font-heading mt-5 text-xs font-bold tracking-[0.2em] text-[#263F35] uppercase">
+        <p className="font-heading mt-5 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
           404 · Page Not Found
         </p>
-        <h1 className="font-heading mt-2 text-2xl font-bold text-[#242B27] sm:text-3xl">
+        <h1 className="font-heading mt-2 text-2xl font-semibold text-[#242B27] sm:text-3xl">
           This route doesn&apos;t exist.
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
@@ -21,14 +21,14 @@ export default function NotFound() {
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#242B27] px-5 py-2.5 text-xs font-bold tracking-wide text-white uppercase transition-colors hover:bg-[#263F35]"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#242B27] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#263F35]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <Link
             href="/systems"
-            className="inline-flex items-center justify-center rounded-md border border-[#242B27]/20 px-5 py-2.5 text-xs font-bold tracking-wide text-[#242B27] uppercase hover:bg-[#E9F0E9]"
+            className="inline-flex items-center justify-center rounded-md border border-[#242B27]/20 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#242B27] hover:bg-[#E9F0E9]"
           >
             Explore Systems
           </Link>

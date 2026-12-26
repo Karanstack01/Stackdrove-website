@@ -104,7 +104,7 @@ export function CalendarPicker({
     >
       {/* Month Header */}
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-heading text-[13px] font-bold text-[var(--sd-text)]">
+        <span className="font-heading text-[13px] font-semibold text-[var(--sd-text)]">
           {MONTHS[viewMonth]} {viewYear}
         </span>
         <div className="flex items-center gap-1">
@@ -133,7 +133,7 @@ export function CalendarPicker({
         {WEEKDAYS.map((wd) => (
           <span
             key={wd}
-            className="text-[11px] font-semibold tracking-wider text-[var(--sd-muted)] uppercase"
+            className="text-xs font-semibold tracking-wider text-[var(--sd-muted)]"
           >
             {wd}
           </span>
@@ -156,9 +156,9 @@ export function CalendarPicker({
               disabled={cell.isPast}
               onClick={() => onChange(cell.iso)}
               aria-pressed={isSelected}
-              className={`relative flex h-7 w-full items-center justify-center rounded-md text-xs font-semibold transition-all duration-150 ${
+              className={`relative flex h-7 w-full items-center justify-center rounded-md text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                 isSelected
-                  ? "bg-[#263F35] text-white shadow-[0_6px_14px_-6px_rgba(38,63,53,0.55)]"
+                  ? "bg-[#263F35] text-white shadow-sm"
                   : cell.isPast
                   ? "cursor-not-allowed text-[var(--sd-muted)]/35"
                   : isToday
@@ -176,7 +176,7 @@ export function CalendarPicker({
       </div>
 
       {/* Selected Summary Footer with 1-click Today / Tomorrow */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-2 text-[11px]">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-2 text-xs">
         <span className="text-[var(--sd-muted)]">
           Selected:{" "}
           <strong className="text-[var(--sd-text)]">

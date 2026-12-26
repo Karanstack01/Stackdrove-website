@@ -119,10 +119,10 @@ export function StickyScrollShowcase() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-bold tracking-[0.2em] text-[#9AA69F] uppercase">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#9AA69F]">
               Our Approach · Interactive Walkthrough
             </p>
-            <h2 className="font-heading text-metallic-light mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
+            <h2 className="font-heading text-metallic-light mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
               We understand the business before engineering the solution.
             </h2>
           </div>
@@ -145,7 +145,7 @@ export function StickyScrollShowcase() {
                   data-step-idx={idx}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`group flex w-full flex-col rounded-2xl border p-5 text-left transition-all duration-500 ${
+                  className={`group flex w-full flex-col rounded-2xl border p-5 text-left transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-500 ${
                     active
                       ? "glass-panel-dark border-white/30 text-white scale-[1.015]"
                       : "border-white/8 bg-white/[0.02] text-[#9AA69F] hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
@@ -153,19 +153,19 @@ export function StickyScrollShowcase() {
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
-                      className={`font-heading text-xs font-bold tracking-[0.2em] uppercase transition-colors ${
+                      className={`font-heading text-xs font-semibold tracking-[0.01em] transition-colors ${
                         active ? "text-white" : "text-[#263F35]"
                       }`}
                     >
                       STEP {item.step}
                     </span>
                     <span
-                      className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                      className={`h-2 w-2 rounded-full transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                         active ? "bg-white scale-110" : "bg-white/20"
                       }`}
                     />
                   </div>
-                  <h3 className="font-heading mt-3 text-xl font-bold tracking-tight">
+                  <h3 className="font-heading mt-3 text-xl font-semibold tracking-tight">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed opacity-85">
@@ -186,15 +186,15 @@ export function StickyScrollShowcase() {
                     <CurrentIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-[11px] font-bold tracking-[0.18em] text-[#9AA69F] uppercase">
+                    <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#9AA69F]">
                       {current.label}
                     </p>
-                    <p className="font-heading text-sm font-bold text-white">
+                    <p className="font-heading text-sm font-semibold text-white">
                       {current.metric}
                     </p>
                   </div>
                 </div>
-                <span className="glass-pill-dark inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
+                <span className="glass-pill-dark inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white">
                   <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
                   {current.progress}% Complete
                 </span>
@@ -202,7 +202,7 @@ export function StickyScrollShowcase() {
 
               {/* Animated stage body */}
               <div key={activeIndex} className="sd-panel-in py-8">
-                <h3 className="font-heading text-metallic-light text-2xl font-extrabold leading-tight sm:text-4xl">
+                <h3 className="font-heading text-metallic-light text-2xl font-semibold leading-tight sm:text-4xl">
                   {current.headline}
                 </h3>
 
@@ -223,7 +223,7 @@ export function StickyScrollShowcase() {
               <div className="border-t border-white/10 pt-6">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#263F35] via-[#263F35] to-[#263F35] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#263F35] via-[#263F35] to-[#263F35] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{ width: `${current.progress}%` }}
                   />
                 </div>
@@ -233,7 +233,7 @@ export function StickyScrollShowcase() {
                   </span>
                   <Link
                     href="/how-we-work"
-                    className="group inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-white uppercase hover:underline"
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-white hover:underline"
                   >
                     <span>See 8-Stage Methodology</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />

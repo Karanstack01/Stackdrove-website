@@ -38,7 +38,7 @@ export function SolutionPillarView({
         />
         <LayeredGeometry
           variant="hero-right"
-          className="pointer-events-none absolute -right-14 top-10 hidden h-[340px] w-[340px] opacity-65 lg:block"
+          className="pointer-events-none absolute -right-14 top-10 hidden h-[336px] w-[336px] opacity-65 lg:block"
         />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
@@ -52,13 +52,13 @@ export function SolutionPillarView({
           </Link>
 
           <div className="mt-7 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#242B27]/15 bg-white/85 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-[#242B27] uppercase">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#242B27]/15 bg-white/85 px-3.5 py-1 text-xs font-semibold tracking-[0.01em] text-[#242B27]">
               <span className="font-code text-[#263F35]">{pillar.code}</span>
               <span className="h-1 w-1 rounded-full bg-[#263F35]" />
               <span>{pillar.label}</span>
             </div>
 
-            <h1 className="font-heading text-metallic-dark mt-5 text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-[54px]">
+            <h1 className="font-heading text-metallic-dark mt-5 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-[54px]">
               {pillar.title}
             </h1>
 
@@ -73,7 +73,7 @@ export function SolutionPillarView({
               <DiscoveryCallTrigger
                 defaultService={pillar.ctaService}
                 sourceLabel={`/solutions/${pillar.slug} — Discuss Your System`}
-                className="btn-sheen shadow-slate inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242B27] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#263F35]"
+                className="btn-sheen shadow-slate inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242B27] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#263F35]"
               >
                 <span>Discuss Your System</span>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
@@ -96,10 +96,10 @@ export function SolutionPillarView({
       <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="glass-light rounded-3xl p-7 lg:col-span-7 sm:p-8">
-            <p className="font-code text-[11px] font-bold tracking-[0.16em] text-[#263F35] uppercase">
+            <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35]">
               01 // THE OPERATIONAL CHALLENGE
             </p>
-            <h2 className="font-heading mt-3 text-2xl font-bold text-[#242B27] sm:text-3xl">
+            <h2 className="font-heading mt-3 text-2xl font-semibold text-[#242B27] sm:text-3xl">
               {pillar.problemTitle}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4E5A53] sm:text-base">
@@ -123,7 +123,7 @@ export function SolutionPillarView({
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12 text-white ring-1 ring-white/15">
                 <IconResolver name={pillar.iconKey} className="h-5 w-5" />
               </span>
-              <p className="font-code mt-6 text-[11px] font-bold tracking-[0.16em] text-[#263F35] uppercase">
+              <p className="font-code mt-6 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 02 // STACKDROVE APPROACH
               </p>
               <p className="mt-3 text-base leading-relaxed text-[#E9F0E9]">
@@ -135,7 +135,7 @@ export function SolutionPillarView({
                 <div key={cap.title} className="flex items-start gap-2.5">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#263F35]" />
                   <div>
-                    <p className="text-xs font-bold text-white">{cap.title}</p>
+                    <p className="text-xs font-semibold text-white">{cap.title}</p>
                     <p className="text-xs text-[#9AA69F]">{cap.detail}</p>
                   </div>
                 </div>
@@ -148,21 +148,21 @@ export function SolutionPillarView({
       {/* Structured Architecture Flow Diagram */}
       <section className="ambient-light border-b border-[#242B27]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-code text-[11px] font-bold tracking-[0.18em] text-[#263F35] uppercase">
+          <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35]">
             03 // DELIVERY ARCHITECTURE
           </p>
-          <h2 className="font-heading text-metallic-dark mt-3 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="font-heading text-metallic-dark mt-3 text-3xl font-semibold sm:text-4xl">
             How we engineer it end to end
           </h2>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pillar.architectureSteps.map((st, idx) => (
               <div
                 key={st.step}
                 className="glass-light flex flex-col rounded-2xl p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg bg-[#242B27] text-xs font-bold text-[#C9EF36]">
+                  <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg bg-[#242B27] text-xs font-semibold text-[#C9EF36]">
                     {st.step}
                   </span>
                   {idx < pillar.architectureSteps.length - 1 && (
@@ -172,7 +172,7 @@ export function SolutionPillarView({
                     />
                   )}
                 </div>
-                <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
+                <h3 className="font-heading mt-4 text-base font-semibold text-[#242B27]">
                   {st.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
@@ -189,10 +189,10 @@ export function SolutionPillarView({
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-code text-[11px] font-bold tracking-[0.18em] text-[#263F35] uppercase">
+              <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 04 // SCOPE & APPLICATIONS
               </p>
-              <h2 className="font-heading text-metallic-dark mt-2 text-3xl font-extrabold">
+              <h2 className="font-heading text-metallic-dark mt-2 text-3xl font-semibold">
                 What you receive
               </h2>
             </div>
@@ -200,7 +200,7 @@ export function SolutionPillarView({
               <button
                 type="button"
                 onClick={() => setTab("deliverables")}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   tab === "deliverables"
                     ? "bg-[#263F35] text-white"
                     : "text-[#4E5A53] hover:text-[#242B27]"
@@ -211,7 +211,7 @@ export function SolutionPillarView({
               <button
                 type="button"
                 onClick={() => setTab("use_cases")}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   tab === "use_cases"
                     ? "bg-[#263F35] text-white"
                     : "text-[#4E5A53] hover:text-[#242B27]"
@@ -262,17 +262,17 @@ export function SolutionPillarView({
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-code text-[11px] font-bold tracking-[0.18em] text-[#263F35] uppercase">
+                <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   05 // RELATED PORTFOLIO SYSTEMS
                 </p>
-                <h2 className="font-heading mt-2 text-2xl font-bold text-[#242B27]">
+                <h2 className="font-heading mt-2 text-2xl font-semibold text-[#242B27]">
                   Explore concrete system examples
                 </h2>
               </div>
               <Link
                 href="/systems"
                 prefetch={true}
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#242B27] hover:text-[#263F35]"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#242B27] hover:text-[#263F35]"
               >
                 <span>View All 12 Systems</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -293,14 +293,14 @@ export function SolutionPillarView({
                       </span>
                       <StatusBadge status={sys.status} />
                     </div>
-                    <h3 className="font-heading mt-4 text-base font-bold text-[#242B27]">
+                    <h3 className="font-heading mt-4 text-base font-semibold text-[#242B27]">
                       {sys.shortName}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#4E5A53]">
                       {sys.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#242B27] group-hover:text-[#263F35]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#242B27] group-hover:text-[#263F35]">
                     <span>Inspect System</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>

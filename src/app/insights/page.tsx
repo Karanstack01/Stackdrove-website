@@ -16,10 +16,10 @@ export default function InsightsPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Insights & Resources
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Practical notes on building stronger business systems.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -35,11 +35,11 @@ export default function InsightsPage() {
             <Link
               key={article.slug}
               href={`/insights/${article.slug}`}
-              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#263F35]/45 hover:shadow-md"
+              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-[background-color,border-color,color,opacity,transform,box-shadow] hover:border-[#263F35]/45 hover:shadow-md"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F0E9] px-3 py-1 text-[11px] font-semibold text-[#242B27]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F0E9] px-3 py-1 text-xs font-semibold text-[#242B27]">
                     <BookOpen className="h-3.5 w-3.5 text-[#263F35]" />
                     {article.category}
                   </span>
@@ -48,14 +48,14 @@ export default function InsightsPage() {
                     {article.readTime}
                   </span>
                 </div>
-                <h2 className="font-heading mt-4 text-xl font-bold leading-snug text-[#242B27] group-hover:text-[#263F35]">
+                <h2 className="font-heading mt-4 text-xl font-semibold leading-snug text-[#242B27] group-hover:text-[#263F35]">
                   {article.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
                   {article.summary}
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-1.5 border-t border-[#242B27]/10 pt-4 text-xs font-bold tracking-wider text-[#263F35] uppercase group-hover:text-[#242B27]">
+              <div className="mt-6 flex items-center gap-1.5 border-t border-[#242B27]/10 pt-4 text-xs font-semibold tracking-wider text-[#263F35] group-hover:text-[#242B27]">
                 <span>Read Article</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>

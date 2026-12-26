@@ -49,7 +49,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="inline-block transition-transform duration-200 hover:scale-[1.015]"
+              className="inline-block transition-opacity duration-200 hover:opacity-90"
               aria-label="Stackdrove Home"
             >
               <BrandLogo variant="dark" className="sd-logo-for-light h-8 sm:h-9" />
@@ -79,7 +79,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:col-span-5">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
-                <h3 className="font-heading text-[11px] font-bold tracking-[0.14em] text-[var(--sd-text)] uppercase">
+                <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[var(--sd-text)]">
                   {col.heading}
                 </h3>
                 <ul className="mt-3 space-y-2">
@@ -100,12 +100,12 @@ export function Footer() {
 
           {/* Right Action Column */}
           <div className="flex flex-col items-start lg:col-span-3 lg:items-end">
-            <h3 className="font-heading text-[11px] font-bold tracking-[0.14em] text-[var(--sd-text)] uppercase">
+            <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[var(--sd-text)]">
               Start Here
             </h3>
             <DiscoveryCallTrigger
               sourceLabel="Footer — Discuss Your System"
-              className="btn-sheen focus-royal mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_-8px_rgba(38,63,53,0.45)] transition-colors hover:bg-[#1C3028]"
+              className="btn-sheen focus-royal mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1C3028]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
               <span>{SITE_CONFIG.shortCtaLabel}</span>
@@ -128,12 +128,12 @@ export function Footer() {
         </div>
 
         {/* 3. Slim Bottom Bar */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-[var(--sd-border)] pt-4 text-[11.5px] text-[var(--sd-muted)] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-[var(--sd-border)] pt-4 text-xs text-[var(--sd-muted)] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-2.5">
             <span>
               © 2026 {SITE_CONFIG.company}. {SITE_CONFIG.brandStatement}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263F35]/20 bg-[#E9F0E9] px-2 py-0.5 text-[11px] font-semibold text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#263F35]/20 bg-[#E9F0E9] px-2 py-0.5 text-xs font-semibold text-[#263F35] dark:border-[#C9EF36]/30 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#263F35] sd-pulse dark:bg-[#C9EF36]" aria-hidden="true" />
               Open for inquiries
             </span>

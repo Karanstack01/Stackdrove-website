@@ -139,22 +139,20 @@ a:active {
   transform: scale(0.975);
 }
 
-/* Clean single-layer ambient hover wash (zero custom cursor shape) */
+/* Clean subtle surface wash (no custom cursor shape, flat neutral tint) */
 .sd-cursor-glow {
   background: radial-gradient(
     circle,
-    rgba(38,63,53,0.065) 0%,
-    rgba(201,239,54,0.04) 42%,
-    transparent 70%
+    rgba(36, 43, 39, 0.03) 0%,
+    transparent 65%
   );
 }
 
 [data-theme="dark"] .sd-cursor-glow {
   background: radial-gradient(
     circle,
-    rgba(201,239,54,0.085) 0%,
-    rgba(38,63,53,0.12) 45%,
-    transparent 72%
+    rgba(245, 244, 236, 0.035) 0%,
+    transparent 65%
   );
 }
 
@@ -164,77 +162,40 @@ main section {
 }
 
 /* =========================================================
-   EDITORIAL DISPLAY TYPOGRAPHY
+   EDITORIAL DISPLAY TYPOGRAPHY (solid primary ink, no gradients)
    ========================================================= */
 .text-metallic-light {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #F5F4EC 42%,
-    #263F35 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #F5F4EC;
 }
 
 .text-metallic-dark {
-  background: linear-gradient(
-    180deg,
-    #242B27 0%,
-    #242B27 58%,
-    #343D38 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #242B27;
 }
 
 [data-theme="dark"] .text-metallic-dark {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #E9F0E9 48%,
-    #263F35 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #F5F4EC;
 }
 
 /* =========================================================
-   SOFT IVORY, FOREST GREEN, SIGNAL LIME, PALE SAGE & GRAPHITE CANVASES
+   FLAT ARCHITECTURAL CANVASES (Soft Ivory & Graphite)
    ========================================================= */
 .ambient-mist {
   position: relative;
   background-color: var(--sd-bg);
-  background-image:
-    radial-gradient(56rem 34rem at 88% 8%, rgba(78,90,83, 0.08) 0%, rgba(78,90,83, 0.03) 38%, transparent 70%),
-    radial-gradient(46rem 32rem at 8% 84%, rgba(36,43,39, 0.05) 0%, rgba(36,43,39, 0.02) 42%, transparent 72%);
 }
 
 [data-theme="dark"] .ambient-mist {
   background-color: #141916;
-  background-image:
-    radial-gradient(56rem 34rem at 86% 10%, rgba(78,90,83, 0.22) 0%, rgba(78,90,83, 0.08) 40%, transparent 72%),
-    radial-gradient(46rem 32rem at 8% 82%, rgba(38,63,53, 0.05) 0%, rgba(38,63,53, 0.015) 42%, transparent 70%);
 }
 
 .ambient-dark {
   position: relative;
   background-color: var(--sd-bg);
-  background-image:
-    radial-gradient(56rem 34rem at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 68%),
-    radial-gradient(40rem 26rem at 12% 84%, rgba(78,90,83, 0.05) 0%, transparent 66%);
   color: var(--sd-text);
 }
 
 [data-theme="dark"] .ambient-dark {
   background-color: #242B27;
-  background-image:
-    radial-gradient(64rem 40rem at 50% -10%, rgba(78,90,83, 0.28) 0%, transparent 68%),
-    radial-gradient(44rem 30rem at 8% 80%, rgba(78,90,83, 0.16) 0%, transparent 64%),
-    radial-gradient(36rem 24rem at 92% 18%, rgba(38,63,53, 0.06) 0%, transparent 62%);
   color: #F5F4EC;
 }
 
@@ -302,10 +263,7 @@ main section {
   border: 1px solid rgba(36,43,39, 0.14);
 }
 [data-theme="light"] .ambient-dark .text-metallic-light {
-  background: linear-gradient(180deg, #242B27 0%, #242B27 68%, #4E5A53 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #242B27;
 }
 [data-theme="light"] .ambient-dark .border-white\/10,
 [data-theme="light"] .ambient-dark .border-white\/12,
@@ -346,16 +304,10 @@ main section {
 .ambient-light {
   position: relative;
   background-color: var(--sd-bg);
-  background-image:
-    radial-gradient(56rem 34rem at 50% 0%, rgba(255, 255, 255, 0.9) 0%, transparent 68%),
-    radial-gradient(40rem 26rem at 88% 84%, rgba(36,43,39, 0.045) 0%, transparent 68%);
 }
 
 [data-theme="dark"] .ambient-light {
   background-color: #141916;
-  background-image:
-    radial-gradient(56rem 34rem at 50% 0%, rgba(38,63,53,0.22) 0%, transparent 64%),
-    radial-gradient(40rem 26rem at 88% 84%, rgba(201,239,54,0.06) 0%, transparent 68%);
 }
 
 /* Softly masked isometric geometry background pattern */
@@ -392,7 +344,6 @@ main section {
   color: #F5F4EC;
 }
 
-[data-theme="dark"] main .text-\[\#4E5A53\],
 [data-theme="dark"] main .text-\[\#4E5A53\] {
   color: #B2BDB6;
 }
@@ -404,10 +355,6 @@ main section {
 
 [data-theme="dark"] main .bg-\[\#F5F4EC\] {
   background-color: #1D2420;
-}
-
-[data-theme="dark"] main .bg-\[\#E9F0E9\] {
-  background-color: #242B27;
 }
 
 [data-theme="dark"] main .bg-\[\#E9F0E9\] {
@@ -429,40 +376,28 @@ main section {
    ========================================================= */
 .glass-light {
   background: var(--sd-surface);
-  border: 1px solid rgba(36,43,39, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 6px rgba(36,43,39, 0.04),
-    0 14px 32px -16px rgba(36,43,39, 0.14);
+  border: 1px solid rgba(36, 43, 39, 0.09);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition:
-    transform 200ms var(--sd-ease),
-    border-color 200ms var(--sd-ease),
-    box-shadow 220ms var(--sd-ease),
-    background-color 200ms var(--sd-ease);
+    border-color 180ms var(--sd-ease),
+    box-shadow 180ms var(--sd-ease),
+    background-color 180ms var(--sd-ease);
 }
 
 [data-theme="dark"] .glass-light {
   background: #1D2420;
-  border-color: rgba(245,244,236, 0.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 16px 36px -18px rgba(0, 0, 0, 0.72);
+  border-color: rgba(245, 244, 236, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .glass-light-hover:hover {
-  border-color: rgba(38,63,53, 0.42);
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 6px 14px -6px rgba(38,63,53, 0.12),
-    0 22px 44px -18px rgba(36,43,39, 0.22);
+  border-color: rgba(38, 63, 53, 0.34);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 [data-theme="dark"] .glass-light-hover:hover {
-  border-color: rgba(201,239,54, 0.48);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 20px 44px -18px rgba(0, 0, 0, 0.85);
+  border-color: rgba(201, 239, 54, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .glass-dark {
@@ -489,8 +424,7 @@ main section {
 }
 
 .glass-dark-hover:hover {
-  border-color: rgba(38,63,53, 0.5);
-  transform: translateY(-3px);
+  border-color: rgba(38, 63, 53, 0.42);
 }
 
 .glass-panel-dark {
@@ -563,11 +497,11 @@ main section {
 }
 
 .spotlight-light {
-  --spotlight-color: rgba(38,63,53, 0.08);
+  --spotlight-color: rgba(36, 43, 39, 0.045);
 }
 
 .spotlight-dark {
-  --spotlight-color: rgba(38,63,53, 0.11);
+  --spotlight-color: rgba(245, 244, 236, 0.055);
 }
 
 .btn-sheen {
@@ -577,22 +511,7 @@ main section {
 }
 
 .btn-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-130%) skewX(-18deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.28),
-    transparent
-  );
-  transition: transform 480ms var(--sd-ease);
-  pointer-events: none;
-}
-
-.btn-sheen:hover::after {
-  transform: translateX(130%) skewX(-18deg);
+  content: none;
 }
 
 /* =========================================================
@@ -731,11 +650,11 @@ main section {
 }
 
 .shadow-slate {
-  box-shadow: 0 12px 28px -10px rgba(36,43,39, 0.36);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -12px rgba(0, 0, 0, 0.22);
 }
 
 .shadow-royal {
-  box-shadow: 0 12px 28px -12px rgba(38,63,53, 0.28);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -12px rgba(0, 0, 0, 0.2);
 }
 
 /* Hanging Pull-Cord Lamp gentle sway & snap physics */

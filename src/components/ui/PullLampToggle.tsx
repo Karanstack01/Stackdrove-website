@@ -91,12 +91,12 @@ export function PullLampToggle() {
     <>
       {/* Strictly locked fixed-width anchor — never shifts horizontally */}
       <div
-        className="pointer-events-none fixed right-5 top-0 z-[62] hidden w-[74px] flex-col items-center lg:flex xl:right-8"
+        className="pointer-events-none fixed right-5 top-0 z-[62] hidden w-[72px] flex-col items-center lg:flex xl:right-8"
         aria-label="Hanging lamp theme switcher"
       >
         {/* Brushed brass ceiling canopy pin bolted at y=0 */}
         <div
-          className={`h-[4px] w-5 rounded-b-sm transition-colors duration-300 ${
+          className={`h-1 w-5 rounded-b-sm transition-colors duration-300 ${
             isLight ? "bg-[#8A6118]" : "bg-[#E8C46A]"
           }`}
         />
@@ -112,7 +112,7 @@ export function PullLampToggle() {
 
         {/* Locked vertical lamp assembly (subtle snap ONLY on release) */}
         <div
-          className={`relative flex w-[66px] flex-col items-center origin-top ${
+          className={`relative flex w-[64px] flex-col items-center origin-top ${
             bouncing ? "sd-lamp-snap" : ""
           }`}
         >
@@ -198,7 +198,7 @@ export function PullLampToggle() {
           {/* Soft warm sunlit downward beam (visible when Lights On / Light mode) */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute left-1/2 top-[28px] h-28 w-40 -translate-x-1/2 transition-opacity duration-500 ${
+            className={`pointer-events-none absolute left-1/2 top-7 h-28 w-40 -translate-x-1/2 transition-opacity duration-500 ${
               isLight ? "opacity-100" : "opacity-0"
             }`}
             style={{
@@ -237,7 +237,7 @@ export function PullLampToggle() {
             />
             {/* Tactile burnished gold pull bead knob */}
             <span
-              className={`relative -mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border shadow-md transition-all duration-150 ${
+              className={`relative -mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border shadow-md transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                 readyToSnap
                   ? "scale-125 border-[#FFF3C4] bg-[#F5A623] shadow-[0_0_18px_rgba(245,166,35,0.75)]"
                   : isLight
@@ -249,10 +249,10 @@ export function PullLampToggle() {
             </span>
 
             {/* Absolutely positioned tooltip — NEVER widens or shifts the lamp */}
-            <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D49B35]/40 bg-[#242B27] px-2.5 py-0.5 text-[11px] font-semibold text-[#F8DC91] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+            <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D49B35]/40 bg-[#242B27] px-2.5 py-0.5 text-xs font-semibold text-[#F8DC91] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
               {dragging
                 ? readyToSnap
-                  ? "Release!"
+                  ? "Release"
                   : "Pull down"
                 : isDark
                 ? "Pull · Light"
@@ -266,7 +266,7 @@ export function PullLampToggle() {
       {toast && (
         <div
           role="status"
-          className="sd-modal-in pointer-events-none fixed right-5 top-[154px] z-[63] hidden whitespace-nowrap rounded-full border border-[#D49B35]/35 bg-[#242B27] px-3 py-1 text-[11px] font-semibold text-white shadow-lg lg:block xl:right-8"
+          className="sd-modal-in pointer-events-none fixed right-5 top-[152px] z-[63] hidden whitespace-nowrap rounded-full border border-[#D49B35]/35 bg-[#242B27] px-3 py-1 text-xs font-semibold text-white shadow-lg lg:block xl:right-8"
         >
           <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#E8B54A]" />
           {toast}

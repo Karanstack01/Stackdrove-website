@@ -19,10 +19,10 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             About StackDrove
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Business growth requires better systems—not just harder work.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -35,10 +35,10 @@ export default function AboutPage() {
       <section className="border-b border-[#242B27]/10 bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
               Company Overview
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
               Operational clarity through disciplined systems engineering
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-[#4E5A53]">
@@ -69,7 +69,7 @@ export default function AboutPage() {
 
           <div className="space-y-5 lg:col-span-5">
             <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-7">
-              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                 Our Mission
               </p>
               <p className="mt-3 text-base font-medium leading-relaxed text-[#242B27]">
@@ -78,7 +78,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-xl border border-[#242B27]/12 bg-[#242B27] p-7 text-white">
-              <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+              <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
                 Positioning
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#E9F0E9]/85">
@@ -114,7 +114,7 @@ export default function AboutPage() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#FFFFFF]">
                     <UserCheck className="h-8 w-8" aria-hidden="true" />
                   </div>
-                  <h2 className="font-heading mt-6 text-2xl font-bold">
+                  <h2 className="font-heading mt-6 text-2xl font-semibold">
                     {SITE_CONFIG.founder}
                   </h2>
                   <p className="mt-1 text-sm font-semibold text-[#FFFFFF]">
@@ -130,10 +130,10 @@ export default function AboutPage() {
               </div>
 
               <div className="p-8 md:col-span-7">
-                <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+                <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                   Founder Perspective
                 </p>
-                <h3 className="font-heading mt-3 text-xl font-bold text-[#242B27]">
+                <h3 className="font-heading mt-3 text-xl font-semibold text-[#242B27]">
                   Bridging business operations and practical technology
                 </h3>
                 <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#4E5A53]">
@@ -158,14 +158,14 @@ export default function AboutPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/systems"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#242B27] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#263F35]"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#242B27] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#263F35]"
                   >
                     <span>Inspect Systems Portfolio</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     href="/how-we-work"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#242B27]/20 px-4 py-2.5 text-xs font-bold text-[#242B27] transition-colors hover:bg-[#E9F0E9]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#242B27]/20 px-4 py-2.5 text-xs font-semibold text-[#242B27] transition-colors hover:bg-[#E9F0E9]"
                   >
                     <span>Our Methodology</span>
                   </Link>
@@ -179,10 +179,10 @@ export default function AboutPage() {
       {/* Core Capabilities */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
             Core Capabilities
           </p>
-          <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
+          <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
             What we focus on
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -193,7 +193,7 @@ export default function AboutPage() {
               >
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#263F35]" />
                 <div>
-                  <h3 className="font-heading text-sm font-bold text-[#242B27]">
+                  <h3 className="font-heading text-sm font-semibold text-[#242B27]">
                     {service.title}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#4E5A53]">

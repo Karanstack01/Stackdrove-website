@@ -10,7 +10,7 @@ import { getSystemBySlug } from "@/data/systems";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore StackDrove's six Business Systems Engineering & Operations Automation services: Process Optimization, Workflow Automation, Custom Systems, Dashboards, AI-Powered Operations, and Operations Enablement.",
+    "Explore StackDrove's six Business Systems Engineering & Operations Automation services: Process Optimization, Workflow Automation, Custom Systems, Dashboards, Intelligent Operations Automation, and Operations Enablement.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,11 +19,11 @@ export default function ServicesPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
             Services
           </p>
-          <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
-            How StackDrove engineers stronger business operations.
+          <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            How StackDrove engineers stronger business operations
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CFD8D0] sm:text-lg">
             We combine process optimization, workflow automation, custom systems
@@ -65,18 +65,18 @@ export default function ServicesPage() {
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9F0E9] text-[#263F35] ring-1 ring-[#263F35]/20 dark:bg-[#263F35] dark:text-[#C9EF36] dark:ring-[#C9EF36]/30">
                         <IconResolver name={service.iconKey} className="h-6 w-6" />
                       </span>
-                      <span className="font-heading text-xs font-bold tracking-[0.2em] text-[#263F35]">
+                      <span className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
                         PILLAR {service.order}
                       </span>
                     </div>
-                    <h2 className="font-heading mt-6 text-2xl font-bold leading-snug">
+                    <h2 className="font-heading mt-6 text-2xl font-semibold leading-snug">
                       {service.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-[#CFD8D0]">
                       {service.summary}
                     </p>
                     <div className="mt-6 border-t border-white/12 pt-5">
-                      <p className="text-[11px] font-bold tracking-wider text-[#263F35] uppercase">
+                      <p className="text-xs font-semibold tracking-wider text-[#263F35]">
                         Business Problem Addressed
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-[#CFD8D0]/90">
@@ -86,7 +86,7 @@ export default function ServicesPage() {
                     <DiscoveryCallTrigger
                       defaultService={service.title}
                       sourceLabel={`Service Pillar: ${service.title} — Discovery Call`}
-                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-xs font-bold tracking-wide text-[#242B27] uppercase transition-colors hover:bg-[#263F35] hover:text-white"
+                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-[#242B27] transition-colors hover:bg-[#263F35] hover:text-white"
                     >
                       <span>Discuss This Service</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

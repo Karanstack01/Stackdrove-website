@@ -215,7 +215,7 @@ export const LEAD_SERVICE_OPTIONS = [
   "Workflow Automation",
   "Business Systems Engineering",
   "Dashboards & Operational Intelligence",
-  "AI-Powered Operations",
+  "Intelligent Operations Automation",
   "Operations Enablement",
   "CRM & Sales Pipeline System",
   "HRMS & Employee Management System",

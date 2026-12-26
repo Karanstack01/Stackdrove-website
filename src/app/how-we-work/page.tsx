@@ -18,10 +18,10 @@ export default function HowWeWorkPage() {
       {/* Hero */}
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Engineering Methodology
           </p>
-          <h1 className="font-heading mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-heading mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">
             We understand the business first, then engineer systems that make it run better.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
@@ -35,12 +35,12 @@ export default function HowWeWorkPage() {
       {/* Core Differentiator Banner */}
       <section className="border-b border-[#242B27]/12 bg-white py-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 border-l-4 border-[#242B27] px-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <p className="font-heading text-lg font-extrabold text-[#242B27] sm:text-xl">
+          <p className="font-heading text-lg font-semibold text-[#242B27] sm:text-xl">
             {SITE_CONFIG.coreDifferentiator}
           </p>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[#242B27] underline underline-offset-4 hover:text-[#263F35]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#242B27] underline underline-offset-4 hover:text-[#263F35]"
           >
             <span>Start with a Discovery Call</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -62,15 +62,15 @@ export default function HowWeWorkPage() {
                 key={item.stage}
                 className="relative flex flex-col gap-4 glass-light rounded-2xl p-6 shadow-xs sm:flex-row sm:items-start sm:gap-6 sm:p-7"
               >
-                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#242B27] font-heading text-lg font-extrabold text-[#FFFFFF]">
+                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#242B27] font-heading text-lg font-semibold text-[#FFFFFF]">
                   {item.stage}
                 </div>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="font-heading text-xl font-bold text-[#242B27]">
+                    <h2 className="font-heading text-xl font-semibold text-[#242B27]">
                       {item.title}
                     </h2>
-                    <span className="rounded-full border border-[#263F35]/25 bg-[#E9F0E9] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#263F35] uppercase dark:border-[#C9EF36]/35 dark:bg-[#242B27] dark:text-[#C9EF36]">
+                    <span className="rounded-full border border-[#263F35]/25 bg-[#E9F0E9] px-3 py-1 text-xs font-semibold tracking-wider text-[#263F35] dark:border-[#C9EF36]/35 dark:bg-[#242B27] dark:text-[#C9EF36]">
                       {item.phase}
                     </span>
                   </div>
@@ -95,10 +95,10 @@ export default function HowWeWorkPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-bold tracking-[0.18em] text-[#263F35] uppercase">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
               Working Principles
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-bold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
               What makes our engagements predictable
             </h2>
           </div>
@@ -125,7 +125,7 @@ export default function HowWeWorkPage() {
                   className="h-5 w-5 text-[#263F35]"
                   aria-hidden="true"
                 />
-                <h3 className="font-heading mt-4 text-lg font-bold text-[#242B27]">
+                <h3 className="font-heading mt-4 text-lg font-semibold text-[#242B27]">
                   {p.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#4E5A53]">

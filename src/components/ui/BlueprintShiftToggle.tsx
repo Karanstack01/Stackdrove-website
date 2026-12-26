@@ -17,7 +17,7 @@ export function BlueprintShiftToggle({
   return (
     <div className="mt-6 rounded-2xl border border-[#242B27]/10 bg-[#E9F0E9]/85 p-5 dark:border-[#F5F4EC]/12 dark:bg-[#171C19]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[11px] font-bold tracking-[0.14em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+        <p className="text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
           Workflow Transformation View
         </p>
         <div
@@ -30,7 +30,7 @@ export function BlueprintShiftToggle({
             role="tab"
             aria-selected={mode === "before"}
             onClick={() => setMode("before")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
               mode === "before"
                 ? "bg-[#242B27] text-white dark:bg-[#F5F4EC] dark:text-[#141916]"
                 : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-white"
@@ -44,7 +44,7 @@ export function BlueprintShiftToggle({
             role="tab"
             aria-selected={mode === "after"}
             onClick={() => setMode("after")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
               mode === "after"
                 ? "bg-[#263F35] text-white dark:bg-[#C9EF36] dark:text-[#141916]"
                 : "text-[#4E5A53] hover:text-[#242B27] dark:text-[#B2BDB6] dark:hover:text-white"
@@ -64,7 +64,7 @@ export function BlueprintShiftToggle({
             : "border-[#242B27]/12 bg-white text-[#242B27] dark:border-[#F5F4EC]/12 dark:bg-[#242B27] dark:text-[#F5F4EC]"
         }`}
       >
-        <div className="flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase">
+        <div className="flex items-center gap-2 text-xs font-semibold tracking-wider">
           {mode === "after" ? (
             <span className="inline-flex items-center gap-1.5 text-[#C9EF36]">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

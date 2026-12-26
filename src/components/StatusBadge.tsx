@@ -28,7 +28,7 @@ export function StatusBadge({
   return (
     <span
       aria-label={`${meta.label}: ${meta.description}`}
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${colorClass}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide ${colorClass}`}
     >
       {showDot && (
         <span

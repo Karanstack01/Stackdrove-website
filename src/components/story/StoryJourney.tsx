@@ -35,7 +35,7 @@ const CHAPTERS: Chapter[] = [
     id: "chapter-01",
     number: "01",
     eyebrow: "Chapter One · The Friction",
-    title: "Growth starts breaking spreadsheets long before teams admit it.",
+    title: "Growth starts breaking spreadsheets long before teams admit it",
     body: "Leads sit in one sheet, follow-ups live in WhatsApp threads, leave requests travel through email, and leadership waits days for a single clean update.",
     highlights: [
       "Duplicate records across separate files",
@@ -49,7 +49,7 @@ const CHAPTERS: Chapter[] = [
     id: "chapter-02",
     number: "02",
     eyebrow: "Chapter Two · The Blueprint",
-    title: "We fix the process first—before writing a single line of code.",
+    title: "We fix the process first—before writing a single line of code",
     body: "Automating a broken workflow only creates faster chaos. StackDrove maps real stages, removes redundant handoffs, and models one clean source of truth.",
     highlights: [
       "Process & bottleneck audit across roles",
@@ -63,7 +63,7 @@ const CHAPTERS: Chapter[] = [
     id: "chapter-03",
     number: "03",
     eyebrow: "Chapter Three · The Engine",
-    title: "Connected workflows take over the repetitive manual chase.",
+    title: "Connected workflows take over the repetitive manual chase",
     body: "Deterministic triggers route new leads, queue manager approvals, send Email & WhatsApp nudges, sync directly to Sheets/APIs, and log every action.",
     highlights: [
       "Rule-based routing & escalation triggers",
@@ -77,7 +77,7 @@ const CHAPTERS: Chapter[] = [
     id: "chapter-04",
     number: "04",
     eyebrow: "Chapter Four · The Clarity",
-    title: "Smarter systems turn daily operations into visible decisions.",
+    title: "Smarter systems turn daily operations into visible decisions",
     body: "Management sees sales momentum, pending approvals, receivables status, and validated MIS snapshots in real time—without asking anyone to compile a file.",
     highlights: [
       "Unified executive KPI & MIS visibility",
@@ -93,13 +93,13 @@ function ChapterVisual({ index }: { index: number }) {
   if (index === 0) {
     // Chapter 01 — Fragmented sprawl visual
     return (
-      <div className="sd-scene-in relative flex h-full min-h-[340px] flex-col justify-between p-6 sm:p-8">
+      <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
             <AlertTriangle className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
             Before StackDrove · Fragmented Tools
           </span>
-          <span className="font-code text-[11px] text-[var(--sd-muted)]">
+          <span className="font-code text-xs text-[var(--sd-muted)]">
             4 disconnected sources
           </span>
         </div>
@@ -124,7 +124,7 @@ function ChapterVisual({ index }: { index: number }) {
                 <p className="mt-3 truncate text-xs font-semibold text-[var(--sd-text)]">
                   {card.label}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--sd-muted)]">
+                <p className="mt-0.5 text-xs text-[var(--sd-muted)]">
                   {card.note}
                 </p>
               </div>
@@ -132,7 +132,7 @@ function ChapterVisual({ index }: { index: number }) {
           })}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-[11px] text-[var(--sd-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-xs text-[var(--sd-muted)]">
           <span>Result: copy-paste delays &amp; blind spots</span>
           <span className="font-semibold text-[var(--sd-text)]">Scroll to align ↓</span>
         </div>
@@ -149,13 +149,13 @@ function ChapterVisual({ index }: { index: number }) {
       { step: "04", title: "Report", desc: "Unified leadership view", icon: BarChart3 },
     ];
     return (
-      <div className="sd-scene-in relative flex h-full min-h-[340px] flex-col justify-between p-6 sm:p-8">
+      <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
             <Compass className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
             Process Architecture · One Clean Spine
           </span>
-          <span className="font-code text-[11px] text-[var(--sd-muted)]">
+          <span className="font-code text-xs text-[var(--sd-muted)]">
             Stage 01 → 04
           </span>
         </div>
@@ -187,7 +187,7 @@ function ChapterVisual({ index }: { index: number }) {
                     </span>
                     {s.title}
                   </p>
-                  <p className="text-[11px] text-[var(--sd-muted)]">{s.desc}</p>
+                  <p className="text-xs text-[var(--sd-muted)]">{s.desc}</p>
                 </div>
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
               </div>
@@ -195,7 +195,7 @@ function ChapterVisual({ index }: { index: number }) {
           })}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-[11px] text-[var(--sd-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-xs text-[var(--sd-muted)]">
           <span>Principle: simplify before automating</span>
           <span className="font-semibold text-[var(--sd-text)]">Blueprint locked</span>
         </div>
@@ -212,13 +212,13 @@ function ChapterVisual({ index }: { index: number }) {
       { label: "Audit Log", detail: "Timestamped History" },
     ];
     return (
-      <div className="sd-scene-in relative flex h-full min-h-[340px] flex-col justify-between p-6 sm:p-8">
+      <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
             <Workflow className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
             Automation Engine · Deterministic Flow
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sd-text)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-text)]">
             <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
             Active Loop
           </span>
@@ -232,13 +232,13 @@ function ChapterVisual({ index }: { index: number }) {
                 style={{ animationDelay: `${i * 90}ms` }}
                 className="sd-step-in relative rounded-2xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5 text-center"
               >
-                <span className="font-code inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--sd-surface-2)] text-[11px] font-bold text-[var(--sd-text)]">
+                <span className="font-code inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--sd-surface-2)] text-xs font-semibold text-[var(--sd-text)]">
                   {i + 1}
                 </span>
                 <p className="mt-2 text-xs font-semibold text-[var(--sd-text)]">
                   {node.label}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--sd-muted)]">
+                <p className="mt-0.5 text-xs text-[var(--sd-muted)]">
                   {node.detail}
                 </p>
               </div>
@@ -250,7 +250,7 @@ function ChapterVisual({ index }: { index: number }) {
             <span className="sd-flow-horizontal absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#C9EF36] to-transparent" />
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 text-[11px]">
+          <div className="grid grid-cols-3 gap-2.5 text-xs">
             {[
               ["Sheets API v4", "Row appended"],
               ["WhatsApp Cloud", "Alert queued"],
@@ -267,7 +267,7 @@ function ChapterVisual({ index }: { index: number }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-[11px] text-[var(--sd-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-xs text-[var(--sd-muted)]">
           <span>Zero manual chasing across handoffs</span>
           <span className="font-semibold text-[var(--sd-text)]">Auditable runs</span>
         </div>
@@ -285,20 +285,20 @@ function ChapterVisual({ index }: { index: number }) {
     { label: "MIS", h: 96, accent: true },
   ];
   return (
-    <div className="sd-scene-in relative flex h-full min-h-[340px] flex-col justify-between p-6 sm:p-8">
+    <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
       <div className="flex items-center justify-between text-xs">
         <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
           <BarChart3 className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
           After StackDrove · Connected Clarity
         </span>
-        <span className="rounded-full border border-[#263F35]/30 bg-[#E9F0E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
+        <span className="rounded-full border border-[#263F35]/30 bg-[#E9F0E9] px-2.5 py-0.5 text-xs font-semibold text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
           Single Source
         </span>
       </div>
 
       <div className="my-5 space-y-4">
         <div className="rounded-2xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-4">
-          <div className="mb-3 flex items-center justify-between text-[11px] text-[var(--sd-muted)]">
+          <div className="mb-3 flex items-center justify-between text-xs text-[var(--sd-muted)]">
             <span className="font-semibold text-[var(--sd-text)]">
               Unified Operations View
             </span>
@@ -318,7 +318,7 @@ function ChapterVisual({ index }: { index: number }) {
                     }`}
                   />
                 </div>
-                <span className="text-[11px] font-medium text-[var(--sd-muted)]">
+                <span className="text-xs font-medium text-[var(--sd-muted)]">
                   {b.label}
                 </span>
               </div>
@@ -329,7 +329,7 @@ function ChapterVisual({ index }: { index: number }) {
         <div className="flex flex-wrap gap-2.5">
           <DiscoveryCallTrigger
             sourceLabel="Story Chapter 04 — Discuss Your System"
-            className="btn-sheen shadow-royal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1C3028]"
+            className="btn-sheen shadow-royal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1C3028]"
           >
             <span>Discuss Your System</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,7 +345,7 @@ function ChapterVisual({ index }: { index: number }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-[11px] text-[var(--sd-muted)]">
+      <div className="flex items-center justify-between border-t border-[var(--sd-border)] pt-3.5 text-xs text-[var(--sd-muted)]">
         <span>Smarter Systems. Stronger Business.</span>
         <span className="font-semibold text-[var(--sd-text)]">Ready to scale</span>
       </div>
@@ -415,11 +415,11 @@ export function StoryJourney() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Section Intro */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-heading text-[11px] font-semibold tracking-[0.18em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
             The StackDrove Story
           </p>
-          <h2 className="font-heading mt-2.5 text-2xl font-bold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
-            From manual friction to connected operational clarity.
+          <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
+            From manual friction to connected operational clarity
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--sd-muted)] sm:text-[15px]">
             Scroll through four chapters to see how StackDrove turns scattered
@@ -436,14 +436,14 @@ export function StoryJourney() {
                 key={ch.id}
                 type="button"
                 onClick={() => jumpToChapter(idx)}
-                className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ${
                   active
                     ? "border-[#263F35]/65 bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-sm"
                     : "border-[var(--sd-border)] bg-transparent text-[var(--sd-muted)] hover:border-[var(--sd-border-strong)] hover:text-[var(--sd-text)]"
                 }`}
               >
                 <span
-                  className={`font-code text-[11px] font-bold ${
+                  className={`font-code text-xs font-semibold ${
                     active ? "text-[#263F35]" : "text-[var(--sd-muted)]"
                   }`}
                 >
@@ -480,7 +480,7 @@ export function StoryJourney() {
                     ref={(el) => {
                       chapterRefs.current[idx] = el;
                     }}
-                    className={`relative transition-all duration-500 ${
+                    className={`relative transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-500 ${
                       active
                         ? "opacity-100 translate-x-0"
                         : "opacity-65 lg:opacity-45 hover:opacity-85"
@@ -491,17 +491,17 @@ export function StoryJourney() {
                       type="button"
                       onClick={() => jumpToChapter(idx)}
                       aria-label={`Jump to ${ch.eyebrow}`}
-                      className={`focus-royal absolute -left-[25px] top-1.5 h-3.5 w-3.5 rounded-full border-2 transition-all duration-300 ${
+                      className={`focus-royal absolute -left-[25px] top-1.5 h-3.5 w-3.5 rounded-full border-2 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                         active
-                          ? "scale-125 border-[#263F35] bg-[#263F35] shadow-[0_0_0_4px_rgba(38,63,53,0.18)]"
+                          ? "scale-125 border-[#263F35] bg-[#263F35] shadow-sm"
                           : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)]"
                       }`}
                     />
 
-                    <p className="font-code text-[11px] font-semibold tracking-[0.16em] text-[#263F35] uppercase dark:text-[#C9EF36]">
+                    <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
                       {ch.eyebrow}
                     </p>
-                    <h3 className="font-heading mt-2 text-xl font-bold leading-snug text-[var(--sd-text)] sm:text-2xl">
+                    <h3 className="font-heading mt-2 text-xl font-semibold leading-snug text-[var(--sd-text)] sm:text-2xl">
                       {ch.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--sd-muted)]">
@@ -564,7 +564,7 @@ export function StoryJourney() {
                       type="button"
                       onClick={() => jumpToChapter(idx)}
                       aria-label={`Show chapter ${c.number}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                      className={`h-1.5 rounded-full transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                         activeIndex === idx
                           ? "w-6 bg-[#263F35]"
                           : "w-1.5 bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"

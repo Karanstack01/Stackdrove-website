@@ -77,7 +77,7 @@ export function SystemsDirectory() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 lg:col-span-7 lg:justify-end">
-            <span className="text-[11px] font-bold tracking-wider text-[#4E5A53] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#4E5A53]">
               Status:
             </span>
             {STATUS_FILTERS.map((st) => {
@@ -122,7 +122,7 @@ export function SystemsDirectory() {
               >
                 <span>{category}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                  className={`rounded-full px-1.5 py-0.5 text-xs ${
                     active
                       ? "bg-white/20 text-white"
                       : "bg-[#E9F0E9] text-[#242B27]"
@@ -139,7 +139,7 @@ export function SystemsDirectory() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-medium text-[#242B27]">
           Showing{" "}
-          <span className="font-heading font-bold">
+          <span className="font-heading font-semibold">
             {filteredSystems.length}
           </span>{" "}
           of {SYSTEMS_CATALOGUE.length} systems ·{" "}
@@ -152,7 +152,7 @@ export function SystemsDirectory() {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#263F35] hover:text-[#242B27]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#263F35] hover:text-[#242B27]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset Filters</span>
@@ -162,7 +162,7 @@ export function SystemsDirectory() {
 
       {filteredSystems.length === 0 ? (
         <div className="glass-light rounded-2xl border-dashed p-12 text-center">
-          <p className="font-heading text-lg font-bold text-[#242B27]">
+          <p className="font-heading text-lg font-semibold text-[#242B27]">
             No matching systems found
           </p>
           <p className="mt-2 text-sm text-[#4E5A53]">
@@ -172,7 +172,7 @@ export function SystemsDirectory() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1C3028]"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1C3028]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Show All Systems</span>

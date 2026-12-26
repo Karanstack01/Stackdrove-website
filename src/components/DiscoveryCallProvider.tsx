@@ -180,7 +180,7 @@ export function DiscoveryCallProvider({
 
   // Minimal flat soft-ivory inputs — calm borders only on focus or error
   const inputClass = (name: string) =>
-    `w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-all duration-150 ${
+    `w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
       fieldErrors[name]
         ? "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
         : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/12 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/18"
@@ -223,11 +223,11 @@ export function DiscoveryCallProvider({
           />
 
           {/* Minimal 2-column booking dialog */}
-          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[820px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(36,43,39,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
+          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[824px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(36,43,39,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
             {/* Hairline top completion bar (zero text clutter) */}
-            <div className="h-[3px] w-full bg-[var(--sd-surface-2)]">
+            <div className="h-1 w-full bg-[var(--sd-surface-2)]">
               <div
-                className="h-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-all duration-300 ease-out"
+                className="h-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-out"
                 style={{ width: `${Math.max(10, progressPct)}%` }}
               />
             </div>
@@ -237,7 +237,7 @@ export function DiscoveryCallProvider({
               type="button"
               onClick={closeDiscoveryModal}
               aria-label="Close booking dialog"
-              className="absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[var(--sd-muted)] transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
+              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sd-surface)]/90 text-[var(--sd-muted)] backdrop-blur-sm transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -247,7 +247,7 @@ export function DiscoveryCallProvider({
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h2 className="font-heading mt-5 text-2xl font-bold text-[var(--sd-text)]">
+                <h2 className="font-heading mt-5 text-2xl font-semibold text-[var(--sd-text)]">
                   Discovery Call Requested
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--sd-muted)]">
@@ -255,7 +255,7 @@ export function DiscoveryCallProvider({
                 </p>
                 <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-medium text-[var(--sd-text)]">
                   <span className="text-[var(--sd-muted)]">Ref:</span>
-                  <span className="font-code font-bold text-[#263F35] dark:text-[#C9EF36]">
+                  <span className="font-code font-semibold text-[#263F35] dark:text-[#C9EF36]">
                     {success.referenceId}
                   </span>
                 </div>
@@ -263,7 +263,7 @@ export function DiscoveryCallProvider({
                   <button
                     type="button"
                     onClick={closeDiscoveryModal}
-                    className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916]"
+                    className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916]"
                   >
                     Done
                   </button>
@@ -293,7 +293,7 @@ export function DiscoveryCallProvider({
                   <div>
                     <h2
                       id="discovery-modal-title"
-                      className="font-heading text-lg font-bold tracking-tight text-[var(--sd-text)]"
+                      className="font-heading text-lg font-semibold tracking-tight text-[var(--sd-text)]"
                     >
                       Book a Discovery Call
                     </h2>
@@ -309,14 +309,14 @@ export function DiscoveryCallProvider({
                       hasError={Boolean(fieldErrors.preferredDate)}
                     />
                     {fieldErrors.preferredDate && (
-                      <p className="mt-1 text-[11px] text-red-500">
+                      <p className="mt-1 text-xs text-red-500">
                         {fieldErrors.preferredDate}
                       </p>
                     )}
                   </div>
 
                   <div className="mt-4">
-                    <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--sd-muted)]">
+                    <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--sd-muted)]">
                       <Clock className="h-3 w-3" aria-hidden="true" />
                       <span>Available times (IST)</span>
                     </p>
@@ -328,7 +328,7 @@ export function DiscoveryCallProvider({
                             key={slot}
                             type="button"
                             onClick={() => update("preferredTimeSlot", slot)}
-                            className={`rounded-lg px-2 py-1.5 text-[11px] font-semibold transition-all duration-150 ${
+                            className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                               active
                                 ? "bg-[#263F35] text-white shadow-sm dark:bg-[#C9EF36] dark:text-[#141916]"
                                 : "bg-[var(--sd-surface)] text-[var(--sd-text)] hover:bg-[#E9F0E9] dark:hover:bg-[#242B27]"
@@ -340,7 +340,7 @@ export function DiscoveryCallProvider({
                       })}
                     </div>
                     {fieldErrors.preferredTimeSlot && (
-                      <p className="mt-1 text-[11px] text-red-500">
+                      <p className="mt-1 text-xs text-red-500">
                         {fieldErrors.preferredTimeSlot}
                       </p>
                     )}
@@ -370,7 +370,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-fullName"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Full name *
                         </label>
@@ -383,7 +383,7 @@ export function DiscoveryCallProvider({
                           className={inputClass("fullName")}
                         />
                         {fieldErrors.fullName && (
-                          <p className="mt-1 text-[11px] text-red-500">
+                          <p className="mt-1 text-xs text-red-500">
                             {fieldErrors.fullName}
                           </p>
                         )}
@@ -391,7 +391,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-email"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Work email *
                         </label>
@@ -406,7 +406,7 @@ export function DiscoveryCallProvider({
                           className={inputClass("businessEmail")}
                         />
                         {fieldErrors.businessEmail && (
-                          <p className="mt-1 text-[11px] text-red-500">
+                          <p className="mt-1 text-xs text-red-500">
                             {fieldErrors.businessEmail}
                           </p>
                         )}
@@ -414,7 +414,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-company"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Company *
                         </label>
@@ -427,7 +427,7 @@ export function DiscoveryCallProvider({
                           className={inputClass("companyName")}
                         />
                         {fieldErrors.companyName && (
-                          <p className="mt-1 text-[11px] text-red-500">
+                          <p className="mt-1 text-xs text-red-500">
                             {fieldErrors.companyName}
                           </p>
                         )}
@@ -435,7 +435,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-phone"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Phone / WhatsApp *
                         </label>
@@ -448,7 +448,7 @@ export function DiscoveryCallProvider({
                           className={inputClass("phoneNumber")}
                         />
                         {fieldErrors.phoneNumber && (
-                          <p className="mt-1 text-[11px] text-red-500">
+                          <p className="mt-1 text-xs text-red-500">
                             {fieldErrors.phoneNumber}
                           </p>
                         )}
@@ -456,7 +456,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-industry"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Industry *
                         </label>
@@ -469,7 +469,7 @@ export function DiscoveryCallProvider({
                           hasError={Boolean(fieldErrors.industry)}
                         />
                         {fieldErrors.industry && (
-                          <p className="mt-1 text-[11px] text-red-500">
+                          <p className="mt-1 text-xs text-red-500">
                             {fieldErrors.industry}
                           </p>
                         )}
@@ -477,7 +477,7 @@ export function DiscoveryCallProvider({
                       <div>
                         <label
                           htmlFor="dc-service"
-                          className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                          className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                         >
                           Topic *
                         </label>
@@ -494,7 +494,7 @@ export function DiscoveryCallProvider({
                     <div>
                       <label
                         htmlFor="dc-challenge"
-                        className="mb-1 block text-[11px] font-medium text-[var(--sd-muted)]"
+                        className="mb-1 block text-xs font-medium text-[var(--sd-muted)]"
                       >
                         What should we look at? *
                       </label>
@@ -509,14 +509,14 @@ export function DiscoveryCallProvider({
                         className={`${inputClass("currentChallenge")} resize-none`}
                       />
                       {fieldErrors.currentChallenge && (
-                        <p className="mt-1 text-[11px] text-red-500">
+                        <p className="mt-1 text-xs text-red-500">
                           {fieldErrors.currentChallenge}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label className="flex items-start gap-2 text-[11px] leading-relaxed text-[var(--sd-muted)]">
+                      <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--sd-muted)]">
                         <input
                           type="checkbox"
                           checked={form.consent}
@@ -536,7 +536,7 @@ export function DiscoveryCallProvider({
                         </span>
                       </label>
                       {fieldErrors.consent && (
-                        <p className="mt-1 text-[11px] text-red-500">
+                        <p className="mt-1 text-xs text-red-500">
                           {fieldErrors.consent}
                         </p>
                       )}
@@ -548,7 +548,7 @@ export function DiscoveryCallProvider({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_18px_-8px_rgba(38,63,53,0.45)] transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
+                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
                     >
                       {submitting ? (
                         <>
@@ -562,7 +562,7 @@ export function DiscoveryCallProvider({
                         </>
                       )}
                     </button>
-                    <p className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--sd-muted)]">
+                    <p className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-[var(--sd-muted)]">
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
                       <span>Reply in 1 business day</span>
                     </p>
