@@ -105,7 +105,7 @@ export function ContactForm() {
   if (success) {
     return (
       <div className="glass-light rounded-3xl p-8 sm:p-10">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sd-accent-soft)] text-[var(--sd-accent)]">
+        <div className="sd-pop-confirm flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sd-accent-soft)] text-[var(--sd-accent)]">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 className="font-heading mt-5 text-2xl font-semibold text-[var(--sd-text)]">
@@ -143,9 +143,9 @@ export function ContactForm() {
   }
 
   const inputClass = (name: string) =>
-    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
+    `min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
       fieldErrors[name]
-        ? "border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
+        ? "sd-field-shake border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
         : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
     }`;
 
@@ -364,12 +364,12 @@ export function ContactForm() {
       </div>
 
       <div className="mt-5">
-        <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--sd-muted)]">
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 py-1 text-xs leading-relaxed text-[var(--sd-muted)]">
           <input
             type="checkbox"
             checked={form.consent}
             onChange={(e) => update("consent", e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-[var(--sd-border-strong)] accent-[var(--sd-accent)]"
+            className="h-4 w-4 shrink-0 rounded border-[var(--sd-border-strong)] accent-[var(--sd-accent)]"
           />
           <span>
             I agree to let StackDrove use the information submitted here solely

@@ -32,7 +32,7 @@ export function SystemFlipCard({
             ? `Flip ${system.shortName} back to details`
             : `Flip ${system.shortName} to preview and architecture`
         }
-        className={`focus-royal absolute right-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:-inset-1.5 before:content-[''] ${
           flipped
             ? "border-[#263F35]/50 bg-[#263F35] text-white hover:bg-[#1C3028]"
             : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"

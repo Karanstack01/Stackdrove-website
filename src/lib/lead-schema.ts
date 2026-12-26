@@ -49,56 +49,92 @@ export const SHEET_HEADERS = [
   "Status",
 ] as const;
 
+const normalizeSpaces = (v: unknown) =>
+  typeof v === "string" ? v.replace(/\s+/g, " ").trim() : v;
+
+const normalizeEmail = (v: unknown) =>
+  typeof v === "string" ? v.trim().toLowerCase() : v;
+
+const normalizePhone = (v: unknown) => {
+  if (typeof v !== "string") return v;
+  const cleaned = v.replace(/[^\d+\-()\s.]/g, "").replace(/\s+/g, " ").trim();
+  return cleaned;
+};
+
 export const leadSchema = z
   .object({
     leadType: z
       .enum(["business_inquiry", "discovery_call"])
       .default("business_inquiry"),
-    fullName: z
-      .string({ error: "Please enter your full name." })
-      .trim()
-      .min(2, "Please enter your full name.")
-      .max(120),
-    businessEmail: z
-      .string({ error: "Please enter a valid business email address." })
-      .trim()
-      .email("Please enter a valid business email address.")
-      .max(160),
-    companyName: z
-      .string({ error: "Please enter your company name." })
-      .trim()
-      .min(2, "Please enter your company name.")
-      .max(160),
-    phoneNumber: z
-      .string({ error: "Please enter a valid phone number." })
-      .trim()
-      .min(7, "Please enter a valid phone number.")
-      .max(30),
-    industry: z
-      .string({ error: "Please select an industry." })
-      .trim()
-      .min(2, "Please select an industry.")
-      .max(120),
-    serviceRequired: z
-      .string({ error: "Please select a service or topic." })
-      .trim()
-      .min(2, "Please select a service or topic.")
-      .max(140),
+    fullName: z.preprocess(
+      normalizeSpaces,
+      z
+        .string({ error: "Please enter your full name." })
+        .min(2, "Please enter your full name.")
+        .max(120)
+    ),
+    businessEmail: z.preprocess(
+      normalizeEmail,
+      z
+        .string({ error: "Please enter a valid business email address." })
+        .email("Please enter a valid business email address.")
+        .max(160)
+    ),
+    companyName: z.preprocess(
+      normalizeSpaces,
+      z
+        .string({ error: "Please enter your company name." })
+        .min(2, "Please enter your company name.")
+        .max(160)
+    ),
+    phoneNumber: z.preprocess(
+      normalizePhone,
+      z
+        .string({ error: "Please enter a valid phone number." })
+        .min(7, "Please enter a valid phone number.")
+        .max(30)
+        .refine(
+          (val) => {
+            const digits = val.replace(/\D/g, "").length;
+            return digits >= 7 && digits <= 15;
+          },
+          "Please enter a valid phone number (7–15 digits)."
+        )
+    ),
+    industry: z.preprocess(
+      normalizeSpaces,
+      z
+        .string({ error: "Please select an industry." })
+        .min(2, "Please select an industry.")
+        .max(120)
+    ),
+    serviceRequired: z.preprocess(
+      normalizeSpaces,
+      z
+        .string({ error: "Please select a service or topic." })
+        .min(2, "Please select a service or topic.")
+        .max(140)
+    ),
     preferredDate: z.string().trim().max(40).optional().default(""),
     preferredTimeSlot: z.string().trim().max(60).optional().default(""),
     timezone: z.string().trim().max(60).optional().default("IST (UTC+05:30)"),
-    currentChallenge: z
-      .string({
-        error:
-          "Please briefly describe your challenge or goal (at least 10 characters).",
-      })
-      .trim()
-      .min(
-        10,
-        "Please briefly describe your challenge or goal (at least 10 characters)."
-      )
-      .max(2000),
-    additionalRequirements: z.string().trim().max(2000).optional().default(""),
+    currentChallenge: z.preprocess(
+      normalizeSpaces,
+      z
+        .string({
+          error:
+            "Please briefly describe your challenge or goal (at least 10 characters).",
+        })
+        .min(
+          10,
+          "Please briefly describe your challenge or goal (at least 10 characters)."
+        )
+        .max(2000)
+    ),
+    additionalRequirements: z.preprocess(
+      (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : v),
+      z.string().max(2000).optional().default("")
+    ),
     sourcePage: z.string().trim().max(200).optional().default("/"),
     consent: z.literal(true, {
       message:

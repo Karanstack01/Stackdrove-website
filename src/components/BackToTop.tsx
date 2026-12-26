@@ -83,7 +83,7 @@ export function BackToTop() {
       </svg>
 
       <ArrowUp
-        className="relative h-4.5 w-4.5 transition-transform duration-200 group-"
+        className="relative h-4.5 w-4.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-active:translate-y-0.5"
         aria-hidden="true"
       />
     </button>

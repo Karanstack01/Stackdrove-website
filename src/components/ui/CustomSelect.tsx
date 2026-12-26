@@ -21,6 +21,7 @@ export function CustomSelect({
   hasError = false,
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(-1);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -34,7 +35,19 @@ export function CustomSelect({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveIdx((i) => Math.min(options.length - 1, i + 1));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveIdx((i) => Math.max(0, i - 1));
+      } else if (e.key === "Enter" && activeIdx >= 0 && options[activeIdx]) {
+        e.preventDefault();
+        onChange(options[activeIdx]);
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -42,7 +55,17 @@ export function CustomSelect({
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, activeIdx, options, onChange]);
+
+  const toggleOpen = () => {
+    setOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setActiveIdx(Math.max(0, options.indexOf(value)));
+      }
+      return next;
+    });
+  };
 
   return (
     <div ref={containerRef} className="relative">
@@ -51,8 +74,8 @@ export function CustomSelect({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)] ${
+        onClick={toggleOpen}
+        className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sd-accent)] ${
           hasError
             ? "border-red-500 bg-[var(--sd-input-bg)]"
             : open
@@ -80,19 +103,23 @@ export function CustomSelect({
           role="listbox"
           className="sd-panel-in no-scrollbar absolute left-0 right-0 z-50 mt-1.5 max-h-56 overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-1.5 shadow-[0_18px_40px_-14px_rgba(36,43,39,0.28)]"
         >
-          {options.map((opt) => {
+          {options.map((opt, idx) => {
             const selected = opt === value;
+            const highlighted = idx === activeIdx;
             return (
               <li key={opt} role="option" aria-selected={selected}>
                 <button
                   type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => {
                     onChange(opt);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+                  className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
                     selected
                       ? "bg-[#263F35] font-semibold text-white"
+                      : highlighted
+                      ? "bg-[var(--sd-surface-2)] text-[var(--sd-text)]"
                       : "text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
                   }`}
                 >

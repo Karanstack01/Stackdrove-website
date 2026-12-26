@@ -180,9 +180,9 @@ export function DiscoveryCallProvider({
 
   // Minimal flat soft-ivory inputs — calm borders only on focus or error
   const inputClass = (name: string) =>
-    `w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
+    `min-h-[42px] w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
       fieldErrors[name]
-        ? "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
+        ? "sd-field-shake border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
         : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/12 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/18"
     }`;
 
@@ -232,19 +232,19 @@ export function DiscoveryCallProvider({
               />
             </div>
 
-            {/* Minimal Close Button */}
+            {/* Larger Fitts's-law Close Button */}
             <button
               type="button"
               onClick={closeDiscoveryModal}
               aria-label="Close booking dialog"
-              className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sd-surface)]/90 text-[var(--sd-muted)] backdrop-blur-sm transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sd-surface)]/90 text-[var(--sd-muted)] backdrop-blur-sm transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {success ? (
               <div className="px-8 py-14 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
+                <div className="sd-pop-confirm mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h2 className="font-heading mt-5 text-2xl font-semibold text-[var(--sd-text)]">
@@ -516,12 +516,12 @@ export function DiscoveryCallProvider({
                     </div>
 
                     <div>
-                      <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--sd-muted)]">
+                      <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 py-1 text-xs leading-relaxed text-[var(--sd-muted)]">
                         <input
                           type="checkbox"
                           checked={form.consent}
                           onChange={(e) => update("consent", e.target.checked)}
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-[var(--sd-border-strong)] accent-[#263F35] dark:accent-[#C9EF36]"
+                          className="h-4 w-4 shrink-0 rounded border-[var(--sd-border-strong)] accent-[#263F35] dark:accent-[#C9EF36]"
                         />
                         <span>
                           I agree to be contacted per the{" "}

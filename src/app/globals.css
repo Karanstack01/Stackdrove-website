@@ -136,7 +136,8 @@ button {
 
 button:active:not(:disabled),
 a:active {
-  transform: scale(0.975);
+  transform: scaleX(1.028) scaleY(0.955);
+  transition-duration: 90ms;
 }
 
 /* Clean subtle surface wash (no custom cursor shape, flat neutral tint) */
@@ -564,10 +565,34 @@ main section {
 .sd-drawer-in { animation: sd-drawer-in 220ms var(--sd-ease) both; }
 
 @keyframes sd-modal-in {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: translate3d(-4px, 18px, 0) scale(0.955); }
+  68% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.008); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.sd-modal-in { animation: sd-modal-in 280ms var(--sd-ease) both; }
+.sd-modal-in { animation: sd-modal-in 300ms var(--sd-ease) both; }
+
+/* Subtle volume-preserving squash & stretch + anticipation on tactile actions */
+button:active:not(:disabled),
+a:active {
+  transform: scaleX(1.028) scaleY(0.955);
+  transition-duration: 90ms;
+}
+
+@keyframes sd-pop-confirm {
+  0% { opacity: 0; transform: scale(0.72) translate3d(0, 6px, 0); }
+  55% { opacity: 1; transform: scale(1.08) translate3d(0, -2px, 0); }
+  100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+.sd-pop-confirm { animation: sd-pop-confirm 340ms var(--sd-ease) both; }
+
+@keyframes sd-field-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 0, 0); }
+  45% { transform: translate3d(4px, 0, 0); }
+  70% { transform: translate3d(-3px, 0, 0); }
+  88% { transform: translate3d(1.5px, 0, 0); }
+}
+.sd-field-shake { animation: sd-field-shake 320ms var(--sd-ease) both; }
 
 @keyframes sd-hero-in {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
@@ -627,7 +652,7 @@ main section {
   .sd-belt-scroll, .sd-doc-in, .sd-card-out, .sd-trace-pulse, .sd-trace-pulse-slow,
   .sd-scene-in, .sd-step-in, .sd-card-drift, .sd-flow-vertical, .sd-flow-horizontal, .sd-bar-grow,
   .sd-route-in, .sd-hero-1, .sd-hero-2, .sd-hero-3, .sd-hero-4, .sd-hero-5,
-  .sd-panel-in, .sd-drawer-in, .sd-modal-in {
+  .sd-panel-in, .sd-drawer-in, .sd-modal-in, .sd-pop-confirm, .sd-field-shake {
     animation: none !important;
   }
   .sd-reveal, .sd-reveal-scale {

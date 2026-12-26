@@ -74,12 +74,40 @@ export function QuickCommandButton() {
   );
 }
 
+const RECENT_STORAGE_KEY = "sd-recent-commands-v1";
+
+function loadRecentIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.slice(0, 3) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentId(id: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const prev = loadRecentIds().filter((x) => x !== id);
+    window.localStorage.setItem(
+      RECENT_STORAGE_KEY,
+      JSON.stringify([id, ...prev].slice(0, 3))
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function QuickCommandModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const { openDiscoveryModal } = useDiscoveryCall();
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [recentIds] = useState<string[]>(() => loadRecentIds());
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -92,10 +120,15 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
   }, []);
 
   const items = useMemo<CommandItem[]>(() => {
-    const go = (href: string) => () => {
-      onClose();
-      router.push(href);
+    const run = (id: string, fn: () => void) => () => {
+      saveRecentId(id);
+      fn();
     };
+    const go = (id: string, href: string) =>
+      run(id, () => {
+        onClose();
+        router.push(href);
+      });
 
     const actions: CommandItem[] = [
       {
@@ -103,23 +136,23 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
         group: "Actions",
         label: "Book a 30-Min Discovery Call",
         hint: "Modal",
-        action: () => {
+        action: run("act-discovery", () => {
           onClose();
           openDiscoveryModal(undefined, "Command Palette — Discovery Call");
-        },
+        }),
       },
       {
         id: "act-theme",
         group: "Actions",
         label:
           theme === "dark"
-            ? "Pull Lamp — Switch to Light Theme"
-            : "Pull Lamp — Switch to Dark Theme",
+            ? "Switch to Light Theme"
+            : "Switch to Dark Theme",
         hint: "Theme",
-        action: () => {
+        action: run("act-theme", () => {
           toggleTheme();
           onClose();
-        },
+        }),
       },
     ];
 
@@ -136,43 +169,86 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
       ["About StackDrove", "/about"],
       ["Contact & Inquiry Form", "/contact"],
       ["Privacy & Cookies", "/privacy"],
-    ].map(([label, href]) => ({
-      id: `page-${href}`,
-      group: "Pages",
-      label,
-      hint: href,
-      action: go(href),
-    }));
+    ].map(([label, href]) => {
+      const id = `page-${href}`;
+      return {
+        id,
+        group: "Pages",
+        label,
+        hint: href,
+        action: go(id, href),
+      };
+    });
 
-    const pillars: CommandItem[] = SOLUTION_PILLARS.map((p) => ({
-      id: `pillar-${p.slug}`,
-      group: "Solutions",
-      label: p.title,
-      hint: p.code,
-      action: go(`/solutions/${p.slug}`),
-    }));
+    const pillars: CommandItem[] = SOLUTION_PILLARS.map((p) => {
+      const id = `pillar-${p.slug}`;
+      return {
+        id,
+        group: "Solutions",
+        label: p.title,
+        hint: p.code,
+        action: go(id, `/solutions/${p.slug}`),
+      };
+    });
 
-    const systems: CommandItem[] = SYSTEMS_CATALOGUE.map((s) => ({
-      id: `sys-${s.slug}`,
-      group: "Systems",
-      label: s.name,
-      hint: s.category,
-      action: go(`/systems/${s.slug}`),
-    }));
+    const systems: CommandItem[] = SYSTEMS_CATALOGUE.map((s) => {
+      const id = `sys-${s.slug}`;
+      return {
+        id,
+        group: "Systems",
+        label: s.name,
+        hint: s.category,
+        action: go(id, `/systems/${s.slug}`),
+      };
+    });
 
     return [...actions, ...pages, ...pillars, ...systems];
   }, [onClose, openDiscoveryModal, router, theme, toggleTheme]);
 
+  // Hick's & Miller's law: compact grouped default view + Frequency of use Recent group
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return items.slice(0, 14);
-    return items.filter(
-      (item) =>
-        item.label.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q) ||
-        (item.hint ?? "").toLowerCase().includes(q)
-    );
-  }, [items, query]);
+    if (q) {
+      return items
+        .filter(
+          (item) =>
+            item.label.toLowerCase().includes(q) ||
+            item.group.toLowerCase().includes(q) ||
+            (item.hint ?? "").toLowerCase().includes(q)
+        )
+        .slice(0, 12);
+    }
+    const recentItems = recentIds
+      .map((id) => items.find((i) => i.id === id))
+      .filter((i): i is CommandItem => Boolean(i))
+      .map((i) => ({ ...i, group: "Recent" }));
+    const curatedCore = [
+      "act-discovery",
+      "act-theme",
+      "page-/solutions",
+      "page-/systems",
+      "page-/services",
+      "page-/how-we-work",
+      "page-/contact",
+    ]
+      .filter((id) => !recentIds.includes(id))
+      .map((id) => items.find((i) => i.id === id))
+      .filter((i): i is CommandItem => Boolean(i));
+    return [...recentItems, ...curatedCore].slice(0, 9);
+  }, [items, query, recentIds]);
+
+  const grouped = useMemo(() => {
+    const out: { group: string; entries: { item: CommandItem; flatIdx: number }[] }[] = [];
+    filtered.forEach((item, flatIdx) => {
+      let bucket = out.find((g) => g.group === item.group);
+      if (!bucket) {
+        bucket = { group: item.group, entries: [] };
+        out.push(bucket);
+      }
+      bucket.entries.push({ item, flatIdx });
+    });
+    return out;
+  }, [filtered]);
 
   const safeIdx = Math.min(selectedIdx, Math.max(0, filtered.length - 1));
 
@@ -200,7 +276,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="sd-modal-in w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_28px_80px_-20px_rgba(36,43,39,0.38)]">
-        <div className="flex items-center gap-3 border-b border-[var(--sd-border)] px-4 py-3.5 transition-colors focus-within:border-[#263F35]/65">
+        <div className="flex items-center gap-3 border-b border-[var(--sd-border)] px-4 py-3 transition-colors focus-within:border-[#263F35]/65">
           <Search className="h-4 w-4 shrink-0 text-[var(--sd-muted)]" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -211,70 +287,81 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
               setSelectedIdx(0);
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Jump to a page, solution, system, or action…"
-            className="w-full rounded-md bg-transparent text-sm text-[var(--sd-text)] placeholder-[var(--sd-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263F35] dark:focus-visible:outline-[#C9EF36]"
+            placeholder="Search pages, systems, actions"
+            className="min-h-[36px] w-full rounded-md bg-transparent text-sm text-[var(--sd-text)] placeholder-[var(--sd-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263F35] dark:focus-visible:outline-[#C9EF36]"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="rounded-lg border border-[var(--sd-border)] p-1.5 text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--sd-border)] text-[var(--sd-muted)] transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="max-h-[52svh] overflow-y-auto p-2 no-scrollbar">
           {filtered.length === 0 ? (
             <p className="px-3 py-8 text-center text-sm text-[var(--sd-muted)]">
-              No matching pages or systems found.
+              No matching pages or systems found
             </p>
           ) : (
-            filtered.map((item, idx) => {
-              const active = idx === safeIdx;
-              const Icon =
-                item.id === "act-discovery"
-                  ? Calendar
-                  : item.id === "act-theme"
-                  ? theme === "dark"
-                    ? Sun
-                    : Moon
-                  : item.group === "Systems"
-                  ? Layers
-                  : Compass;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onMouseEnter={() => setSelectedIdx(idx)}
-                  onClick={item.action}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
-                    active
-                      ? "bg-[var(--sd-surface-2)] text-[var(--sd-text)]"
-                      : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)]/60 hover:text-[var(--sd-text)]"
-                  }`}
-                >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <Icon
-                      className={`h-4 w-4 shrink-0 ${
-                        active ? "text-[#263F35] dark:text-[#C9EF36]" : "text-[var(--sd-muted)]"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate font-medium">{item.label}</span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-2 text-xs text-[var(--sd-muted)]">
-                    {item.hint && <span>{item.hint}</span>}
-                    <ArrowRight
-                      className={`h-3.5 w-3.5 ${
-                        active ? "text-[#263F35] dark:text-[#C9EF36]" : "opacity-40"
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </span>
-                </button>
-              );
-            })
+            <div className="space-y-3">
+              {grouped.map(({ group, entries }) => (
+                <div key={group}>
+                  <p className="px-3.5 pb-1 text-xs font-medium text-[var(--sd-muted)]">
+                    {group}
+                  </p>
+                  <div className="space-y-0.5">
+                    {entries.map(({ item, flatIdx }) => {
+                      const active = flatIdx === safeIdx;
+                      const Icon =
+                        item.id === "act-discovery"
+                          ? Calendar
+                          : item.id === "act-theme"
+                          ? theme === "dark"
+                            ? Sun
+                            : Moon
+                          : item.group === "Systems"
+                          ? Layers
+                          : Compass;
+                      return (
+                        <button
+                          key={`${group}-${item.id}`}
+                          type="button"
+                          onMouseEnter={() => setSelectedIdx(flatIdx)}
+                          onClick={item.action}
+                          className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-sm transition-colors ${
+                            active
+                              ? "bg-[var(--sd-surface-2)] text-[var(--sd-text)]"
+                              : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)]/60 hover:text-[var(--sd-text)]"
+                          }`}
+                        >
+                          <span className="flex min-w-0 items-center gap-3">
+                            <Icon
+                              className={`h-4 w-4 shrink-0 ${
+                                active ? "text-[#263F35] dark:text-[#C9EF36]" : "text-[var(--sd-muted)]"
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate font-medium">{item.label}</span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-2 text-xs text-[var(--sd-muted)]">
+                            {item.hint && <span>{item.hint}</span>}
+                            <ArrowRight
+                              className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                                active ? "translate-x-0.5 text-[#263F35] dark:text-[#C9EF36]" : "opacity-40"
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
 
