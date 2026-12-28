@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, RotateCw } from "lucide-react";
+import { ArrowLeftRight, ArrowRight } from "lucide-react";
 
 interface OutcomeFlipCardProps {
   number: string;
@@ -28,8 +28,8 @@ export function OutcomeFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="flip-perspective relative h-[325px] w-full sm:h-[315px]">
-      {/* SINGLE FIXED FLIP ICON BUTTON — exact same corner on front & back */}
+    <div className="sd-card-lift flip-perspective relative h-[325px] w-full sm:h-[315px]">
+      {/* SINGLE FIXED ORANGE FLIP BUTTON — exact same corner on front & back */}
       <button
         type="button"
         data-cursor="flip"
@@ -39,14 +39,12 @@ export function OutcomeFlipCard({
             ? `Flip card ${number} back to summary`
             : `Flip card ${number} to see how we build it`
         }
-        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 before:absolute before:-inset-1.5 before:content-[''] ${
-          flipped
-            ? "border-brand bg-brand text-brand-ink hover:bg-brand-hover"
-            : "border-line-strong bg-surface text-ink hover:border-brand hover:bg-brand hover:text-brand-ink"
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-brand bg-brand text-brand-ink shadow-[0_6px_18px_-6px_rgba(234,88,12,0.62)] transition-[background-color,transform,box-shadow] duration-200 hover:scale-105 hover:bg-brand-hover hover:shadow-[0_10px_24px_-6px_rgba(234,88,12,0.75)] before:absolute before:-inset-1.5 before:content-[''] ${
+          flipped ? "ring-2 ring-brand/35" : ""
         }`}
       >
-        <RotateCw
-          className={`h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        <ArrowLeftRight
+          className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             flipped ? "rotate-180" : "rotate-0"
           }`}
           aria-hidden="true"
@@ -54,13 +52,13 @@ export function OutcomeFlipCard({
       </button>
 
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
-        {/* Front Face — Pure theme surface */}
+        {/* Front Face — Default glowing border + theme contrast */}
         <div
-          className="flip-face glass-light absolute inset-0 flex flex-col justify-between rounded-3xl p-6 hover:border-[#1D1D1F]/45"
+          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-3xl bg-[var(--sd-surface)] p-6"
           aria-hidden={flipped}
         >
           <div>
-            <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg bg-[var(--sd-surface-2)] text-xs font-semibold text-[var(--sd-text)]">
+            <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg border border-brand/25 bg-brand-soft text-xs font-semibold text-brand-text">
               {number}
             </span>
             <p className="mt-4 pr-10 text-xs font-medium text-[var(--sd-muted)]">
@@ -77,14 +75,20 @@ export function OutcomeFlipCard({
             </p>
           </div>
           <div className="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-3.5">
-            <span className="text-xs font-medium text-[var(--sd-muted)]">
-              Flip icon for build flow
-            </span>
+            <button
+              type="button"
+              onClick={() => setFlipped(true)}
+              tabIndex={flipped ? -1 : 0}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text transition-colors hover:text-brand-hover"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Flip build flow</span>
+            </button>
             <Link
               href={href}
               prefetch={true}
               tabIndex={flipped ? -1 : 0}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#1D1D1F]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-brand-text"
             >
               <span>Explore</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -92,13 +96,13 @@ export function OutcomeFlipCard({
           </div>
         </div>
 
-        {/* Back Face — Pure theme surface (White in Light, Midnight in Dark) */}
+        {/* Back Face — Glowing border & crisp architecture flow */}
         <div
-          className="flip-face flip-face-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-6 text-[var(--sd-text)] shadow-[0_14px_34px_-20px_rgba(0,0,0,0.18)]"
+          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-3xl bg-[var(--sd-surface)] p-6 text-[var(--sd-text)]"
           aria-hidden={!flipped}
         >
           <div>
-            <span className="font-heading block pr-12 text-xs font-semibold tracking-[0.01em] text-[var(--sd-muted)]">
+            <span className="font-heading block pr-12 text-xs font-semibold tracking-[0.01em] text-brand-text">
               Architecture Flow · {number}
             </span>
             <p className="mt-2.5 text-[13px] font-normal leading-relaxed text-[var(--sd-muted)]">
@@ -110,7 +114,7 @@ export function OutcomeFlipCard({
                   key={step}
                   className="flex items-center gap-2.5 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3 py-2 text-xs font-medium text-[var(--sd-text)]"
                 >
-                  <span className="font-heading flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--sd-surface-2)] text-xs font-semibold text-[var(--sd-text)]">
+                  <span className="font-heading flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-xs font-semibold text-brand-text">
                     {i + 1}
                   </span>
                   <span>{step}</span>
@@ -122,7 +126,7 @@ export function OutcomeFlipCard({
             href={href}
             prefetch={true}
             tabIndex={flipped ? 0 : -1}
-            className="mt-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#1D1D1F]"
+            className="mt-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-brand-text transition-colors hover:text-brand-hover"
           >
             <span>{linkLabel}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

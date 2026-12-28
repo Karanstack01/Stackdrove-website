@@ -41,8 +41,8 @@
   --sd-wash: rgba(234, 88, 12, 0.05);
   --sd-spotlight: rgba(234, 88, 12, 0.065);
   --sd-shadow-xs: 0 1px 2px rgba(18, 17, 16, 0.05);
-  --sd-shadow-card: 0 12px 30px -18px rgba(18, 17, 16, 0.12);
-  --sd-shadow-card-hover: 0 18px 40px -18px rgba(234, 88, 12, 0.18);
+  --sd-shadow-card: 0 10px 28px -16px rgba(18, 17, 16, 0.12), 0 0 0 1px rgba(234, 88, 12, 0.14), 0 0 22px -12px rgba(234, 88, 12, 0.24);
+  --sd-shadow-card-hover: 0 20px 44px -18px rgba(18, 17, 16, 0.18), 0 0 0 1px rgba(234, 88, 12, 0.42), 0 0 32px -10px rgba(234, 88, 12, 0.34);
   --sd-shadow-nav: 0 6px 18px -10px rgba(18, 17, 16, 0.1);
   --sd-shadow-nav-scrolled: 0 10px 28px -12px rgba(18, 17, 16, 0.16);
   --sd-shadow-drop: 0 22px 48px -18px rgba(18, 17, 16, 0.22);
@@ -50,8 +50,12 @@
   --sd-shadow-btn: 0 8px 22px -8px rgba(234, 88, 12, 0.45);
   --sd-belt-tick: rgba(234, 88, 12, 0.24);
   --sd-glass-tint: rgba(255, 255, 255, 0.92);
-  --sd-tile-edge: rgba(234, 88, 12, 0.22);
-  --sd-tile-glow: 0 16px 32px -18px rgba(234, 88, 12, 0.16);
+  --sd-tile-edge: rgba(234, 88, 12, 0.26);
+  --sd-tile-glow: 0 16px 32px -18px rgba(234, 88, 12, 0.2);
+  --sd-workspace-rail: rgba(239, 232, 223, 0.96);
+  --sd-workspace-bar: rgba(244, 238, 230, 0.96);
+  --sd-card-glow-border: rgba(234, 88, 12, 0.28);
+  --sd-card-glow-border-hover: rgba(234, 88, 12, 0.62);
 
   --sd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sd-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
@@ -90,8 +94,8 @@
   --sd-wash: rgba(234, 88, 12, 0.06);
   --sd-spotlight: rgba(249, 115, 22, 0.08);
   --sd-shadow-xs: 0 1px 2px rgba(8, 7, 6, 0.55);
-  --sd-shadow-card: 0 16px 36px -22px rgba(8, 7, 6, 0.8);
-  --sd-shadow-card-hover: 0 22px 46px -20px rgba(234, 88, 12, 0.24);
+  --sd-shadow-card: 0 16px 36px -22px rgba(8, 7, 6, 0.85), 0 0 0 1px rgba(249, 115, 22, 0.2), 0 0 26px -14px rgba(234, 88, 12, 0.34);
+  --sd-shadow-card-hover: 0 24px 48px -20px rgba(8, 7, 6, 0.92), 0 0 0 1px rgba(251, 146, 60, 0.52), 0 0 38px -10px rgba(234, 88, 12, 0.46);
   --sd-shadow-nav: 0 14px 36px -18px rgba(8, 7, 6, 0.85);
   --sd-shadow-nav-scrolled: 0 18px 44px -18px rgba(8, 7, 6, 0.92);
   --sd-shadow-drop: 0 26px 56px -20px rgba(8, 7, 6, 0.95);
@@ -99,8 +103,12 @@
   --sd-shadow-btn: 0 10px 26px -8px rgba(234, 88, 12, 0.55);
   --sd-belt-tick: rgba(251, 146, 60, 0.28);
   --sd-glass-tint: rgba(17, 15, 13, 0.92);
-  --sd-tile-edge: rgba(249, 115, 22, 0.34);
-  --sd-tile-glow: 0 18px 36px -18px rgba(234, 88, 12, 0.24);
+  --sd-tile-edge: rgba(249, 115, 22, 0.36);
+  --sd-tile-glow: 0 18px 36px -18px rgba(234, 88, 12, 0.28);
+  --sd-workspace-rail: rgba(21, 18, 15, 0.96);
+  --sd-workspace-bar: rgba(24, 20, 17, 0.96);
+  --sd-card-glow-border: rgba(249, 115, 22, 0.32);
+  --sd-card-glow-border-hover: rgba(251, 146, 60, 0.72);
 }
 
 /* Zero-flash dual brand logo switching */
@@ -420,18 +428,59 @@ main > section {
 .glass-dark {
   background: var(--sd-surface);
   color: var(--sd-text);
-  border: 1px solid var(--sd-border);
-  box-shadow: var(--sd-shadow-xs);
+  border: 1px solid var(--sd-card-glow-border);
+  box-shadow: var(--sd-shadow-card);
   transition:
-    border-color 180ms var(--sd-ease),
-    box-shadow 180ms var(--sd-ease),
-    background-color 180ms var(--sd-ease);
+    border-color 200ms var(--sd-ease),
+    box-shadow 220ms var(--sd-ease),
+    background-color 180ms var(--sd-ease),
+    transform 240ms var(--sd-ease);
 }
 
 .glass-light-hover:hover,
 .glass-dark-hover:hover {
-  border-color: var(--sd-border-hover);
+  border-color: var(--sd-card-glow-border-hover);
   box-shadow: var(--sd-shadow-card-hover);
+}
+
+/* 60fps default glowing border + smooth hover lift for interactive cards */
+.sd-card-glow {
+  border: 1px solid var(--sd-card-glow-border);
+  box-shadow: var(--sd-shadow-card);
+  transition:
+    transform 240ms var(--sd-ease),
+    border-color 200ms var(--sd-ease),
+    box-shadow 240ms var(--sd-ease),
+    opacity 220ms var(--sd-ease);
+  will-change: transform;
+}
+
+.sd-card-glow:hover {
+  transform: translate3d(0, -6px, 0) scale(1.01);
+  border-color: var(--sd-card-glow-border-hover);
+  box-shadow: var(--sd-shadow-card-hover);
+}
+
+.sd-card-lift {
+  transition: transform 240ms var(--sd-ease);
+  will-change: transform;
+}
+
+.sd-card-lift:hover {
+  transform: translate3d(0, -6px, 0) scale(1.01);
+}
+
+.sd-card-lift:hover .sd-card-face-glow {
+  border-color: var(--sd-card-glow-border-hover);
+  box-shadow: var(--sd-shadow-card-hover);
+}
+
+.sd-card-face-glow {
+  border: 1px solid var(--sd-card-glow-border);
+  box-shadow: var(--sd-shadow-card);
+  transition:
+    border-color 200ms var(--sd-ease),
+    box-shadow 240ms var(--sd-ease);
 }
 
 .glass-panel-dark {
@@ -610,7 +659,7 @@ main > section {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 520ms var(--sd-ease);
+  transition: transform 420ms var(--sd-ease);
   will-change: transform;
 }
 
@@ -676,23 +725,33 @@ main > section {
   animation: sd-orbit-spin 42s linear infinite;
 }
 
-/* Smooth View Transitions circular eclipse reveal */
+/* Smooth 60fps+ GPU View Transitions circular reveal */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  pointer-events: none;
 }
 
 ::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 9999; }
+::view-transition-new(root) {
+  z-index: 9999;
+  will-change: clip-path;
+}
 
+/* Freeze individual element color transitions during View Transition snapshot so the wipe is 100% crisp & fast */
+html.sd-theme-instant *,
+html.sd-theme-instant *::before,
+html.sd-theme-instant *::after {
+  transition: none !important;
+}
+
+/* Fast compositor-friendly fallback when View Transitions API is unavailable */
 html,
 body,
 header,
-footer,
-section,
-article {
-  transition: background-color 320ms var(--sd-ease), color 240ms var(--sd-ease), border-color 280ms var(--sd-ease);
+footer {
+  transition: background-color 180ms var(--sd-ease), color 160ms var(--sd-ease), border-color 180ms var(--sd-ease);
 }
 
 /* Pop-up section choreography scoped under .js (visible without scripting) */
@@ -910,6 +969,7 @@ article {
     transition: none !important;
   }
   .flip-inner { transition: none; }
+  .sd-card-glow:hover, .sd-card-lift:hover { transform: none; }
   .sd-cursor-glow { display: none !important; }
   html { scroll-behavior: auto; }
 }

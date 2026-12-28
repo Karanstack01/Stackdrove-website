@@ -62,20 +62,28 @@ function runWithEclipseTransition(next: Theme, commit: () => void, origin?: Them
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const docWithVT = document as Document & {
-    startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    startViewTransition?: (cb: () => void) => {
+      ready: Promise<void>;
+      finished: Promise<void>;
+    };
   };
 
   if (reduced || !docWithVT.startViewTransition) {
+    applyThemeDom(next);
     commit();
     return;
   }
 
+  const root = document.documentElement;
   const x = origin?.x ?? window.innerWidth - 44;
   const y = origin?.y ?? 36;
   const maxRadius = Math.hypot(
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y)
   );
+
+  // Freeze per-element color transitions so the snapshot captures crisp final colors instantly
+  root.classList.add("sd-theme-instant");
 
   const transition = docWithVT.startViewTransition(() => {
     applyThemeDom(next);
@@ -84,7 +92,7 @@ function runWithEclipseTransition(next: Theme, commit: () => void, origin?: Them
 
   transition.ready
     .then(() => {
-      document.documentElement.animate(
+      const anim = root.animate(
         {
           clipPath: [
             `circle(0px at ${x}px ${y}px)`,
@@ -92,15 +100,23 @@ function runWithEclipseTransition(next: Theme, commit: () => void, origin?: Them
           ],
         },
         {
-          duration: 520,
+          duration: 340,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           pseudoElement: "::view-transition-new(root)",
         }
       );
+      return anim.finished;
     })
     .catch(() => {
       // ignore interrupted transitions
+    })
+    .finally(() => {
+      root.classList.remove("sd-theme-instant");
     });
+
+  transition.finished.finally(() => {
+    root.classList.remove("sd-theme-instant");
+  });
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

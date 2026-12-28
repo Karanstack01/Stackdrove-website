@@ -22,7 +22,7 @@ const STEPS: {
     description:
       "StackDrove traces real handoffs, duplicate spreadsheets, and dropped follow-ups so the root friction is fixed first.",
     icon: Activity,
-    accentClass: "border-[#EA580C]/45 bg-[#EA580C]/12 text-[#FB923C]",
+    accentClass: "border-brand/50 bg-brand text-brand-ink",
   },
   {
     id: 1,
@@ -32,7 +32,7 @@ const STEPS: {
     description:
       "Route intake forms, manager approvals, Email, WhatsApp Cloud alerts, and Google Sheets syncs into one deterministic loop.",
     icon: Workflow,
-    accentClass: "border-[#38BDF8]/45 bg-[#38BDF8]/12 text-[#7DD3FC]",
+    accentClass: "border-[#0284C7]/50 bg-[#0284C7] text-white",
   },
   {
     id: 2,
@@ -42,19 +42,21 @@ const STEPS: {
     description:
       "Every approval, stage shift, and exception logs cleanly to structured schemas and executive dashboards teams actually trust.",
     icon: Code2,
-    accentClass: "border-line-strong bg-surface-2 text-ink",
+    accentClass: "border-[#121110]/70 bg-[#121110] text-[#F7F5F2] dark:border-[#F7F5F2]/30 dark:bg-[#F7F5F2] dark:text-[#0F0E0D]",
   },
 ];
 
 function StepPanel({ id }: { id: StepId }) {
   if (id === 0) {
     return (
-      <div className="flex h-[180px] flex-col justify-between rounded-xl border border-line bg-surface-inset p-4 font-code text-xs">
-        <div className="flex items-center justify-between text-muted">
-          <span>Intake Audit</span>
-          <span className="text-[#FB923C]">3 gaps found</span>
+      <div className="flex h-[184px] flex-col justify-between rounded-xl border border-[#2C2621] bg-[#110F0D] p-4 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
+        <div className="flex items-center justify-between text-[#B8AFA6]">
+          <span className="font-medium text-[#F7F5F2]">Intake Audit</span>
+          <span className="rounded-full bg-[#EA580C]/20 px-2 py-0.5 text-[11px] font-semibold text-[#FDBA74]">
+            3 gaps found
+          </span>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {[
             ["Leads_Final_v3.xlsx", "Duplicate rows"],
             ["Leave Emails", "Unassigned owner"],
@@ -62,16 +64,16 @@ function StepPanel({ id }: { id: StepId }) {
           ].map(([name, note]) => (
             <div
               key={name}
-              className="flex items-center justify-between rounded-md border border-line bg-surface px-2.5 py-1.5"
+              className="flex items-center justify-between gap-2 rounded-md border border-[#2A2520] bg-[#1B1815] px-2.5 py-1.5"
             >
-              <span className="truncate text-ink">{name}</span>
-              <span className="shrink-0 text-muted">{note}</span>
+              <span className="truncate text-[#F7F5F2]">{name}</span>
+              <span className="shrink-0 text-[#B8AFA6]">{note}</span>
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between border-t border-line pt-2 text-[11px] text-muted">
+        <div className="flex items-center justify-between border-t border-[#26221E] pt-2 text-[11px] text-[#A8A098]">
           <span>Stage 01</span>
-          <span className="text-[#FB923C]">Mapped</span>
+          <span className="font-semibold text-[#FB923C]">Mapped</span>
         </div>
       </div>
     );
@@ -79,55 +81,59 @@ function StepPanel({ id }: { id: StepId }) {
 
   if (id === 1) {
     return (
-      <div className="flex h-[180px] flex-col justify-between rounded-xl border border-line bg-surface-inset p-4 font-code text-xs">
-        <div className="flex items-center justify-between text-muted">
-          <span>#rule-engine</span>
-          <span className="text-[#7DD3FC]">Active</span>
+      <div className="flex h-[184px] flex-col justify-between rounded-xl border border-[#242B33] bg-[#0E1116] p-4 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
+        <div className="flex items-center justify-between text-[#A9B4C0]">
+          <span className="font-medium text-[#F7F5F2]">#rule-engine</span>
+          <span className="rounded-full bg-[#38BDF8]/20 px-2 py-0.5 text-[11px] font-semibold text-[#7DD3FC]">
+            Active
+          </span>
         </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between rounded-md border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1.5 text-ink">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between rounded-md border border-[#38BDF8]/45 bg-[#38BDF8]/15 px-2.5 py-1.5 text-[#F7F5F2]">
             <span>Lead intake validated</span>
-            <span className="text-[#7DD3FC]">OK</span>
+            <span className="font-semibold text-[#7DD3FC]">OK</span>
           </div>
-          <div className="flex items-center justify-between rounded-md border border-line bg-surface px-2.5 py-1.5 text-muted">
+          <div className="flex items-center justify-between rounded-md border border-[#242B33] bg-[#161B22] px-2.5 py-1.5 text-[#D1D7DE]">
             <span>Sheets webhook synced</span>
-            <span>200</span>
+            <span className="text-[#4ADE80]">200</span>
           </div>
-          <div className="flex items-center justify-between rounded-md border border-line bg-surface px-2.5 py-1.5 text-muted">
+          <div className="flex items-center justify-between rounded-md border border-[#242B33] bg-[#161B22] px-2.5 py-1.5 text-[#D1D7DE]">
             <span>WhatsApp owner alert</span>
-            <span>Queued</span>
+            <span className="text-[#FDBA74]">Queued</span>
           </div>
         </div>
-        <div className="flex items-center justify-between border-t border-line pt-2 text-[11px] text-muted">
+        <div className="flex items-center justify-between border-t border-[#20262E] pt-2 text-[11px] text-[#98A4B3]">
           <span>Deterministic routing</span>
-          <span className="text-[#7DD3FC]">Zero chase</span>
+          <span className="font-semibold text-[#7DD3FC]">Zero chase</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[180px] flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface-inset p-4 font-code text-[11.5px] leading-relaxed">
-      <div className="flex items-center justify-between text-muted">
-        <span>lead-schema.ts</span>
-        <span className="text-ink">Validated</span>
+    <div className="flex h-[184px] flex-col justify-between overflow-hidden rounded-xl border border-[#2C2621] bg-[#110F0D] p-4 font-code text-[11.5px] leading-relaxed text-[#E7E5E4] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
+      <div className="flex items-center justify-between text-[#B8AFA6]">
+        <span className="font-medium text-[#F7F5F2]">lead-schema.ts</span>
+        <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 text-[11px] font-semibold text-[#86EFAC]">
+          Validated
+        </span>
       </div>
-      <div className="space-y-0.5 text-muted">
+      <div className="space-y-0.5 text-[#C7C0B8]">
         <p>
-          <span className="text-ink">const</span> status ={" "}
+          <span className="font-semibold text-[#FDBA74]">const</span> status ={" "}
           <span className="text-[#FB923C]">&quot;Discovery Requested&quot;</span>
         </p>
         <p>
-          <span className="text-ink">await</span> sheet.appendRow({`{`}
+          <span className="font-semibold text-[#FDBA74]">await</span> sheet.appendRow({`{`}
         </p>
         <p className="pl-3">
           owner, sla, <span className="text-[#7DD3FC]">sourcePage</span>
         </p>
         <p>{`}`})</p>
       </div>
-      <div className="flex items-center justify-between border-t border-line pt-2 text-[11px] text-muted">
+      <div className="flex items-center justify-between border-t border-[#26221E] pt-2 text-[11px] text-[#A8A098]">
         <span>Audit trail saved</span>
-        <span className="text-ink">Live MIS</span>
+        <span className="font-semibold text-[#F7F5F2]">Live MIS</span>
       </div>
     </div>
   );
@@ -152,12 +158,12 @@ export function InteractiveThreeStepHighlight() {
             onMouseEnter={() => setActive(0)}
             className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 0
-                ? "border-[#EA580C]/55 bg-[#EA580C]/16 text-ink"
-                : "border-transparent bg-surface-2/70 text-ink/75 hover:text-ink"
+                ? "border-brand/55 bg-brand-soft text-ink"
+                : "border-transparent bg-surface-2/80 text-ink/75 hover:text-ink"
             }`}
           >
             <span>maps</span>
-            <sup className="font-code text-[11px] text-[#FB923C]">01</sup>
+            <sup className="font-code text-[11px] font-semibold text-brand-text">01</sup>
           </button>
           <span> bottlenecks, </span>
           <button
@@ -166,12 +172,12 @@ export function InteractiveThreeStepHighlight() {
             onMouseEnter={() => setActive(1)}
             className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 1
-                ? "border-[#38BDF8]/55 bg-[#38BDF8]/16 text-ink"
-                : "border-transparent bg-surface-2/70 text-ink/75 hover:text-ink"
+                ? "border-[#0284C7]/55 bg-[#0284C7]/14 text-ink"
+                : "border-transparent bg-surface-2/80 text-ink/75 hover:text-ink"
             }`}
           >
             <span>automates</span>
-            <sup className="font-code text-[11px] text-[#7DD3FC]">02</sup>
+            <sup className="font-code text-[11px] font-semibold text-[#0284C7] dark:text-[#7DD3FC]">02</sup>
           </button>
           <span> handoffs, and brings </span>
           <button
@@ -181,16 +187,16 @@ export function InteractiveThreeStepHighlight() {
             className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 2
                 ? "border-line-strong bg-inverse text-inverse-ink"
-                : "border-transparent bg-surface-2/70 text-ink/75 hover:text-ink"
+                : "border-transparent bg-surface-2/80 text-ink/75 hover:text-ink"
             }`}
           >
             <span>clarity</span>
-            <sup className="font-code text-[11px] opacity-80">03</sup>
+            <sup className="font-code text-[11px] opacity-85">03</sup>
           </button>
           <span> from first inquiry to daily operations.</span>
         </h2>
 
-        {/* 3 Synchronized Technical Cards */}
+        {/* 3 Synchronized High-Contrast Cards with default glow & smooth hover lift */}
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {STEPS.map((step) => {
             const isCurrent = active === step.id;
@@ -207,20 +213,18 @@ export function InteractiveThreeStepHighlight() {
                     setActive(step.id);
                   }
                 }}
-                className={`focus-royal cursor-pointer rounded-2xl border p-5 transition-[opacity,border-color,background-color] duration-300 ${
-                  isCurrent
-                    ? "border-line-strong bg-surface opacity-100"
-                    : "border-line bg-surface/55 opacity-55 hover:opacity-85"
+                className={`sd-card-glow focus-royal cursor-pointer rounded-2xl bg-surface p-5 ${
+                  isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
                 }`}
               >
                 <StepPanel id={step.id} />
 
                 <div className="mt-5">
                   <span
-                    className={`font-code inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium ${
+                    className={`font-code inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ${
                       isCurrent
                         ? step.accentClass
-                        : "border-line bg-surface-2 text-muted"
+                        : "border-line-strong bg-surface-2 text-ink"
                     }`}
                   >
                     {step.num}
