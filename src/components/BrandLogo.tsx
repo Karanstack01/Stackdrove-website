@@ -9,18 +9,16 @@ interface BrandLogoProps {
  * Renders the official Stackdrove logo assets sourced directly from /SD/logos/.
  * - "dark":        Exact stackdrove-primary-black-transparent-4k.png (light backgrounds)
  * - "light":       Exact stackdrove-primary-white-transparent-4k.png (dark backgrounds)
- * - "forest":      Deep forest green (#263F35) variant
+ * - "forest":      Deep forest green (#1D1D1F) variant
  * - "mark":        Standalone architectural SD symbol (#000000)
  * - "mark-light":  Standalone architectural SD symbol (#FFFFFF)
- * - "mark-forest": Standalone architectural SD symbol (#263F35)
+ * - "mark-forest": Standalone architectural SD symbol (#1D1D1F)
  */
 export function BrandLogo({ variant = "dark", className = "" }: BrandLogoProps) {
   if (variant === "mark" || variant === "mark-light" || variant === "mark-forest") {
     const src =
       variant === "mark-light"
         ? "/brand/sd-symbol-light.png"
-        : variant === "mark-forest"
-        ? "/brand/sd-symbol-forest.png"
         : "/brand/sd-symbol-dark.png";
 
     return (
@@ -38,17 +36,15 @@ export function BrandLogo({ variant = "dark", className = "" }: BrandLogoProps) 
 
   const src =
     variant === "light"
-      ? "/brand/stackdrove-primary-white-transparent-4k.png"
-      : variant === "forest"
-      ? "/brand/sd-logo-forest.png"
-      : "/brand/stackdrove-primary-black-transparent-4k.png";
+      ? "/brand/sd-logo-light.png"
+      : "/brand/sd-logo-dark.png";
 
   return (
     <Image
       src={src}
       alt="Stackdrove"
-      width={5325}
-      height={1240}
+      width={1200}
+      height={236}
       unoptimized
       className={`h-8 w-auto shrink-0 object-contain sm:h-9 ${className}`}
       priority

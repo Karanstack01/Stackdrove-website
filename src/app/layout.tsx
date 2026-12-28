@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
 import { CookieBanner } from "@/components/CookieBanner";
 import { DiscoveryCallProvider } from "@/components/DiscoveryCallProvider";
@@ -10,6 +10,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { SectionChoreographer } from "@/components/SectionChoreographer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CursorAura } from "@/components/ui/CursorAura";
+import { StealthMatrixField } from "@/components/ui/StealthMatrixField";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
@@ -17,6 +18,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -34,8 +42,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F4EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#141916" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F5F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#080706" },
   ],
 };
 
@@ -124,7 +132,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("stackdrove_theme_v1");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");document.documentElement.classList.add("dark");}else{document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var t=localStorage.getItem("stackdrove_theme_v3");if(t==="dark"){d.setAttribute("data-theme","dark");d.classList.add("dark");}else{d.setAttribute("data-theme","light");d.classList.remove("dark");}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -137,6 +145,7 @@ export default function RootLayout({
     name: SITE_CONFIG.company,
     url: SITE_CONFIG.websiteUrl,
     email: SITE_CONFIG.email,
+    telephone: SITE_CONFIG.phone,
     description: SITE_CONFIG.primaryPositioning,
     founder: {
       "@type": "Person",
@@ -154,7 +163,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable} scroll-smooth`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -169,13 +178,16 @@ export default function RootLayout({
         <ThemeProvider>
           <DiscoveryCallProvider>
             <ScrollProgress />
+            <StealthMatrixField />
             <CursorAura />
             <Header />
             <SectionChoreographer />
-            <main className="flex flex-1 flex-col">
+            <main className="relative z-10 flex flex-1 flex-col">
               <RouteTransition>{children}</RouteTransition>
             </main>
-            <Footer />
+            <div className="relative z-10">
+              <Footer />
+            </div>
             <CookieBanner />
             <BackToTop />
           </DiscoveryCallProvider>

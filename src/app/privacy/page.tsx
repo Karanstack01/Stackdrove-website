@@ -19,16 +19,16 @@ export default function PrivacyPage() {
           <h1 className="font-heading mt-3 text-3xl font-semibold sm:text-4xl">
             Privacy & Cookie Policy
           </h1>
-          <p className="mt-3 text-sm text-[#E9F0E9]/75">
+          <p className="mt-3 text-sm text-[#EBEBEF]/75">
             Applies to the StackDrove public company website.
           </p>
         </div>
       </section>
 
       <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#4E5A53] sm:px-6 sm:text-base lg:px-8">
+        <div className="mx-auto max-w-4xl space-y-8 px-5 text-sm leading-relaxed text-[#6E6E73] sm:px-6 sm:text-base lg:px-8">
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#1D1D1F]">
               1. Information Collected via Inquiry Forms
             </h2>
             <p className="mt-2.5">
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#1D1D1F]">
               2. Independence from Client SaaS Systems
             </h2>
             <p className="mt-2.5">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#1D1D1F]">
               3. Cookies & Local Storage
             </h2>
             <p className="mt-2.5">
@@ -59,14 +59,14 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#242B27]">
+            <h2 className="font-heading text-xl font-semibold text-[#1D1D1F]">
               4. Contact Regarding Privacy
             </h2>
             <p className="mt-2.5">
               To request correction or deletion of an inquiry you submitted, email{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-semibold text-[#263F35] underline underline-offset-2"
+                className="font-semibold text-[#1D1D1F] underline underline-offset-2"
               >
                 {SITE_CONFIG.email}
               </a>

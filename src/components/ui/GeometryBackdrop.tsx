@@ -9,7 +9,7 @@ interface GeometryBackdropProps {
  * Reusable layered isometric geometry backdrop using the user's
  * brand artwork (`public/brand/layered-geometry.jpg`), color-graded
  * seamlessly via CSS hue-rotation + soft edge masks to match the
- * Forest Green (#263F35) & Signal Lime (#C9EF36) identity in
+ * Forest Green (#1D1D1F) & Signal Lime (#FFFFFF) identity in
  * both Light and Dark modes.
  */
 export function GeometryBackdrop({

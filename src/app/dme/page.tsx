@@ -67,13 +67,13 @@ export default function DmePage() {
             <h1 className="font-heading mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
               Data Management Executive (DME)
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#E9F0E9]/85 sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#EBEBEF]/85 sm:text-lg">
               A structured data management solution concept designed to help
               growing businesses maintain clean master records, enforce data
               consistency, and build dependable operational reporting workflows.
             </p>
 
-            <div className="mt-6 flex items-start gap-2.5 glass-dark rounded-2xl p-3.5 text-xs leading-relaxed text-[#E9F0E9]/80">
+            <div className="mt-6 flex items-start gap-2.5 glass-dark rounded-2xl p-3.5 text-xs leading-relaxed text-[#EBEBEF]/80">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
               <span>
                 DME is currently positioned as a dedicated{" "}
@@ -86,7 +86,7 @@ export default function DmePage() {
               <DiscoveryCallTrigger
                 defaultService="Data Management Executive (DME)"
                 sourceLabel="DME Page — Consultation"
-                className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 hover:bg-[#1C3028]"
+                className="btn-sheen focus-royal inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1D1D1F] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 hover:bg-[#000000]"
               >
                 <span>Book a DME Consultation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -108,38 +108,38 @@ export default function DmePage() {
       </section>
 
       {/* 2 & 3. WHY BUSINESSES NEED IT + COMMON CHALLENGES */}
-      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-24">
+      <section className="border-b border-[#1D1D1F]/10 bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Why It Matters
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
               Automation and dashboards are only as reliable as your data.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#4E5A53]">
+            <p className="mt-4 text-base leading-relaxed text-[#6E6E73]">
               Many businesses invest in reporting spreadsheets or messaging tools
               only to discover that duplicate client names, blank fields, and
               conflicting files silently erode trust in every number.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-[#4E5A53]">
+            <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
               DME turns data hygiene from an occasional painful cleanup into a
               structured, everyday operational workflow with clear ownership and
               validation gates.
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#242B27]/12 bg-[#E9F0E9] p-7 lg:col-span-6">
-            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+          <div className="rounded-xl border border-[#1D1D1F]/12 bg-[#EBEBEF] p-7 lg:col-span-6">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Common Data Challenges
             </p>
             <ul className="mt-5 space-y-3">
               {DME_CHALLENGES.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-lg bg-white p-3.5 text-sm font-medium text-[#242B27]"
+                  className="flex items-start gap-3 rounded-lg bg-white p-3.5 text-sm font-medium text-[#1D1D1F]"
                 >
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#1D1D1F]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -149,13 +149,13 @@ export default function DmePage() {
       </section>
 
       {/* 4. DME CAPABILITIES */}
-      <section className="border-b border-[#242B27]/10 ambient-light py-16 sm:py-24">
+      <section className="border-b border-[#1D1D1F]/10 ambient-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Core Capabilities
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
               Six pillars of structured data operations
             </h2>
           </div>
@@ -166,11 +166,11 @@ export default function DmePage() {
                 key={cap.title}
                 className="glass-light glass-light-hover rounded-2xl p-6"
               >
-                <CheckCircle2 className="h-5 w-5 text-[#263F35]" />
-                <h3 className="font-heading mt-4 text-lg font-semibold text-[#242B27]">
+                <CheckCircle2 className="h-5 w-5 text-[#1D1D1F]" />
+                <h3 className="font-heading mt-4 text-lg font-semibold text-[#1D1D1F]">
                   {cap.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4E5A53]">
+                <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
                   {cap.description}
                 </p>
               </div>
@@ -180,12 +180,12 @@ export default function DmePage() {
       </section>
 
       {/* 5. DATA MANAGEMENT WORKFLOWS */}
-      <section className="border-b border-[#242B27]/10 bg-white py-16 sm:py-24">
+      <section className="border-b border-[#1D1D1F]/10 bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
             Workflow Blueprint
           </p>
-          <h2 className="font-heading mt-3 text-3xl font-semibold text-[#242B27]">
+          <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
             From raw inputs to reliable reporting
           </h2>
 
@@ -193,15 +193,15 @@ export default function DmePage() {
             {DME_WORKFLOW.map((step) => (
               <div
                 key={step.num}
-                className="rounded-xl border border-[#242B27]/12 bg-[#F5F4EC] p-5"
+                className="rounded-xl border border-[#1D1D1F]/12 bg-[#F5F5F7] p-5"
               >
-                <span className="font-heading inline-flex h-8 w-10 items-center justify-center rounded bg-[#242B27] text-xs font-semibold text-[#FFFFFF]">
+                <span className="font-heading inline-flex h-8 w-10 items-center justify-center rounded bg-[#1D1D1F] text-xs font-semibold text-[#FFFFFF]">
                   {step.num}
                 </span>
-                <h3 className="font-heading mt-4 text-base font-semibold text-[#242B27]">
+                <h3 className="font-heading mt-4 text-base font-semibold text-[#1D1D1F]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4E5A53]">
+                <p className="mt-2 text-xs leading-relaxed text-[#6E6E73]">
                   {step.desc}
                 </p>
               </div>
@@ -214,35 +214,35 @@ export default function DmePage() {
       <section className="ambient-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="glass-light rounded-2xl p-8">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               <ShieldCheck className="h-4 w-4" />
               <span>Reporting & Visibility</span>
             </div>
-            <h2 className="font-heading mt-3 text-2xl font-semibold text-[#242B27]">
+            <h2 className="font-heading mt-3 text-2xl font-semibold text-[#1D1D1F]">
               Built to feed MIS & executive reviews
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
+            <p className="mt-3 text-sm leading-relaxed text-[#6E6E73]">
               By enforcing consistent formats, validations, and ownership
               upstream, DME reduces manual spreadsheet prep and strengthens
               confidence in sales, HR, finance, and operational dashboards.
             </p>
             <Link
               href="/systems/dme"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#242B27] hover:text-[#263F35]"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D1D1F] hover:text-[#1D1D1F]"
             >
               <span>View DME technical portfolio card</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-[#242B27] bg-[#242B27] p-8 text-white">
+          <div className="rounded-xl border border-[#1D1D1F] bg-[#1D1D1F] p-8 text-white">
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
               Ideal For
             </p>
             <h2 className="font-heading mt-3 text-2xl font-semibold">
               Who benefits most from DME
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#E9F0E9]/85">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#EBEBEF]/85">
               {[
                 "Growing SMEs managing multi-team operational spreadsheets",
                 "MIS executives tired of manual weekly file consolidation",

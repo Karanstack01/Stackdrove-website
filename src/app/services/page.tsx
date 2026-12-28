@@ -19,13 +19,13 @@ export default function ServicesPage() {
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F] dark:text-[#FFFFFF]">
             Services
           </p>
           <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             How StackDrove engineers stronger business operations
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CFD8D0] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D1D1D6] sm:text-lg">
             We combine process optimization, workflow automation, custom systems
             engineering, and operational intelligence—so technology serves the
             business instead of creating new friction.
@@ -35,7 +35,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#CFD8D0] transition-colors hover:border-[#263F35]/60 hover:text-white"
+                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#D1D1D6] transition-colors hover:border-[#1D1D1F]/60 hover:text-white"
               >
                 {service.order}. {service.shortTitle}
               </a>
@@ -60,33 +60,33 @@ export default function ServicesPage() {
               >
                 <div className="grid lg:grid-cols-12">
                   {/* Left Summary */}
-                  <div className="bg-[#242B27] p-7 text-white lg:col-span-4 lg:p-8">
+                  <div className="bg-[#1D1D1F] p-7 text-white lg:col-span-4 lg:p-8">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9F0E9] text-[#263F35] ring-1 ring-[#263F35]/20 dark:bg-[#263F35] dark:text-[#C9EF36] dark:ring-[#C9EF36]/30">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBEBEF] text-[#1D1D1F] ring-1 ring-[#1D1D1F]/20 dark:bg-[#1D1D1F] dark:text-[#FFFFFF] dark:ring-[#FFFFFF]/30">
                         <IconResolver name={service.iconKey} className="h-6 w-6" />
                       </span>
-                      <span className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+                      <span className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
                         PILLAR {service.order}
                       </span>
                     </div>
                     <h2 className="font-heading mt-6 text-2xl font-semibold leading-snug">
                       {service.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#CFD8D0]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#D1D1D6]">
                       {service.summary}
                     </p>
                     <div className="mt-6 border-t border-white/12 pt-5">
-                      <p className="text-xs font-semibold tracking-wider text-[#263F35]">
+                      <p className="text-xs font-semibold tracking-wider text-[#1D1D1F]">
                         Business Problem Addressed
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-[#CFD8D0]/90">
+                      <p className="mt-2 text-sm leading-relaxed text-[#D1D1D6]/90">
                         {service.problem}
                       </p>
                     </div>
                     <DiscoveryCallTrigger
                       defaultService={service.title}
                       sourceLabel={`Service Pillar: ${service.title} — Discovery Call`}
-                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-[#242B27] transition-colors hover:bg-[#263F35] hover:text-white"
+                      className="btn-sheen mt-7 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-[#1D1D1F] transition-colors hover:bg-[#1D1D1F] hover:text-white"
                     >
                       <span>Discuss This Service</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

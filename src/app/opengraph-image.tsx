@@ -39,8 +39,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(circle at 86% 20%, rgba(201,239,54, 0.22) 0%, rgba(38,63,53, 0.34) 34%, transparent 66%), radial-gradient(circle at 12% 90%, rgba(38,63,53, 0.55) 0%, transparent 50%), linear-gradient(155deg, #141916 0%, #0A1511 58%, #263F35 100%)",
-          color: "#F5F4EC",
+            "radial-gradient(circle at 86% 20%, rgba(255,255,255, 0.22) 0%, rgba(29,29,31, 0.34) 34%, transparent 66%), radial-gradient(circle at 12% 90%, rgba(29,29,31, 0.55) 0%, transparent 50%), linear-gradient(155deg, #000000 0%, #0A1511 58%, #1D1D1F 100%)",
+          color: "#F5F5F7",
           fontFamily: "sans-serif",
         }}
       >
@@ -57,8 +57,8 @@ export default function OpenGraphImage() {
                 width: "60px",
                 height: "60px",
                 borderRadius: "16px",
-                background: "#263F35",
-                border: "1px solid rgba(201,239,54, 0.4)",
+                background: "#1D1D1F",
+                border: "1px solid rgba(255,255,255, 0.4)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -93,9 +93,9 @@ export default function OpenGraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "rgba(38,63,53, 0.72)",
-              border: "1px solid rgba(201,239,54, 0.45)",
-              color: "#C9EF36",
+              background: "rgba(29,29,31, 0.72)",
+              border: "1px solid rgba(255,255,255, 0.45)",
+              color: "#FFFFFF",
               fontSize: "15px",
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -118,13 +118,13 @@ export default function OpenGraphImage() {
             }}
           >
             <span>Smarter Systems.</span>
-            <span style={{ color: "#C9EF36" }}>Stronger Business.</span>
+            <span style={{ color: "#FFFFFF" }}>Stronger Business.</span>
           </div>
           <div
             style={{
               fontSize: "25px",
               lineHeight: 1.42,
-              color: "#E9F0E9",
+              color: "#EBEBEF",
               maxWidth: "820px",
             }}
           >
@@ -138,14 +138,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(245,244,236, 0.16)",
+            borderTop: "1px solid rgba(255,255,255, 0.16)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#B2BDB6",
+            color: "#A1A1A6",
           }}
         >
           <div>StackDrove · Business Systems Engineering</div>
-          <div style={{ color: "#C9EF36", fontWeight: 700 }}>
+          <div style={{ color: "#FFFFFF", fontWeight: 700 }}>
             New Delhi, India
           </div>
         </div>

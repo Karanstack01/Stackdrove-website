@@ -34,8 +34,8 @@ export function SystemFlipCard({
         }
         className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:-inset-1.5 before:content-[''] ${
           flipped
-            ? "border-[#263F35]/50 bg-[#263F35] text-white hover:bg-[#1C3028]"
-            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+            ? "border-brand bg-brand text-brand-ink hover:bg-brand-hover"
+            : "border-line-strong bg-surface text-ink hover:border-brand hover:bg-brand hover:text-brand-ink"
         }`}
       >
         <RotateCw
@@ -113,7 +113,7 @@ export function SystemFlipCard({
               href={`/systems/${system.slug}`}
               prefetch={true}
               tabIndex={flipped ? -1 : 0}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#263F35] transition-colors hover:text-[var(--sd-text)] dark:text-[#C9EF36]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#1D1D1F] transition-colors hover:text-[var(--sd-text)] dark:text-[#FFFFFF]"
             >
               <span>View Details</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -123,11 +123,11 @@ export function SystemFlipCard({
 
         {/* BACK FACE — Concise, readable snapshot with clear CTA */}
         <article
-          className="flip-face flip-face-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-[#263F35]/25 bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-sm sm:p-5 dark:border-[#C9EF36]/30 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)]"
+          className="flip-face flip-face-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-[#1D1D1F]/25 bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-sm sm:p-5 dark:border-[#FFFFFF]/30 dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)]"
           aria-hidden={!flipped}
         >
           <div className="shrink-0 pb-2.5 pr-10">
-            <p className="font-heading flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
+            <p className="font-heading flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[#1D1D1F] dark:text-[#FFFFFF]">
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">Architecture Snapshot</span>
             </p>
@@ -164,7 +164,7 @@ export function SystemFlipCard({
               href={`/systems/${system.slug}`}
               prefetch={true}
               tabIndex={flipped ? 0 : -1}
-              className="btn-sheen inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-2.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-colors duration-150 hover:bg-[#1C3028]"
+              className="btn-sheen inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-xs font-semibold tracking-wide text-brand-ink shadow-sm transition-colors duration-150 hover:bg-brand-hover"
             >
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>View Full System</span>

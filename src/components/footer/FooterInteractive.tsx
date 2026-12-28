@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Moon, Search, Sun } from "lucide-react";
+import { Check, Copy, Lightbulb, LightbulbOff, Search } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -31,8 +31,8 @@ export function FooterUtilityControls() {
         onClick={copyEmail}
         className={`focus-royal inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
           copied
-            ? "border-[#263F35]/35 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]"
-            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] hover:border-[#263F35]"
+            ? "border-[#1D1D1F]/35 bg-[#EBEBEF] text-[#1D1D1F] dark:border-[#FFFFFF]/40 dark:bg-[#1D1D1F]/35 dark:text-[#E5E5EA]"
+            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] hover:border-[#1D1D1F]"
         }`}
       >
         {copied ? (
@@ -51,7 +51,7 @@ export function FooterUtilityControls() {
       <button
         type="button"
         onClick={openSearch}
-        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35]"
+        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F]"
       >
         <Search className="h-3.5 w-3.5 text-[var(--sd-muted)]" aria-hidden="true" />
         <span>Search</span>
@@ -62,14 +62,20 @@ export function FooterUtilityControls() {
 
       <button
         type="button"
-        onClick={toggleTheme}
+        onClick={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          toggleTheme({
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          });
+        }}
         aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35]"
+        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F]"
       >
         {isDark ? (
-          <Sun className="h-3.5 w-3.5 text-[#E8B54A]" aria-hidden="true" />
+          <LightbulbOff className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
         ) : (
-          <Moon className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
+          <Lightbulb className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
         )}
         <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
       </button>

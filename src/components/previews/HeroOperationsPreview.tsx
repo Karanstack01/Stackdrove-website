@@ -272,27 +272,27 @@ export function HeroOperationsPreview({
 
   return (
     <div id="live-workspace" className="relative mx-auto w-full max-w-5xl scroll-mt-24">
-      <div className="relative overflow-hidden rounded-[22px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_24px_60px_-28px_rgba(36,43,39,0.2)]">
+      <div className="relative overflow-hidden rounded-[22px] border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.2)]">
         {/* Top Window Chrome */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-muted)]/50" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#C9EF36]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFFFFF]" />
             <span className="ml-2 font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)]">
               StackDrove Operations Workspace
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--sd-text)]">
-              <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
+              <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#1D1D1F] dark:bg-[#FFFFFF]" />
               Interactive Sandbox
             </span>
             <button
               type="button"
               onClick={resetSandbox}
               aria-label="Reset sample data"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-muted)] transition-colors hover:border-[#263F35]/50 hover:text-[var(--sd-text)]"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-muted)] transition-colors hover:border-[#1D1D1F]/50 hover:text-[var(--sd-text)]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Reset</span>
@@ -333,7 +333,7 @@ export function HeroOperationsPreview({
                 >
                   <span className="inline-flex items-center gap-2">
                     <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? "text-[#263F35]" : ""}`}
+                      className={`h-3.5 w-3.5 shrink-0 ${isCurrent ? "text-[#1D1D1F]" : ""}`}
                       aria-hidden="true"
                     />
                     <span>{tab.label}</span>
@@ -342,7 +342,7 @@ export function HeroOperationsPreview({
                     <span
                       className={`font-code rounded-full px-1.5 py-0.5 text-xs font-semibold leading-none ${
                         isCurrent
-                          ? "bg-[#263F35] text-white"
+                          ? "bg-brand text-brand-ink"
                           : "bg-[var(--sd-surface-2)] text-[var(--sd-muted)]"
                       }`}
                     >
@@ -377,7 +377,7 @@ export function HeroOperationsPreview({
                         key={tile.k}
                         type="button"
                         onClick={() => setActive(tile.target)}
-                        className="focus-royal rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3 text-left transition-colors hover:border-[#263F35]/55 hover:bg-[var(--sd-surface)]"
+                        className="focus-royal rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3 text-left transition-colors hover:border-[#1D1D1F]/55 hover:bg-[var(--sd-surface)]"
                       >
                         <div className="flex items-center justify-between text-[var(--sd-muted)]">
                           <span className="text-xs font-medium">{tile.k}</span>
@@ -429,8 +429,8 @@ export function HeroOperationsPreview({
                               <div
                                 className={`w-full rounded-[4px] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                                   isSel
-                                    ? "bg-[#263F35]"
-                                    : "bg-[#4E5A53]/55 group-hover:bg-[#263F35]/70 dark:bg-[#9AA69F]/50"
+                                    ? "bg-[#1D1D1F]"
+                                    : "bg-[#6E6E73]/55 group-hover:bg-[#1D1D1F]/70 dark:bg-[#8E8E93]/50"
                                 }`}
                                 style={{ height: `${bar.pct}%` }}
                               />
@@ -457,7 +457,7 @@ export function HeroOperationsPreview({
                       <button
                         type="button"
                         onClick={() => setActive(barMeta.module)}
-                        className="shrink-0 font-semibold text-[#263F35] hover:underline"
+                        className="shrink-0 font-semibold text-[#1D1D1F] hover:underline"
                       >
                         Open →
                       </button>
@@ -480,7 +480,7 @@ export function HeroOperationsPreview({
                           cy="32"
                           r="22"
                           fill="none"
-                          stroke="#263F35"
+                          stroke="#1D1D1F"
                           strokeWidth="9"
                           strokeDasharray={`${Math.max(18, Math.round((enabledRules / rules.length) * 86))} 140`}
                           strokeLinecap="round"
@@ -490,7 +490,7 @@ export function HeroOperationsPreview({
                           cy="32"
                           r="22"
                           fill="none"
-                          stroke="#4E5A53"
+                          stroke="#6E6E73"
                           strokeOpacity="0.55"
                           strokeWidth="9"
                           strokeDasharray="36 140"
@@ -500,11 +500,11 @@ export function HeroOperationsPreview({
                       </svg>
                       <ul className="space-y-1.5 text-xs text-[var(--sd-muted)]">
                         <li className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#1D1D1F]" />
                           <span>Rules: {enabledRules} ON</span>
                         </li>
                         <li className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#4E5A53]" />
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#6E6E73]" />
                           <span>Deals: {wonDealsCount} won</span>
                         </li>
                         <li className="flex items-center gap-1.5">
@@ -524,7 +524,7 @@ export function HeroOperationsPreview({
                     <span className="text-xs font-semibold text-[var(--sd-text)]">
                       Connected Workflow Pipeline
                     </span>
-                    <Activity className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
+                    <Activity className="h-3.5 w-3.5 text-[#1D1D1F]" aria-hidden="true" />
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     {(
@@ -542,8 +542,8 @@ export function HeroOperationsPreview({
                           onClick={() => setActive(target)}
                           className={`whitespace-nowrap rounded-md px-2.5 py-1 font-semibold transition-colors ${
                             idx === arr.length - 1
-                              ? "bg-[#263F35] text-white hover:bg-[#1C3028]"
-                              : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35]/60"
+                              ? "bg-brand text-brand-ink hover:bg-[#000000]"
+                              : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#1D1D1F]/60"
                           }`}
                         >
                           {node}
@@ -618,7 +618,7 @@ export function HeroOperationsPreview({
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             deal.stage === "Won"
-                              ? "bg-[#263F35] text-white"
+                              ? "bg-brand text-brand-ink"
                               : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)]"
                           }`}
                         >
@@ -627,7 +627,7 @@ export function HeroOperationsPreview({
                         <button
                           type="button"
                           onClick={() => advanceDeal(deal.id)}
-                          className="rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+                          className="rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F] hover:bg-[#1D1D1F] hover:text-white"
                         >
                           {deal.stage === "Won" ? "Reset" : "Advance →"}
                         </button>
@@ -669,7 +669,7 @@ export function HeroOperationsPreview({
                             <button
                               type="button"
                               onClick={() => setApprovalState(row.id, "Approved")}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#263F35] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#1C3028]"
+                              className="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-brand-ink hover:bg-brand-hover"
                             >
                               <Check className="h-3 w-3" aria-hidden="true" />
                               <span>Approve</span>
@@ -687,7 +687,7 @@ export function HeroOperationsPreview({
                             <span
                               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                 row.state === "Approved"
-                                  ? "border border-[#263F35]/30 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]"
+                                  ? "border border-[#1D1D1F]/30 bg-[#EBEBEF] text-[#1D1D1F] dark:border-[#FFFFFF]/40 dark:bg-[#1D1D1F]/35 dark:text-[#E5E5EA]"
                                   : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-muted)]"
                               }`}
                             >
@@ -720,7 +720,7 @@ export function HeroOperationsPreview({
                       Marking an invoice <strong className="text-[var(--sd-text)]">Paid</strong> automatically pauses reminders.
                     </p>
                   </div>
-                  <Clock className="h-4 w-4 text-[#263F35]" aria-hidden="true" />
+                  <Clock className="h-4 w-4 text-[#1D1D1F]" aria-hidden="true" />
                 </div>
                 <div className="overflow-hidden rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)]">
                   {invoices.map((inv) => {
@@ -740,7 +740,7 @@ export function HeroOperationsPreview({
                               isPaid
                                 ? "bg-[var(--sd-surface-2)] text-[var(--sd-muted)]"
                                 : inv.state === "Reminder Sent"
-                                ? "border border-[#263F35]/40 bg-[#263F35]/12 text-[#263F35] dark:text-[#C9EF36]"
+                                ? "border border-[#1D1D1F]/40 bg-[#1D1D1F]/12 text-[#1D1D1F] dark:text-[#FFFFFF]"
                                 : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)]"
                             }`}
                           >
@@ -750,7 +750,7 @@ export function HeroOperationsPreview({
                             <button
                               type="button"
                               onClick={() => sendReminder(inv.id)}
-                              className="rounded-full bg-[#263F35] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#1C3028]"
+                              className="rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-brand-ink hover:bg-brand-hover"
                             >
                               Remind
                             </button>
@@ -802,7 +802,7 @@ export function HeroOperationsPreview({
                         onClick={() => toggleRule(rule.id)}
                         className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
                           rule.enabled
-                            ? "border-[#263F35] bg-[#263F35]"
+                            ? "border-[#1D1D1F] bg-[#1D1D1F]"
                             : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]"
                         }`}
                       >
@@ -828,7 +828,7 @@ export function HeroOperationsPreview({
               <span className="text-xs font-semibold tracking-wider text-[var(--sd-text)]">
                 Live Activity Feed
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#263F35] dark:text-[#C9EF36]">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1F] dark:text-[#FFFFFF]">
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                 Live
               </span>

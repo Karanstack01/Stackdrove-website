@@ -252,8 +252,8 @@ export function SystemPreviewMockup({
     <div
       className={`overflow-hidden rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
         isCompact
-          ? "shadow-[0_6px_18px_-12px_rgba(36,43,39,0.16)]"
-          : "shadow-[0_24px_56px_-24px_rgba(36,43,39,0.28)]"
+          ? "shadow-[0_6px_18px_-12px_rgba(0,0,0,0.16)]"
+          : "shadow-[0_24px_56px_-24px_rgba(0,0,0,0.28)]"
       }`}
     >
       {/* Window Header */}
@@ -261,7 +261,7 @@ export function SystemPreviewMockup({
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)]" />
           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-muted)]/50" />
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#263F35]" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#1D1D1F]" />
           <span className="ml-1 truncate font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)]">
             {cfg.header}
           </span>
@@ -294,7 +294,7 @@ export function SystemPreviewMockup({
           <div className="rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] p-4">
             <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-wider text-[var(--sd-text)]">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#263F35]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#1D1D1F]" />
                 Representative Operational Rhythm
               </span>
               <span className="text-[var(--sd-muted)]">Illustrative Layout</span>
@@ -306,8 +306,8 @@ export function SystemPreviewMockup({
                     <div
                       className={`w-full rounded-sm ${
                         idx === cfg.barSeries.length - 1
-                          ? "bg-[#263F35]"
-                          : "bg-[#4E5A53]/65 dark:bg-[#9AA69F]/55"
+                          ? "bg-[#1D1D1F]"
+                          : "bg-[#6E6E73]/65 dark:bg-[#8E8E93]/55"
                       }`}
                       style={{ height: `${height}%` }}
                     />
@@ -335,7 +335,7 @@ export function SystemPreviewMockup({
             >
               <span className="col-span-5 flex min-w-0 items-center gap-1.5 font-medium text-[var(--sd-text)]">
                 {row.accent ? (
-                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#263F35]" />
+                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#1D1D1F]" />
                 ) : (
                   <Clock className="h-3 w-3 shrink-0 text-[var(--sd-muted)]" />
                 )}

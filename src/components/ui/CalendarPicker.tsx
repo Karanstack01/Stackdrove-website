@@ -158,17 +158,17 @@ export function CalendarPicker({
               aria-pressed={isSelected}
               className={`relative flex h-7 w-full items-center justify-center rounded-md text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                 isSelected
-                  ? "bg-[#263F35] text-white shadow-sm"
+                  ? "bg-[#1D1D1F] text-white shadow-sm"
                   : cell.isPast
                   ? "cursor-not-allowed text-[var(--sd-muted)]/35"
                   : isToday
-                  ? "border border-[#263F35]/45 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/50 dark:bg-[#263F35]/25 dark:text-[#D7F562]"
+                  ? "border border-[#1D1D1F]/45 bg-[#EBEBEF] text-[#1D1D1F] dark:border-[#FFFFFF]/50 dark:bg-[#1D1D1F]/25 dark:text-[#E5E5EA]"
                   : "text-[var(--sd-text)] hover:bg-[var(--sd-surface-2)]"
               }`}
             >
               {cell.day}
               {isToday && !isSelected && (
-                <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
+                <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#1D1D1F] dark:bg-[#FFFFFF]" />
               )}
             </button>
           );
@@ -191,7 +191,7 @@ export function CalendarPicker({
               setViewMonth(today.month);
               onChange(today.iso);
             }}
-            className="font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+            className="font-semibold text-[#1D1D1F] hover:underline dark:text-[#FFFFFF]"
           >
             Today
           </button>
@@ -204,7 +204,7 @@ export function CalendarPicker({
               setViewMonth(tmr.getMonth());
               onChange(toIsoDate(tmr.getFullYear(), tmr.getMonth(), tmr.getDate()));
             }}
-            className="font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+            className="font-semibold text-[#1D1D1F] hover:underline dark:text-[#FFFFFF]"
           >
             Tomorrow
           </button>

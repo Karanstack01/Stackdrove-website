@@ -41,8 +41,8 @@ export function OutcomeFlipCard({
         }
         className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border shadow-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 before:absolute before:-inset-1.5 before:content-[''] ${
           flipped
-            ? "border-[#263F35]/50 bg-[#263F35]/15 text-[var(--sd-text)] hover:bg-[#1C3028] hover:text-white"
-            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-[#263F35] hover:bg-[#263F35] hover:text-white"
+            ? "border-brand bg-brand text-brand-ink hover:bg-brand-hover"
+            : "border-line-strong bg-surface text-ink hover:border-brand hover:bg-brand hover:text-brand-ink"
         }`}
       >
         <RotateCw
@@ -56,7 +56,7 @@ export function OutcomeFlipCard({
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
         {/* Front Face — Pure theme surface */}
         <div
-          className="flip-face glass-light absolute inset-0 flex flex-col justify-between rounded-3xl p-6 hover:border-[#263F35]/45"
+          className="flip-face glass-light absolute inset-0 flex flex-col justify-between rounded-3xl p-6 hover:border-[#1D1D1F]/45"
           aria-hidden={flipped}
         >
           <div>
@@ -84,7 +84,7 @@ export function OutcomeFlipCard({
               href={href}
               prefetch={true}
               tabIndex={flipped ? -1 : 0}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#263F35]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#1D1D1F]"
             >
               <span>Explore</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function OutcomeFlipCard({
 
         {/* Back Face — Pure theme surface (White in Light, Midnight in Dark) */}
         <div
-          className="flip-face flip-face-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-6 text-[var(--sd-text)] shadow-[0_14px_34px_-20px_rgba(36,43,39,0.18)]"
+          className="flip-face flip-face-back absolute inset-0 flex flex-col justify-between rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-6 text-[var(--sd-text)] shadow-[0_14px_34px_-20px_rgba(0,0,0,0.18)]"
           aria-hidden={!flipped}
         >
           <div>
@@ -122,7 +122,7 @@ export function OutcomeFlipCard({
             href={href}
             prefetch={true}
             tabIndex={flipped ? 0 : -1}
-            className="mt-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#263F35]"
+            className="mt-3 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#1D1D1F]"
           >
             <span>{linkLabel}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

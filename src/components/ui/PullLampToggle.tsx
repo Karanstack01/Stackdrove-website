@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 
 /**
- * Interactive architectural pendant lamp with a locked vertical position.
- * - Fixed width column + absolute tooltip + detached fixed toast prevent ANY horizontal/vertical shift.
- * - Click or drag the hanging pull knob down past the snap point to toggle theme.
- * - Brushed warm brass / burnished gold finish pops crisply in both Soft Ivory & Graphite modes.
+ * Minimalist Architectural Edison Glass Bulb with Interactive Beaded Pull-Chain.
+ * - Drag the hanging beaded string down past the snap threshold (or click) to toggle theme.
+ * - Triggers the silky circular View Transitions eclipse wipe radiating straight out of the bulb.
+ * - Strictly locked w-[72px] column so it never shifts horizontally.
  */
 export function PullLampToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -16,34 +16,44 @@ export function PullLampToggle() {
 
   const [pullY, setPullY] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [bouncing, setBouncing] = useState(false);
+  const [snapping, setSnapping] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  const bulbRef = useRef<SVGSVGElement | null>(null);
   const startYRef = useRef<number | null>(null);
   const pulledRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
+  const snapTimerRef = useRef<number | null>(null);
 
-  const THRESHOLD = 26;
-  const MAX_PULL = 48;
+  const THRESHOLD = 22;
+  const MAX_PULL = 42;
 
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
     };
   }, []);
 
-  const showToast = (nextThemeIsDark: boolean) => {
-    setToast(nextThemeIsDark ? "Lights off · Graphite" : "Lights on · Soft Ivory");
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToast(null), 1900);
-  };
-
   const triggerSwitch = () => {
     const nextIsDark = !isDark;
-    toggleTheme();
-    showToast(nextIsDark);
-    setBouncing(true);
-    window.setTimeout(() => setBouncing(false), 540);
+
+    // Emit the silky View Transitions circular wipe directly from the glowing glass bulb
+    let origin = { x: window.innerWidth - 48, y: 58 };
+    if (bulbRef.current) {
+      const r = bulbRef.current.getBoundingClientRect();
+      origin = { x: r.left + r.width / 2, y: r.top + r.height * 0.56 };
+    }
+
+    toggleTheme(origin);
+
+    setToast(nextIsDark ? "Lights off · Dark" : "Lights on · Light");
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 1600);
+
+    setSnapping(true);
+    if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = window.setTimeout(() => setSnapping(false), 520);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -84,131 +94,160 @@ export function PullLampToggle() {
     }
   };
 
-  const cordLen = 34 + pullY;
   const readyToSnap = pullY >= THRESHOLD;
+  const chainHeight = 28 + pullY;
+  const beadCount = Math.max(4, Math.round(chainHeight / 6.5));
 
   return (
     <>
-      {/* Strictly locked fixed-width anchor — never shifts horizontally */}
+      {/* Strictly locked vertical anchor column — zero horizontal jitter */}
       <div
         className="pointer-events-none fixed right-5 top-0 z-[62] hidden w-[72px] flex-col items-center lg:flex xl:right-8"
-        aria-label="Hanging lamp theme switcher"
+        aria-label="Hanging bulb theme switcher"
       >
-        {/* Brushed brass ceiling canopy pin bolted at y=0 */}
+        {/* Minimalist ceiling rosette pin */}
         <div
-          className={`h-1 w-5 rounded-b-sm transition-colors duration-300 ${
-            isLight ? "bg-[#8A6118]" : "bg-[#E8C46A]"
+          className={`h-1.5 w-6 rounded-b-md transition-colors duration-300 ${
+            isLight ? "bg-[#1D1D1F]" : "bg-[#FFFFFF]/80"
           }`}
         />
 
-        {/* Top ceiling wire mount */}
+        {/* Ultra-fine ceiling suspension cord */}
         <div
-          className={`h-5 w-[2px] transition-colors duration-300 ${
-            isLight
-              ? "bg-gradient-to-b from-[#8A6118] to-[#B88628]"
-              : "bg-gradient-to-b from-[#E8C46A] to-[#F3D587]"
+          className={`h-4 w-[1.5px] transition-colors duration-300 ${
+            isLight ? "bg-[#1D1D1F]/80" : "bg-[#F5F5F7]/55"
           }`}
         />
 
-        {/* Locked vertical lamp assembly (subtle snap ONLY on release) */}
+        {/* Bulb + hanging pull-chain assembly (snaps smoothly on release) */}
         <div
           className={`relative flex w-[64px] flex-col items-center origin-top ${
-            bouncing ? "sd-lamp-snap" : ""
+            snapping ? "sd-lamp-snap" : ""
           }`}
         >
-          {/* Warm champagne-brass ambient halo in dark mode */}
-          {!isLight && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2 h-16 w-28 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,181,74,0.34)_0%,rgba(232,181,74,0.1)_50%,transparent_75%)]"
-            />
-          )}
-
-          {/* Pendant Shade SVG — Designer Brushed Warm Brass / Burnished Gold */}
-          <svg
-            width="66"
-            height="35"
-            viewBox="0 0 64 34"
-            fill="none"
-            aria-hidden="true"
-            className={
-              isLight
-                ? "drop-shadow-[0_8px_16px_rgba(143,99,24,0.3)]"
-                : "drop-shadow-[0_8px_20px_rgba(232,181,74,0.36)]"
-            }
-          >
-            <defs>
-              <linearGradient id="sd-lamp-shade-brass-light" x1="8" y1="6" x2="56" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F2CA6B" />
-                <stop offset="44%" stopColor="#D49B35" />
-                <stop offset="100%" stopColor="#9A6816" />
-              </linearGradient>
-              <linearGradient id="sd-lamp-shade-brass-dark" x1="8" y1="6" x2="56" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F8DC91" />
-                <stop offset="48%" stopColor="#DFAD46" />
-                <stop offset="100%" stopColor="#9E6E1C" />
-              </linearGradient>
-            </defs>
-            <rect
-              x="25"
-              y="0"
-              width="14"
-              height="6.5"
-              rx="2.5"
-              fill={isLight ? "#8A6118" : "#F0CA6C"}
-            />
-            <path
-              d="M23 6H41L57 28C58 29.5 56.9 31.2 55.1 31.2H8.9C7.1 31.2 6 29.5 7 28L23 6Z"
-              fill={isLight ? "url(#sd-lamp-shade-brass-light)" : "url(#sd-lamp-shade-brass-dark)"}
-              stroke={isLight ? "#7A5412" : "#FFF1C4"}
-              strokeOpacity={isLight ? "0.45" : "0.75"}
-              strokeWidth="1.2"
-            />
-            <path
-              d="M25.5 8.5L13 27.5"
-              stroke="#FFF8DC"
-              strokeOpacity={isLight ? "0.62" : "0.72"}
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <ellipse
-              cx="32"
-              cy="30.5"
-              rx="23"
-              ry="2.2"
-              fill={isLight ? "#FFF3C4" : "#3A2D18"}
-              stroke={isLight ? "#D49B35" : "#F0CA6C"}
-              strokeOpacity="0.6"
-              strokeWidth="0.7"
-            />
-            <circle
-              cx="32"
-              cy="30"
-              r="5"
-              fill={isLight ? "#F5A623" : "#B8C4BF"}
-              className="transition-colors duration-300"
-            />
-            {isLight ? (
-              <circle cx="32" cy="30" r="3" fill="#FFFDF2" />
-            ) : (
-              <circle cx="32" cy="30" r="2.2" fill="#FFFFFF" fillOpacity="0.78" />
-            )}
-          </svg>
-
-          {/* Soft warm sunlit downward beam (visible when Lights On / Light mode) */}
+          {/* Ambient radial glow halo around the glass bulb */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute left-1/2 top-7 h-28 w-40 -translate-x-1/2 transition-opacity duration-500 ${
-              isLight ? "opacity-100" : "opacity-0"
-            }`}
+            className="pointer-events-none absolute left-1/2 top-4 h-24 w-24 -translate-x-1/2 rounded-full transition-opacity duration-500"
             style={{
-              background:
-                "radial-gradient(ellipse 52% 85% at 50% 0%, rgba(245,185,66,0.28) 0%, rgba(255,232,163,0.14) 42%, transparent 76%)",
-              clipPath: "polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%)",
+              opacity: isLight ? 1 : 0.75,
+              background: isLight
+                ? "radial-gradient(circle, rgba(245,190,66,0.34) 0%, rgba(255,232,163,0.12) 45%, transparent 72%)"
+                : "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 46%, transparent 72%)",
             }}
           />
 
-          {/* Interactive hanging pull-string button — fixed centered hit zone */}
+          {/* Sculptural Designer Edison Glass Bulb SVG */}
+          <svg
+            ref={bulbRef}
+            width="44"
+            height="56"
+            viewBox="0 0 44 56"
+            fill="none"
+            aria-hidden="true"
+            className="relative z-10 overflow-visible"
+          >
+            <defs>
+              <radialGradient id="sd-bulb-glass-on" cx="42%" cy="46%" r="58%">
+                <stop offset="0%" stopColor="#FFFDF2" />
+                <stop offset="48%" stopColor="#FFE8A3" stopOpacity="0.92" />
+                <stop offset="88%" stopColor="#E6B24C" stopOpacity="0.58" />
+                <stop offset="100%" stopColor="#C48F2E" stopOpacity="0.45" />
+              </radialGradient>
+              <radialGradient id="sd-bulb-glass-off" cx="38%" cy="44%" r="60%">
+                <stop offset="0%" stopColor="#2C2C2E" stopOpacity="0.88" />
+                <stop offset="65%" stopColor="#111113" stopOpacity="0.94" />
+                <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.96" />
+              </radialGradient>
+              <linearGradient id="sd-socket-metal" x1="14" y1="0" x2="30" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor={isLight ? "#48484A" : "#636366"} />
+                <stop offset="48%" stopColor={isLight ? "#1D1D1F" : "#2C2C2E"} />
+                <stop offset="100%" stopColor={isLight ? "#0A0A0C" : "#111113"} />
+              </linearGradient>
+            </defs>
+
+            {/* Machined knurled socket collar */}
+            <rect
+              x="16.5"
+              y="0"
+              width="11"
+              height="4"
+              rx="1.8"
+              fill={isLight ? "#6E6E73" : "#A1A1A6"}
+            />
+            <rect
+              x="13.5"
+              y="3.5"
+              width="17"
+              height="10.5"
+              rx="3"
+              fill="url(#sd-socket-metal)"
+              stroke={isLight ? "#1D1D1F" : "#F5F5F7"}
+              strokeOpacity={isLight ? "0.2" : "0.35"}
+              strokeWidth="0.9"
+            />
+            {/* Fine machined groove rings on socket */}
+            <line x1="14.5" y1="7" x2="29.5" y2="7" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="0.8" />
+            <line x1="14.5" y1="10.2" x2="29.5" y2="10.2" stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="0.8" />
+
+            {/* Glass envelope (teardrop Edison profile) */}
+            <path
+              d="M15 14H29C29 19 35.5 24 35.5 34.5C35.5 43.2 29.8 50 22 50C14.2 50 8.5 43.2 8.5 34.5C8.5 24 15 19 15 14Z"
+              fill={isLight ? "url(#sd-bulb-glass-on)" : "url(#sd-bulb-glass-off)"}
+              stroke={isLight ? "#C48F2E" : "#FFFFFF"}
+              strokeOpacity={isLight ? "0.52" : "0.58"}
+              strokeWidth="1.25"
+              className="transition-[stroke,stroke-opacity] duration-300"
+            />
+
+            {/* Filament lead stems */}
+            <path
+              d="M19 14V31.5M25 14V31.5"
+              stroke={isLight ? "#8A6118" : "#8E8E93"}
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+
+            {/* Iconic coiled glowing Edison filament */}
+            <path
+              d="M19 31.5C19 29 20.5 28 21 30C21.5 32 22.5 32 23 30C23.5 28 25 29 25 31.5"
+              stroke={isLight ? "#FF9F1C" : "#FFFFFF"}
+              strokeWidth={isLight ? "1.9" : "1.45"}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-[stroke,stroke-width] duration-300"
+            />
+            {isLight && (
+              <circle cx="22" cy="30.5" r="4.8" fill="#FFFDF2" fillOpacity="0.55" />
+            )}
+
+            {/* Curved architectural specular glass reflection */}
+            <path
+              d="M13 33.5C13 28.5 15.2 24.5 17 22"
+              stroke="#FFFFFF"
+              strokeOpacity={isLight ? "0.8" : "0.38"}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="14.2"
+              cy="37.5"
+              r="1"
+              fill="#FFFFFF"
+              fillOpacity={isLight ? "0.7" : "0.3"}
+            />
+
+            {/* Subtle brass bottom tip loop anchoring the pull string */}
+            <circle
+              cx="22"
+              cy="50.5"
+              r="1.9"
+              fill={isLight ? "#1D1D1F" : "#FFFFFF"}
+              className="transition-colors duration-300"
+            />
+          </svg>
+
+          {/* Interactive Beaded Pull-Chain Button (click OR drag down!) */}
           <button
             type="button"
             data-cursor="pull"
@@ -219,57 +258,88 @@ export function PullLampToggle() {
             onKeyDown={handleKeyDown}
             aria-label={
               isDark
-                ? "Pull lamp string to switch to light theme"
-                : "Pull lamp string to switch to dark theme"
+                ? "Pull string to turn lights on (light theme)"
+                : "Pull string to turn lights off (dark theme)"
             }
-            className="focus-royal group pointer-events-auto relative -mt-1 flex w-12 cursor-grab flex-col items-center rounded-full pb-2 outline-none active:cursor-grabbing select-none touch-none"
+            className="focus-royal group pointer-events-auto relative -mt-1.5 flex w-12 cursor-grab flex-col items-center rounded-full pb-2 pt-0.5 outline-none active:cursor-grabbing select-none touch-none"
           >
-            {/* Stretchy vertical cord */}
+            {/* Dynamic beaded vertical pull-chain */}
             <span
-              className={`block w-[2px] rounded-full transition-[height,background-color] group-hover:bg-[#E8B54A] ${
-                isLight ? "bg-[#9A6816]" : "bg-[#F0CA6C]/90"
-              }`}
+              className="relative flex flex-col items-center justify-between"
               style={{
-                height: `${cordLen}px`,
-                transitionDuration: dragging ? "0ms" : "340ms",
-                transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                height: `${chainHeight}px`,
+                transitionProperty: "height",
+                transitionDuration: dragging ? "0ms" : "360ms",
+                transitionTimingFunction: "cubic-bezier(0.34, 1.48, 0.64, 1)",
               }}
-            />
-            {/* Tactile burnished gold pull bead knob */}
-            <span
-              className={`relative -mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border shadow-md transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
-                readyToSnap
-                  ? "scale-125 border-[#FFF3C4] bg-[#F5A623] shadow-[0_0_18px_rgba(245,166,35,0.75)]"
-                  : isLight
-                  ? "border-[#7A5412]/40 bg-gradient-to-br from-[#F2CA6B] to-[#A67018] shadow-[0_4px_12px_rgba(154,104,22,0.42)] group-hover:scale-115"
-                  : "border-[#FFF3C4]/80 bg-gradient-to-br from-[#F8DC91] to-[#C8912E] shadow-[0_0_14px_rgba(240,202,108,0.62)] group-hover:scale-115"
-              }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFFDF2]" />
+              {/* Fine cord spine */}
+              <span
+                className={`absolute inset-y-0 left-1/2 w-[1.2px] -translate-x-1/2 transition-colors duration-300 ${
+                  isLight ? "bg-[#1D1D1F]/55" : "bg-[#F5F5F7]/45"
+                }`}
+              />
+              {/* Individual machined beads */}
+              {Array.from({ length: beadCount }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`relative z-10 h-[3px] w-[3px] rounded-full transition-colors duration-300 ${
+                    readyToSnap
+                      ? "bg-[#FFFFFF]"
+                      : isLight
+                      ? "bg-[#1D1D1F]/85"
+                      : "bg-[#F5F5F7]/80"
+                  }`}
+                />
+              ))}
             </span>
 
-            {/* Absolutely positioned tooltip — NEVER widens or shifts the lamp */}
-            <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D49B35]/40 bg-[#242B27] px-2.5 py-0.5 text-xs font-semibold text-[#F8DC91] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+            {/* Sculptural weighted acorn pull-fob */}
+            <span
+              className={`relative mt-0.5 flex h-6 w-3.5 items-center justify-center rounded-full border transition-[background-color,border-color,transform,box-shadow] duration-150 ${
+                readyToSnap
+                  ? "scale-110 border-[#1D1D1F] bg-[#FFFFFF] shadow-[0_0_16px_rgba(255,255,255,0.75)]"
+                  : isLight
+                  ? "border-[#1D1D1F]/30 bg-[#1D1D1F] shadow-sm group-hover:bg-[#1D1D1F]"
+                  : "border-[#FFFFFF]/60 bg-[#FFFFFF]/90 shadow-[0_0_12px_rgba(255,255,255,0.38)] group-hover:bg-[#FFFFFF]"
+              }`}
+            >
+              <span
+                className={`h-2 w-[2px] rounded-full ${
+                  readyToSnap
+                    ? "bg-[#1D1D1F]"
+                    : isLight
+                    ? "bg-[#FFFFFF]"
+                    : "bg-[#000000]"
+                }`}
+              />
+            </span>
+
+            {/* Compact hover hint — zero shift on lamp */}
+            <span className="pointer-events-none absolute right-full top-6 mr-1 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-2.5 py-1 text-xs font-medium text-[var(--sd-text)] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
               {dragging
                 ? readyToSnap
                   ? "Release"
                   : "Pull down"
                 : isDark
-                ? "Pull · Light"
-                : "Pull · Dark"}
+                ? "Pull · Lights on"
+                : "Pull · Lights off"}
             </span>
           </button>
         </div>
       </div>
 
-      {/* Detached fixed confirmation toast — never pushes the lamp */}
+      {/* Subtle status pill toast below the bulb */}
       {toast && (
         <div
           role="status"
-          className="sd-modal-in pointer-events-none fixed right-5 top-[152px] z-[63] hidden whitespace-nowrap rounded-full border border-[#D49B35]/35 bg-[#242B27] px-3 py-1 text-xs font-semibold text-white shadow-lg lg:block xl:right-8"
+          className="sd-modal-in pointer-events-none fixed right-5 top-36 z-[63] hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-3 py-1 text-xs font-medium text-[var(--sd-text)] shadow-sm lg:flex lg:items-center lg:gap-1.5 xl:right-8"
         >
-          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#E8B54A]" />
-          {toast}
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]"
+            aria-hidden="true"
+          />
+          <span>{toast}</span>
         </div>
       )}
     </>

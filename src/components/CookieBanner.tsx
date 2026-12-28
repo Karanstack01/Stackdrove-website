@@ -50,10 +50,10 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie notice"
-      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-[0_20px_50px_-16px_rgba(36,43,39,0.28)] sm:bottom-5 sm:left-5 sm:right-auto dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.82)]"
+      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.28)] sm:bottom-5 sm:left-5 sm:right-auto dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.82)]"
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EBEBEF] text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#FFFFFF]">
           <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
         </span>
         <div className="flex-1 text-xs leading-relaxed">
@@ -63,7 +63,7 @@ export function CookieBanner() {
             ensure secure inquiry submissions. Read our{" "}
             <Link
               href="/privacy"
-              className="font-medium text-[#263F35] underline decoration-[#263F35]/40 underline-offset-2 transition-colors hover:text-[#242B27] dark:text-[#C9EF36] dark:decoration-[#C9EF36]/50"
+              className="font-medium text-[#1D1D1F] underline decoration-[#1D1D1F]/40 underline-offset-2 transition-colors hover:text-[#1D1D1F] dark:text-[#FFFFFF] dark:decoration-[#FFFFFF]/50"
             >
               Privacy Policy
             </Link>
@@ -73,14 +73,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
+              className="btn-sheen whitespace-nowrap rounded-full bg-brand px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-brand-hover dark:bg-[#FFFFFF] dark:text-[#000000] dark:hover:bg-[#E5E5EA]"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => handleChoice("essential")}
-              className="whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35] dark:hover:border-[#C9EF36]"
+              className="whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F] dark:hover:border-[#FFFFFF]"
             >
               Essential Only
             </button>

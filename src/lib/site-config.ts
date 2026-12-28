@@ -14,6 +14,8 @@ export const SITE_CONFIG = {
   location: "New Delhi, India",
   websiteUrl: resolvedSiteUrl || "http://localhost:3000",
   email: "stackdrove@gmail.com",
+  phone: "+91 8249140486",
+  phoneHref: "tel:+918249140486",
   tagline: "Build. Automate. Scale.",
   brandStatement: "Smarter Systems. Stronger Business.",
   category: "Business Systems Engineering & Operations Automation",
@@ -80,9 +82,9 @@ export const SYSTEM_STATUS_META = {
     description:
       "Core capability or automation genuinely engineered and demonstrated by StackDrove.",
     badgeClass:
-      "bg-[#242B27] text-[#C9EF36] border border-[#242B27]",
+      "bg-[#1D1D1F] text-[#FFFFFF] border border-[#1D1D1F]",
     lightBadgeClass:
-      "bg-[#263F35] text-[#C9EF36] border border-[#C9EF36]/35",
+      "bg-[#1D1D1F] text-[#FFFFFF] border border-[#FFFFFF]/35",
   },
   in_development: {
     label: "In Development",
@@ -90,9 +92,9 @@ export const SYSTEM_STATUS_META = {
     description:
       "Backed by system development experience; actively being refined and expanded.",
     badgeClass:
-      "bg-[#242B27]/10 text-[#242B27] border border-[#242B27]/25",
+      "bg-[#1D1D1F]/10 text-[#1D1D1F] border border-[#1D1D1F]/25",
     lightBadgeClass:
-      "bg-white/12 text-[#E9F0E9] border border-white/25",
+      "bg-white/12 text-[#EBEBEF] border border-white/25",
   },
   solution_concept: {
     label: "Solution Concept",
@@ -100,9 +102,9 @@ export const SYSTEM_STATUS_META = {
     description:
       "Solution architecture category that StackDrove can design and engineer custom to client requirements.",
     badgeClass:
-      "bg-[#E9F0E9] text-[#4E5A53] border border-[#242B27]/14",
+      "bg-[#EBEBEF] text-[#6E6E73] border border-[#1D1D1F]/14",
     lightBadgeClass:
-      "bg-transparent text-[#9AA69F] border border-white/20",
+      "bg-transparent text-[#8E8E93] border border-white/20",
   },
 } as const;
 

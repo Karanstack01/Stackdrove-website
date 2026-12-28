@@ -24,12 +24,12 @@ export default function IndustriesPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Business systems tailored to operational realities.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
             StackDrove focuses on growing businesses and SMEs where manual
             coordination, spreadsheets, and disconnected tools slow down daily
             execution.
           </p>
-          <div className="mt-5 inline-flex items-start gap-2.5 glass-dark rounded-xl px-4 py-2.5 text-xs leading-relaxed text-[#E9F0E9]/85 max-w-2xl">
+          <div className="mt-5 inline-flex items-start gap-2.5 glass-dark rounded-xl px-4 py-2.5 text-xs leading-relaxed text-[#EBEBEF]/85 max-w-2xl">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
             <span>
               The sectors below represent <strong>target industries</strong> where
@@ -55,28 +55,28 @@ export default function IndustriesPage() {
               >
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                   <div className="lg:col-span-5">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#242B27] text-[#FFFFFF]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#1D1D1F] text-[#FFFFFF]">
                       <IconResolver name={industry.iconKey} className="h-6 w-6" />
                     </span>
-                    <h2 className="font-heading mt-4 text-2xl font-semibold text-[#242B27]">
+                    <h2 className="font-heading mt-4 text-2xl font-semibold text-[#1D1D1F]">
                       {industry.name}
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4E5A53]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
                       {industry.summary}
                     </p>
                   </div>
 
                   <div className="lg:col-span-4">
-                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
                       Common Operational Friction
                     </h3>
                     <ul className="mt-3.5 space-y-2.5">
                       {industry.challenges.map((c) => (
                         <li
                           key={c}
-                          className="flex items-start gap-2.5 text-sm text-[#242B27]"
+                          className="flex items-start gap-2.5 text-sm text-[#1D1D1F]"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#263F35]" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D1D1F]" />
                           <span>{c}</span>
                         </li>
                       ))}
@@ -84,7 +84,7 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="lg:col-span-3">
-                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35]">
+                    <h3 className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
                       Relevant Systems
                     </h3>
                     <div className="mt-3.5 flex flex-col gap-2">
@@ -93,7 +93,7 @@ export default function IndustriesPage() {
                           <Link
                             key={sys.slug}
                             href={`/systems/${sys.slug}`}
-                            className="inline-flex items-center justify-between rounded-md border border-[#242B27]/12 bg-[#F5F4EC] px-3 py-2 text-xs font-semibold text-[#242B27] transition-colors hover:border-[#263F35] hover:bg-[#242B27] hover:text-white"
+                            className="inline-flex items-center justify-between rounded-md border border-[#1D1D1F]/12 bg-[#F5F5F7] px-3 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors hover:border-[#1D1D1F] hover:bg-[#1D1D1F] hover:text-white"
                           >
                             <span className="truncate">{sys.shortName}</span>
                             <ArrowRight className="h-3.5 w-3.5 shrink-0" />

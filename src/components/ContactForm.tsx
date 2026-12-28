@@ -146,7 +146,7 @@ export function ContactForm() {
     `min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/70 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
       fieldErrors[name]
         ? "sd-field-shake border-red-500 bg-[var(--sd-input-bg)] focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
-        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/15 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/20"
+        : "border-[var(--sd-border-strong)] bg-[var(--sd-input-bg)] focus:border-brand focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-brand/15"
     }`;
 
   return (
@@ -369,7 +369,7 @@ export function ContactForm() {
             type="checkbox"
             checked={form.consent}
             onChange={(e) => update("consent", e.target.checked)}
-            className="h-4 w-4 shrink-0 rounded border-[var(--sd-border-strong)] accent-[var(--sd-accent)]"
+            className="h-4 w-4 shrink-0 rounded border-line-strong accent-[#EA580C]"
           />
           <span>
             I agree to let StackDrove use the information submitted here solely
@@ -392,7 +392,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1C3028] disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-brand-ink shadow-sm transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>

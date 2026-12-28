@@ -49,13 +49,13 @@ const OUTPUT_CARDS = [
 export function FooterPipelineShowcase() {
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] py-4 shadow-[0_4px_16px_-10px_rgba(36,43,39,0.1)] dark:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.72)]"
+      className="group relative overflow-hidden rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] py-4 shadow-[0_4px_16px_-10px_rgba(0,0,0,0.1)] dark:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.72)]"
       aria-label="How StackDrove transforms manual inputs into structured systems"
     >
       {/* Compact single-line header */}
       <div className="relative z-20 mx-auto mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 text-center">
-        <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36] sd-pulse" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F] dark:text-[#FFFFFF]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] sd-pulse" aria-hidden="true" />
           <span>Operations Engine</span>
         </span>
         <span className="text-[var(--sd-border-strong)]" aria-hidden="true">·</span>
@@ -83,7 +83,7 @@ export function FooterPipelineShowcase() {
             <path d="M142 0 V132" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.4" />
             <path
               d="M120 0 V132"
-              stroke="#C9EF36"
+              stroke="#FFFFFF"
               strokeWidth="1.8"
               strokeDasharray="14 118"
               className="sd-trace-pulse"
@@ -94,7 +94,7 @@ export function FooterPipelineShowcase() {
         {/* Horizontal Ribbed Conveyor Track */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-[72px] -translate-y-1/2 border-y border-[var(--sd-border)] bg-[var(--sd-surface)]/65 dark:bg-[#171C19]/85"
+          className="pointer-events-none absolute inset-x-0 top-1/2 h-[72px] -translate-y-1/2 border-y border-[var(--sd-border)] bg-[var(--sd-surface)]/65 dark:bg-[#0A0A0C]/85"
         >
           <div className="sd-belt-scroll h-full w-[200%] opacity-50 dark:opacity-35" />
         </div>
@@ -113,7 +113,7 @@ export function FooterPipelineShowcase() {
                 className="sd-doc-in absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
               >
                 <div
-                  className={`${doc.tilt} flex h-16 w-[92px] flex-col justify-between rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)]/95 p-2 shadow-[0_8px_18px_-10px_rgba(36,43,39,0.2)] sm:h-[74px] sm:w-[116px] sm:p-2.5 dark:bg-[#1D2420]/95`}
+                  className={`${doc.tilt} flex h-16 w-[92px] flex-col justify-between rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)]/95 p-2 shadow-[0_8px_18px_-10px_rgba(0,0,0,0.2)] sm:h-[74px] sm:w-[116px] sm:p-2.5 dark:bg-[#111113]/95`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--sd-surface-inset)] text-[var(--sd-muted)]">
@@ -141,18 +141,18 @@ export function FooterPipelineShowcase() {
               style={{ animationDelay: card.delay }}
               className="sd-card-out absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
             >
-              <div className="flex h-[62px] w-[124px] flex-col justify-between rounded-xl border border-[#263F35]/22 bg-[var(--sd-surface)]/96 px-2.5 py-2 shadow-sm sm:h-[68px] sm:w-[158px] sm:px-3 sm:py-2.5 dark:border-[#C9EF36]/30 dark:bg-[#1D2420]/96">
+              <div className="flex h-[62px] w-[124px] flex-col justify-between rounded-xl border border-[#1D1D1F]/22 bg-[var(--sd-surface)]/96 px-2.5 py-2 shadow-sm sm:h-[68px] sm:w-[158px] sm:px-3 sm:py-2.5 dark:border-[#FFFFFF]/30 dark:bg-[#111113]/96">
                 <div className="flex items-center justify-between gap-1.5">
                   <span className="truncate font-heading text-xs font-semibold text-[var(--sd-text)]">
                     {card.title}
                   </span>
                   <CheckCircle2
-                    className="h-3.5 w-3.5 shrink-0 text-[#263F35] dark:text-[#C9EF36]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#1D1D1F] dark:text-[#FFFFFF]"
                     aria-hidden="true"
                   />
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#263F35] dark:text-[#C9EF36]">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9EF36]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#FFFFFF]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]" />
                   <span className="truncate">{card.status}</span>
                 </span>
               </div>
@@ -161,11 +161,11 @@ export function FooterPipelineShowcase() {
         </div>
 
         {/* COMPACT CENTER PROCESSOR CHIP: Stackdrove SD Symbol */}
-        <div className="relative z-20 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-10px_rgba(36,43,39,0.24)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[94px] sm:w-[94px] dark:bg-[#1D2420] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,239,54,0.22)]">
-          <span className="absolute left-2 top-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
-          <span className="absolute right-2 top-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
-          <span className="absolute bottom-2 left-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
-          <span className="absolute bottom-2 right-2 h-1 w-1 rounded-full bg-[#263F35]/30 dark:bg-[#C9EF36]/50" />
+        <div className="relative z-20 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-10px_rgba(0,0,0,0.24)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[94px] sm:w-[94px] dark:bg-[#111113] dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.22)]">
+          <span className="absolute left-2 top-2 h-1 w-1 rounded-full bg-[#1D1D1F]/30 dark:bg-[#FFFFFF]/50" />
+          <span className="absolute right-2 top-2 h-1 w-1 rounded-full bg-[#1D1D1F]/30 dark:bg-[#FFFFFF]/50" />
+          <span className="absolute bottom-2 left-2 h-1 w-1 rounded-full bg-[#1D1D1F]/30 dark:bg-[#FFFFFF]/50" />
+          <span className="absolute bottom-2 right-2 h-1 w-1 rounded-full bg-[#1D1D1F]/30 dark:bg-[#FFFFFF]/50" />
 
           <Image
             src="/brand/sd-symbol-dark.png"

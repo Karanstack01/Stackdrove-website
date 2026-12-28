@@ -17,7 +17,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
-import { GeometryBackdrop } from "@/components/ui/GeometryBackdrop";
+import { SectionArtwork } from "@/components/ui/SectionArtwork";
 
 interface Chapter {
   id: string;
@@ -96,7 +96,7 @@ function ChapterVisual({ index }: { index: number }) {
       <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
-            <AlertTriangle className="h-3.5 w-3.5 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+            <AlertTriangle className="h-3.5 w-3.5 text-ink " aria-hidden="true" />
             Before StackDrove · Fragmented Tools
           </span>
           <span className="font-code text-xs text-[var(--sd-muted)]">
@@ -152,7 +152,7 @@ function ChapterVisual({ index }: { index: number }) {
       <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
-            <Compass className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
+            <Compass className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
             Process Architecture · One Clean Spine
           </span>
           <span className="font-code text-xs text-[var(--sd-muted)]">
@@ -166,7 +166,7 @@ function ChapterVisual({ index }: { index: number }) {
             aria-hidden="true"
             className="absolute left-[27px] top-6 bottom-6 w-[2px] overflow-hidden rounded-full bg-[var(--sd-border)]"
           >
-            <span className="sd-flow-vertical block h-1/2 w-full bg-gradient-to-b from-transparent via-[#C9EF36] to-transparent" />
+            <span className="sd-flow-vertical block h-1/2 w-full bg-gradient-to-b from-transparent via-inverse to-transparent" />
           </span>
 
           {stages.map((s, i) => {
@@ -189,7 +189,7 @@ function ChapterVisual({ index }: { index: number }) {
                   </p>
                   <p className="text-xs text-[var(--sd-muted)]">{s.desc}</p>
                 </div>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-ink " aria-hidden="true" />
               </div>
             );
           })}
@@ -215,11 +215,11 @@ function ChapterVisual({ index }: { index: number }) {
       <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
-            <Workflow className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
+            <Workflow className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
             Automation Engine · Deterministic Flow
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-text)]">
-            <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
+            <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-inverse" />
             Active Loop
           </span>
         </div>
@@ -247,7 +247,7 @@ function ChapterVisual({ index }: { index: number }) {
 
           {/* Animated horizontal data track */}
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-[var(--sd-surface-2)]">
-            <span className="sd-flow-horizontal absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#C9EF36] to-transparent" />
+            <span className="sd-flow-horizontal absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-inverse to-transparent" />
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 text-xs">
@@ -288,10 +288,10 @@ function ChapterVisual({ index }: { index: number }) {
     <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
       <div className="flex items-center justify-between text-xs">
         <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
-          <BarChart3 className="h-3.5 w-3.5 text-[#263F35]" aria-hidden="true" />
+          <BarChart3 className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
           After StackDrove · Connected Clarity
         </span>
-        <span className="rounded-full border border-[#263F35]/30 bg-[#E9F0E9] px-2.5 py-0.5 text-xs font-semibold text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/35 dark:text-[#D7F562]">
+        <span className="rounded-full border border-line-strong bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-ink ">
           Single Source
         </span>
       </div>
@@ -314,7 +314,7 @@ function ChapterVisual({ index }: { index: number }) {
                       animationDelay: `${i * 60}ms`,
                     }}
                     className={`sd-bar-grow w-full rounded-[4px] ${
-                      b.accent ? "bg-[#263F35]" : "bg-[#4E5A53]/65 dark:bg-[#9AA69F]/55"
+                      b.accent ? "bg-inverse" : "bg-muted "
                     }`}
                   />
                 </div>
@@ -329,7 +329,7 @@ function ChapterVisual({ index }: { index: number }) {
         <div className="flex flex-wrap gap-2.5">
           <DiscoveryCallTrigger
             sourceLabel="Story Chapter 04 — Discuss Your System"
-            className="btn-sheen shadow-royal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1C3028]"
+            className="btn-sheen shadow-royal inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
           >
             <span>Discuss Your System</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -337,7 +337,7 @@ function ChapterVisual({ index }: { index: number }) {
           <Link
             href="/systems"
             prefetch={true}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-5 py-2.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#263F35]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-5 py-2.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-ink"
           >
             <span>Browse 12 Systems</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -409,13 +409,13 @@ export function StoryJourney() {
     <section
       ref={sectionRef}
       id="story"
-      className="relative overflow-x-clip border-b border-[var(--sd-border)] bg-[var(--sd-bg)] py-20 sm:py-24"
+      className="relative overflow-x-clip border-b border-line bg-canvas/45 py-20 sm:py-24"
     >
-      <GeometryBackdrop variant="story" className="absolute inset-0 overflow-hidden" />
+      <SectionArtwork variant="systems" opacity="subtle" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Section Intro */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
+          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-ink ">
             The StackDrove Story
           </p>
           <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
@@ -438,13 +438,13 @@ export function StoryJourney() {
                 onClick={() => jumpToChapter(idx)}
                 className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ${
                   active
-                    ? "border-[#263F35]/65 bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-sm"
+                    ? "border-line-strong bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-sm"
                     : "border-[var(--sd-border)] bg-transparent text-[var(--sd-muted)] hover:border-[var(--sd-border-strong)] hover:text-[var(--sd-text)]"
                 }`}
               >
                 <span
                   className={`font-code text-xs font-semibold ${
-                    active ? "text-[#263F35]" : "text-[var(--sd-muted)]"
+                    active ? "text-ink" : "text-[var(--sd-muted)]"
                   }`}
                 >
                   {ch.number}
@@ -467,7 +467,7 @@ export function StoryJourney() {
               <div
                 ref={progressRef}
                 style={{ transform: "scaleY(0)" }}
-                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#263F35] via-[#263F35] to-[#4E5A53] will-change-transform"
+                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-ink via-ink to-muted will-change-transform"
               />
             </div>
 
@@ -493,12 +493,12 @@ export function StoryJourney() {
                       aria-label={`Jump to ${ch.eyebrow}`}
                       className={`focus-royal absolute -left-[25px] top-1.5 h-3.5 w-3.5 rounded-full border-2 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                         active
-                          ? "scale-125 border-[#263F35] bg-[#263F35] shadow-sm"
+                          ? "scale-125 border-ink bg-inverse shadow-sm"
                           : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)]"
                       }`}
                     />
 
-                    <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#263F35] dark:text-[#C9EF36]">
+                    <p className="font-code text-xs font-semibold tracking-[0.01em] text-ink ">
                       {ch.eyebrow}
                     </p>
                     <h3 className="font-heading mt-2 text-xl font-semibold leading-snug text-[var(--sd-text)] sm:text-2xl">
@@ -516,7 +516,7 @@ export function StoryJourney() {
                         >
                           <CheckCircle2
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                              active ? "text-[#263F35]" : "text-[var(--sd-muted)]"
+                              active ? "text-ink" : "text-[var(--sd-muted)]"
                             }`}
                             aria-hidden="true"
                           />
@@ -528,7 +528,7 @@ export function StoryJourney() {
                     <Link
                       href={ch.linkHref}
                       prefetch={true}
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-[#263F35]"
+                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:text-ink"
                     >
                       <span>{ch.linkLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -546,12 +546,12 @@ export function StoryJourney() {
 
           {/* RIGHT: Sticky Morphing Visual Stage (Desktop lg+) */}
           <div className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
-            <div className="overflow-hidden rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_24px_60px_-28px_rgba(36,43,39,0.18)]">
+            <div className="overflow-hidden rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-sm">
               <div className="flex items-center justify-between border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-5 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-muted)]/50" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#263F35]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-inverse" />
                   <span className="ml-2 font-heading text-xs font-semibold text-[var(--sd-text)]">
                     Chapter {CHAPTERS[activeIndex]?.number} ·{" "}
                     {CHAPTERS[activeIndex]?.eyebrow.split("·")[1]?.trim()}
@@ -566,7 +566,7 @@ export function StoryJourney() {
                       aria-label={`Show chapter ${c.number}`}
                       className={`h-1.5 rounded-full transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
                         activeIndex === idx
-                          ? "w-6 bg-[#263F35]"
+                          ? "w-6 bg-inverse"
                           : "w-1.5 bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"
                       }`}
                     />

@@ -17,7 +17,6 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import { IconResolver } from "@/components/IconResolver";
 import { ThemeToggle } from "@/components/ThemeProvider";
-import { PullLampToggle } from "@/components/ui/PullLampToggle";
 import { QuickCommandButton } from "@/components/ui/QuickCommand";
 import { SOLUTION_PILLARS } from "@/data/solution-pillars";
 import {
@@ -114,7 +113,7 @@ export function Header() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-2.5 sm:px-5 sm:pt-3.5 lg:pr-24 xl:pr-28">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-2.5 sm:px-5 sm:pt-3.5">
         <div ref={headerRef} className="relative mx-auto max-w-[1216px]">
           {/* Balanced 3-zone floating frosted pill — responsive from 320px to 4K */}
           <div
@@ -138,18 +137,18 @@ export function Header() {
             >
               <BrandLogo
                 variant="dark"
-                className={`sd-logo-for-light transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
+                className={`sd-logo-for-light transition-[height] duration-300 ${
                   scrolled
                     ? "h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-7 sm:h-8 lg:h-7 xl:h-9"
+                    : "h-7 sm:h-8 lg:h-8 xl:h-9"
                 }`}
               />
               <BrandLogo
                 variant="light"
-                className={`sd-logo-for-dark transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
+                className={`sd-logo-for-dark transition-[height] duration-300 ${
                   scrolled
                     ? "h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-7 sm:h-8 lg:h-7 xl:h-9"
+                    : "h-7 sm:h-8 lg:h-8 xl:h-9"
                 }`}
               />
             </Link>
@@ -174,7 +173,7 @@ export function Header() {
                 }}
                 className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/85 shadow-xs transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
-                <span className="absolute -bottom-[1px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-[#263F35] dark:bg-[#C9EF36]" />
+                <span className="absolute -bottom-[1px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-brand" />
               </span>
 
               {PRIMARY_NAV_ITEMS.map((item) => {
@@ -203,7 +202,7 @@ export function Header() {
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            solutionsOpen ? "rotate-180 text-[#263F35] dark:text-[#C9EF36]" : "opacity-65"
+                            solutionsOpen ? "rotate-180 text-[#1D1D1F] dark:text-[#FFFFFF]" : "opacity-65"
                           }`}
                           aria-hidden="true"
                         />
@@ -238,18 +237,19 @@ export function Header() {
               })}
             </nav>
 
-            {/* RIGHT ZONE: Search Icon + Subtle Divider + Aligned Primary CTA */}
+            {/* RIGHT ZONE: Search Icon + Bulb Theme Toggle + Divider + Primary CTA */}
             <div className="hidden items-center justify-self-end gap-2 lg:flex">
               <QuickCommandButton />
+              <ThemeToggle iconOnly />
               <span
                 aria-hidden="true"
                 className="hidden h-4 w-[1px] bg-[var(--sd-border-strong)] xl:block"
               />
               <DiscoveryCallTrigger
                 sourceLabel="Header — Discuss Your System"
-                className="btn-sheen focus-royal inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#263F35] px-3 text-xs font-semibold tracking-[0.01em] text-white shadow-sm transition-colors duration-200 hover:bg-[#1C3028] xl:px-4 xl:text-[13px]"
+                className="btn-sheen focus-royal inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3 text-xs font-semibold tracking-[0.01em] text-brand-ink shadow-sm transition-colors duration-200 hover:bg-brand-hover xl:px-4 xl:text-[13px]"
               >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/85" aria-hidden="true" />
                 <span>{SITE_CONFIG.primaryCtaLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </DiscoveryCallTrigger>
@@ -302,7 +302,7 @@ export function Header() {
                     onClick={() => setSolutionsOpen(false)}
                     className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 hover:border-[var(--sd-border)] hover:bg-[var(--sd-surface)]/80"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] transition-colors group-hover:border-[#263F35]/40 group-hover:bg-[#263F35] group-hover:text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-brand-ink">
                       <IconResolver name={pillar.iconKey} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -327,7 +327,7 @@ export function Header() {
                     href="/systems"
                     prefetch={true}
                     onClick={() => setSolutionsOpen(false)}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)] hover:text-[#263F35] dark:hover:text-[#C9EF36]"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)] hover:text-[#1D1D1F] dark:hover:text-[#FFFFFF]"
                   >
                     <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>12-System Portfolio</span>
@@ -346,7 +346,7 @@ export function Header() {
                   href="/solutions"
                   prefetch={true}
                   onClick={() => setSolutionsOpen(false)}
-                  className="inline-flex items-center gap-1 font-semibold text-[#263F35] hover:underline dark:text-[#C9EF36]"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D1D1F] hover:underline dark:text-[#FFFFFF]"
                 >
                   <span>All Solutions</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -375,7 +375,7 @@ export function Header() {
                     >
                       <span>{item.label}</span>
                       {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
                       )}
                     </Link>
                   );
@@ -385,23 +385,20 @@ export function Header() {
                 <DiscoveryCallTrigger
                   sourceLabel="Mobile Menu — Discuss Your System"
                   onBeforeOpen={() => setMobileOpen(false)}
-                  className="btn-sheen flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-4 py-3 text-xs font-semibold tracking-wide text-white"
+                  className="btn-sheen flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-3 text-xs font-semibold tracking-wide text-brand-ink hover:bg-brand-hover"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#C9EF36]" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/85" aria-hidden="true" />
                   <span>{SITE_CONFIG.primaryCtaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </DiscoveryCallTrigger>
                 <p className="mt-2.5 text-center text-xs text-[var(--sd-muted)]">
-                  {SITE_CONFIG.location} · {SITE_CONFIG.email}
+                  {SITE_CONFIG.location} · {SITE_CONFIG.phone}
                 </p>
               </div>
             </div>
           )}
         </div>
       </header>
-
-      {/* Hanging Pull-Cord Lamp Theme Switcher (Desktop lg+) */}
-      <PullLampToggle />
     </>
   );
 }

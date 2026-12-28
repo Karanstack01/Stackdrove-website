@@ -112,21 +112,21 @@ export function StickyScrollShowcase() {
   return (
     <section className="ambient-dark relative border-y border-white/10 py-24 text-white sm:py-32">
       <div
-        className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#263F35]/[0.22] blur-[120px]"
+        className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#1D1D1F]/[0.22] blur-[120px]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#9AA69F]">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#8E8E93]">
               Our Approach · Interactive Walkthrough
             </p>
             <h2 className="font-heading text-metallic-light mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
               We understand the business before engineering the solution.
             </h2>
           </div>
-          <p className="glass-pill-dark hanging-quote max-w-md rounded-2xl px-6 py-3.5 text-sm font-medium leading-relaxed text-[#D7F562]">
+          <p className="glass-pill-dark hanging-quote max-w-md rounded-2xl px-6 py-3.5 text-sm font-medium leading-relaxed text-[#E5E5EA]">
             &ldquo;{SITE_CONFIG.coreDifferentiator}&rdquo;
           </p>
         </div>
@@ -148,13 +148,13 @@ export function StickyScrollShowcase() {
                   className={`group flex w-full flex-col rounded-2xl border p-5 text-left transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-500 ${
                     active
                       ? "glass-panel-dark border-white/30 text-white scale-[1.015]"
-                      : "border-white/8 bg-white/[0.02] text-[#9AA69F] hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
+                      : "border-white/8 bg-white/[0.02] text-[#8E8E93] hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
                       className={`font-heading text-xs font-semibold tracking-[0.01em] transition-colors ${
-                        active ? "text-white" : "text-[#263F35]"
+                        active ? "text-white" : "text-[#1D1D1F]"
                       }`}
                     >
                       STEP {item.step}
@@ -182,11 +182,11 @@ export function StickyScrollShowcase() {
               {/* Top stage status bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#242B27]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#1D1D1F]">
                     <CurrentIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#9AA69F]">
+                    <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#8E8E93]">
                       {current.label}
                     </p>
                     <p className="font-heading text-sm font-semibold text-white">
@@ -210,7 +210,7 @@ export function StickyScrollShowcase() {
                   {current.items.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-[#D7F562] backdrop-blur-md"
+                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-[#E5E5EA] backdrop-blur-md"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-white" />
                       <span>{point}</span>
@@ -223,12 +223,12 @@ export function StickyScrollShowcase() {
               <div className="border-t border-white/10 pt-6">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#263F35] via-[#263F35] to-[#263F35] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#1D1D1F] via-[#1D1D1F] to-[#1D1D1F] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{ width: `${current.progress}%` }}
                   />
                 </div>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#9AA69F]">
+                  <span className="text-xs text-[#8E8E93]">
                     Scroll or select a step to preview the lifecycle
                   </span>
                   <Link

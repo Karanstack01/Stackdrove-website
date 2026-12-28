@@ -48,7 +48,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className={`group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_14px_34px_-12px_rgba(36,43,39,0.28)] backdrop-blur-xl transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 hover:border-[#263F35] hover:bg-[#263F35] hover:text-[#C9EF36] ${
+      className={`group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-line-strong bg-surface text-ink shadow-sm backdrop-blur-xl transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 hover:border-brand hover:bg-brand hover:text-brand-ink ${
         visible
           ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-4 scale-90 opacity-0"
@@ -73,12 +73,12 @@ export function BackToTop() {
           cy="27"
           r={RADIUS}
           fill="none"
-          stroke="#263F35"
+          stroke="var(--sd-accent)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
           strokeDashoffset={dashOffset}
-          className="transition-[stroke-dashoffset] duration-150 ease-out group-hover:stroke-[#C9EF36]"
+          className="transition-[stroke-dashoffset] duration-150 ease-out group-hover:stroke-white"
         />
       </svg>
 

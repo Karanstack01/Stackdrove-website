@@ -13,16 +13,16 @@ export function StatusBadge({
   const meta = SYSTEM_STATUS_META[status];
   const colorClass =
     status === "implemented"
-      ? "border-[#263F35]/30 bg-[#E9F0E9] text-[#263F35] dark:border-[#C9EF36]/40 dark:bg-[#263F35]/45 dark:text-[#D7F562]"
+      ? "border-[#1D1D1F]/30 bg-[#EBEBEF] text-[#1D1D1F] dark:border-[#FFFFFF]/40 dark:bg-[#1D1D1F]/45 dark:text-[#E5E5EA]"
       : status === "in_development"
-      ? "border-[#263F35]/35 bg-white text-[#242B27] dark:border-[#C9EF36]/50 dark:bg-[#242B27] dark:text-[#F5F4EC]"
+      ? "border-[#1D1D1F]/35 bg-white text-[#1D1D1F] dark:border-[#FFFFFF]/50 dark:bg-[#1D1D1F] dark:text-[#F5F5F7]"
       : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-muted)]";
 
   const dotColor =
     status === "implemented"
-      ? "bg-[#263F35] dark:bg-[#C9EF36]"
+      ? "bg-[#1D1D1F] dark:bg-[#FFFFFF]"
       : status === "in_development"
-      ? "bg-[#C9EF36] sd-pulse"
+      ? "bg-[#FFFFFF] sd-pulse"
       : "bg-[var(--sd-muted)]";
 
   return (

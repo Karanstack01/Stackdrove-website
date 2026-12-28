@@ -183,7 +183,7 @@ export function DiscoveryCallProvider({
     `min-h-[42px] w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
       fieldErrors[name]
         ? "sd-field-shake border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
-        : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#263F35] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#263F35]/12 dark:focus:border-[#C9EF36] dark:focus:ring-[#C9EF36]/18"
+        : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#1D1D1F] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#1D1D1F]/12 dark:focus:border-[#FFFFFF] dark:focus:ring-[#FFFFFF]/18"
     }`;
 
   const completedSteps = [
@@ -218,16 +218,16 @@ export function DiscoveryCallProvider({
           {/* Backdrop */}
           <div
             onClick={closeDiscoveryModal}
-            className="absolute inset-0 bg-[#141916]/60 backdrop-blur-[6px]"
+            className="absolute inset-0 bg-[#000000]/60 backdrop-blur-[6px]"
             aria-hidden="true"
           />
 
           {/* Minimal 2-column booking dialog */}
-          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[824px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(36,43,39,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
+          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[824px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
             {/* Hairline top completion bar (zero text clutter) */}
             <div className="h-1 w-full bg-[var(--sd-surface-2)]">
               <div
-                className="h-full bg-gradient-to-r from-[#263F35] to-[#C9EF36] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-out"
+                className="h-full bg-gradient-to-r from-[#121110] via-[#EA580C] to-[#FB923C] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-out"
                 style={{ width: `${Math.max(10, progressPct)}%` }}
               />
             </div>
@@ -244,7 +244,7 @@ export function DiscoveryCallProvider({
 
             {success ? (
               <div className="px-8 py-14 text-center">
-                <div className="sd-pop-confirm mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F0E9] text-[#263F35] dark:bg-[#263F35] dark:text-[#C9EF36]">
+                <div className="sd-pop-confirm mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand-text">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h2 className="font-heading mt-5 text-2xl font-semibold text-[var(--sd-text)]">
@@ -255,7 +255,7 @@ export function DiscoveryCallProvider({
                 </p>
                 <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-medium text-[var(--sd-text)]">
                   <span className="text-[var(--sd-muted)]">Ref:</span>
-                  <span className="font-code font-semibold text-[#263F35] dark:text-[#C9EF36]">
+                  <span className="font-code font-semibold text-brand-text">
                     {success.referenceId}
                   </span>
                 </div>
@@ -263,7 +263,7 @@ export function DiscoveryCallProvider({
                   <button
                     type="button"
                     onClick={closeDiscoveryModal}
-                    className="btn-sheen whitespace-nowrap rounded-full bg-[#263F35] px-7 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1C3028] dark:bg-[#C9EF36] dark:text-[#141916]"
+                    className="btn-sheen whitespace-nowrap rounded-full bg-brand px-7 py-2.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
                   >
                     Done
                   </button>
@@ -289,7 +289,7 @@ export function DiscoveryCallProvider({
                 </div>
 
                 {/* LEFT RAIL: Minimal Date & Time Selector */}
-                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 p-5 lg:col-span-5 lg:border-b-0 lg:border-r dark:bg-[#171C19]">
+                <div className="border-b border-[var(--sd-border)] bg-[var(--sd-surface-2)]/55 p-5 lg:col-span-5 lg:border-b-0 lg:border-r dark:bg-[#0A0A0C]">
                   <div>
                     <h2
                       id="discovery-modal-title"
@@ -330,8 +330,8 @@ export function DiscoveryCallProvider({
                             onClick={() => update("preferredTimeSlot", slot)}
                             className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                               active
-                                ? "bg-[#263F35] text-white shadow-sm dark:bg-[#C9EF36] dark:text-[#141916]"
-                                : "bg-[var(--sd-surface)] text-[var(--sd-text)] hover:bg-[#E9F0E9] dark:hover:bg-[#242B27]"
+                                ? "bg-brand text-brand-ink shadow-sm"
+                                : "bg-[var(--sd-surface)] text-[var(--sd-text)] hover:bg-[#EBEBEF] dark:hover:bg-[#1D1D1F]"
                             }`}
                           >
                             {slot}
@@ -521,14 +521,14 @@ export function DiscoveryCallProvider({
                           type="checkbox"
                           checked={form.consent}
                           onChange={(e) => update("consent", e.target.checked)}
-                          className="h-4 w-4 shrink-0 rounded border-[var(--sd-border-strong)] accent-[#263F35] dark:accent-[#C9EF36]"
+                          className="h-4 w-4 shrink-0 rounded border-[var(--sd-border-strong)] accent-[#1D1D1F] dark:accent-[#FFFFFF]"
                         />
                         <span>
                           I agree to be contacted per the{" "}
                           <Link
                             href="/privacy"
                             onClick={closeDiscoveryModal}
-                            className="font-medium text-[#263F35] underline underline-offset-2 dark:text-[#C9EF36]"
+                            className="font-medium text-[#1D1D1F] underline underline-offset-2 dark:text-[#FFFFFF]"
                           >
                             Privacy Policy
                           </Link>
@@ -548,7 +548,7 @@ export function DiscoveryCallProvider({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263F35] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1C3028] disabled:opacity-70 dark:bg-[#C9EF36] dark:text-[#141916] dark:hover:bg-[#D7F562]"
+                      className="btn-sheen inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-brand-ink shadow-sm transition-colors hover:bg-brand-hover disabled:opacity-70"
                     >
                       {submitting ? (
                         <>
@@ -563,7 +563,7 @@ export function DiscoveryCallProvider({
                       )}
                     </button>
                     <p className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-[var(--sd-muted)]">
-                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#263F35] dark:text-[#C9EF36]" aria-hidden="true" />
+                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#1D1D1F] dark:text-[#FFFFFF]" aria-hidden="true" />
                       <span>Reply in 1 business day</span>
                     </p>
                   </div>

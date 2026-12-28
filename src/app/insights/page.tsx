@@ -22,7 +22,7 @@ export default function InsightsPage() {
           <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
             Practical notes on building stronger business systems.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E9F0E9]/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
             Clear, no-hype operational thinking on process optimization,
             automation sequencing, data hygiene, and management reporting.
           </p>
@@ -35,27 +35,27 @@ export default function InsightsPage() {
             <Link
               key={article.slug}
               href={`/insights/${article.slug}`}
-              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-[background-color,border-color,color,opacity,transform,box-shadow] hover:border-[#263F35]/45 hover:shadow-md"
+              className="group flex flex-col justify-between glass-light rounded-2xl p-7 shadow-xs transition-[background-color,border-color,color,opacity,transform,box-shadow] hover:border-[#1D1D1F]/45 hover:shadow-md"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F0E9] px-3 py-1 text-xs font-semibold text-[#242B27]">
-                    <BookOpen className="h-3.5 w-3.5 text-[#263F35]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBEBEF] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
+                    <BookOpen className="h-3.5 w-3.5 text-[#1D1D1F]" />
                     {article.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#263F35]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#1D1D1F]">
                     <Clock className="h-3.5 w-3.5" />
                     {article.readTime}
                   </span>
                 </div>
-                <h2 className="font-heading mt-4 text-xl font-semibold leading-snug text-[#242B27] group-hover:text-[#263F35]">
+                <h2 className="font-heading mt-4 text-xl font-semibold leading-snug text-[#1D1D1F] group-hover:text-[#1D1D1F]">
                   {article.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#4E5A53]">
+                <p className="mt-3 text-sm leading-relaxed text-[#6E6E73]">
                   {article.summary}
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-1.5 border-t border-[#242B27]/10 pt-4 text-xs font-semibold tracking-wider text-[#263F35] group-hover:text-[#242B27]">
+              <div className="mt-6 flex items-center gap-1.5 border-t border-[#1D1D1F]/10 pt-4 text-xs font-semibold tracking-wider text-[#1D1D1F] group-hover:text-[#1D1D1F]">
                 <span>Read Article</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
