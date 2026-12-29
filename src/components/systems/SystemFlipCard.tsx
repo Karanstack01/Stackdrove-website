@@ -21,7 +21,7 @@ export function SystemFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="sd-card-lift flip-perspective relative h-[416px] w-full sm:h-[408px]">
+    <div className="sd-card-lift flip-perspective relative h-[440px] w-full min-[420px]:h-[416px] sm:h-[408px]">
       {/* SINGLE FIXED ORANGE FLIP BUTTON — exact same spot on front & back */}
       <button
         type="button"
@@ -47,7 +47,7 @@ export function SystemFlipCard({
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
         {/* FRONT FACE — Default glowing border + crisp theme contrast */}
         <article
-          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-[var(--sd-surface)] p-4 sm:p-5"
+          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col overflow-hidden rounded-xl bg-[var(--sd-surface)] p-4 sm:p-5"
           aria-hidden={flipped}
         >
           <div className="flex shrink-0 items-center gap-2.5 pr-10">
@@ -126,7 +126,7 @@ export function SystemFlipCard({
 
         {/* BACK FACE — Concise, readable snapshot with glowing border & clear CTA */}
         <article
-          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] sm:p-5"
+          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col overflow-hidden rounded-xl bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] sm:p-5"
           aria-hidden={!flipped}
         >
           <div className="shrink-0 pb-2.5 pr-10">

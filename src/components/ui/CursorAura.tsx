@@ -59,7 +59,7 @@ export function CursorAura() {
       }
 
       const target = e.target as HTMLElement | null;
-      const card = target?.closest(".spotlight-surface, .sd-card-glow") as HTMLElement | null;
+      const card = target?.closest(".spotlight-surface, .sd-card-glow, .sd-glow-edge") as HTMLElement | null;
       if (card) {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);

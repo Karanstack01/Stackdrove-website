@@ -100,7 +100,7 @@ function runWithEclipseTransition(next: Theme, commit: () => void, origin?: Them
           ],
         },
         {
-          duration: 340,
+          duration: 240,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           pseudoElement: "::view-transition-new(root)",
         }
@@ -179,7 +179,7 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
         type="button"
         onClick={handleClick}
         aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-        className="focus-royal inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand-soft hover:text-brand-text"
+        className="focus-royal relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-ink transition-colors duration-150 hover:border-brand hover:bg-brand-soft hover:text-brand-text before:absolute before:-inset-1 before:content-['']"
       >
         {isDark ? (
           <LightbulbOff

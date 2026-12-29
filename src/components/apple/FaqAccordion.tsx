@@ -31,43 +31,37 @@ export function FaqAccordion() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section className="relative overflow-hidden border-b border-[var(--sd-border)] bg-canvas/50 py-20 sm:py-24">
+    <section className="relative overflow-hidden border-b border-[var(--sd-border)] bg-canvas/50 py-16 sm:py-22">
       <SectionArtwork variant="clarity" opacity="subtle" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 className="font-heading text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <h2 className="font-heading text-[clamp(2.2rem,4vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
             Questions, answered
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-muted">
+          <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-muted">
             Clear answers about how we scope, integrate, and engineer business
             systems.
           </p>
         </div>
 
-        <div className="space-y-2.5 lg:col-span-8">
+        {/* Open hairline accordion — fewer boxes, sharper rhythm */}
+        <div className="divide-y divide-[var(--sd-border)] border-y border-[var(--sd-border)] lg:col-span-8">
           {FAQS.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={item.q}
-                className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
-                  isOpen
-                    ? "border-[var(--sd-border-strong)] bg-[var(--sd-surface)]"
-                    : "border-[var(--sd-border)] bg-[var(--sd-surface-2)]/65 hover:border-[var(--sd-border-strong)]"
-                }`}
-              >
+              <div key={item.q}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="focus-royal flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="focus-royal flex min-h-[64px] w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="font-heading text-sm font-semibold text-[var(--sd-text)] sm:text-[15px]">
+                  <span className="font-heading text-base font-medium text-[var(--sd-text)] sm:text-lg">
                     {item.q}
                   </span>
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--sd-border-strong)] bg-[var(--sd-bg)] text-[var(--sd-text)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isOpen ? "rotate-45" : "rotate-0"
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--sd-text)] transition-[transform,color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isOpen ? "rotate-45 bg-brand-soft text-brand-text" : "rotate-0 hover:bg-surface-2"
                     }`}
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
@@ -76,14 +70,14 @@ export function FaqAccordion() {
 
                 {/* Silky CSS grid-template-rows expand/collapse */}
                 <div
-                  className="grid transition-[grid-template-rows,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="grid transition-[grid-template-rows,opacity] duration-190 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     gridTemplateRows: isOpen ? "1fr" : "0fr",
                     opacity: isOpen ? 1 : 0,
                   }}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-[var(--sd-muted)]">
+                    <p className="max-w-[66ch] pb-6 text-sm leading-relaxed text-[var(--sd-muted)] sm:text-[15px]">
                       {item.a}
                     </p>
                   </div>

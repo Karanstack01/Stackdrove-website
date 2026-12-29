@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { FounderInteractiveStage } from "@/components/about/FounderInteractiveStage";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
@@ -67,6 +68,16 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-5 lg:col-span-5">
+            <div className="overflow-hidden rounded-xl border border-[#1D1D1F]/12 bg-surface shadow-[var(--sd-shadow-card)]">
+              <Image
+                src="/brand/stackdrove-hands-laptop.jpg"
+                alt="Systems engineering workspace with a StackDrove laptop and ceramic mug"
+                width={1200}
+                height={675}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
             <div className="rounded-xl border border-[#1D1D1F]/12 bg-[#EBEBEF] p-7">
               <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
                 Our Mission

@@ -23,9 +23,9 @@
   --sd-forest-deep: #121110;
   --sd-text: #121110;
   --sd-muted: #5E5852;
-  --sd-border: rgba(18, 17, 16, 0.1);
-  --sd-border-strong: rgba(18, 17, 16, 0.18);
-  --sd-border-hover: rgba(234, 88, 12, 0.45);
+  --sd-border: rgba(18, 17, 16, 0.08);
+  --sd-border-strong: rgba(18, 17, 16, 0.14);
+  --sd-border-hover: rgba(234, 88, 12, 0.42);
 
   --sd-accent: #EA580C;         /* Signature Solar Ember Orange */
   --sd-accent-hover: #C2410C;   /* Accessible deeper ember on hover */
@@ -41,8 +41,8 @@
   --sd-wash: rgba(234, 88, 12, 0.05);
   --sd-spotlight: rgba(234, 88, 12, 0.065);
   --sd-shadow-xs: 0 1px 2px rgba(18, 17, 16, 0.05);
-  --sd-shadow-card: 0 10px 28px -16px rgba(18, 17, 16, 0.12), 0 0 0 1px rgba(234, 88, 12, 0.14), 0 0 22px -12px rgba(234, 88, 12, 0.24);
-  --sd-shadow-card-hover: 0 20px 44px -18px rgba(18, 17, 16, 0.18), 0 0 0 1px rgba(234, 88, 12, 0.42), 0 0 32px -10px rgba(234, 88, 12, 0.34);
+  --sd-shadow-card: 0 18px 46px -26px rgba(18, 17, 16, 0.12), 0 0 24px -16px rgba(234, 88, 12, 0.22);
+  --sd-shadow-card-hover: 0 28px 60px -26px rgba(18, 17, 16, 0.18), 0 0 34px -14px rgba(234, 88, 12, 0.32);
   --sd-shadow-nav: 0 6px 18px -10px rgba(18, 17, 16, 0.1);
   --sd-shadow-nav-scrolled: 0 10px 28px -12px rgba(18, 17, 16, 0.16);
   --sd-shadow-drop: 0 22px 48px -18px rgba(18, 17, 16, 0.22);
@@ -76,9 +76,9 @@
   --sd-forest-deep: #F7F5F2;
   --sd-text: #F7F5F2;
   --sd-muted: #A8A29E;
-  --sd-border: rgba(247, 245, 242, 0.11);
-  --sd-border-strong: rgba(247, 245, 242, 0.2);
-  --sd-border-hover: rgba(249, 115, 22, 0.5);
+  --sd-border: rgba(247, 245, 242, 0.085);
+  --sd-border-strong: rgba(247, 245, 242, 0.16);
+  --sd-border-hover: rgba(249, 115, 22, 0.48);
 
   --sd-accent: #EA580C;
   --sd-accent-hover: #F97316;
@@ -94,8 +94,8 @@
   --sd-wash: rgba(234, 88, 12, 0.06);
   --sd-spotlight: rgba(249, 115, 22, 0.08);
   --sd-shadow-xs: 0 1px 2px rgba(8, 7, 6, 0.55);
-  --sd-shadow-card: 0 16px 36px -22px rgba(8, 7, 6, 0.85), 0 0 0 1px rgba(249, 115, 22, 0.2), 0 0 26px -14px rgba(234, 88, 12, 0.34);
-  --sd-shadow-card-hover: 0 24px 48px -20px rgba(8, 7, 6, 0.92), 0 0 0 1px rgba(251, 146, 60, 0.52), 0 0 38px -10px rgba(234, 88, 12, 0.46);
+  --sd-shadow-card: 0 24px 54px -28px rgba(0, 0, 0, 0.85), 0 0 28px -18px rgba(234, 88, 12, 0.34);
+  --sd-shadow-card-hover: 0 32px 68px -26px rgba(0, 0, 0, 0.92), 0 0 40px -14px rgba(234, 88, 12, 0.44);
   --sd-shadow-nav: 0 14px 36px -18px rgba(8, 7, 6, 0.85);
   --sd-shadow-nav-scrolled: 0 18px 44px -18px rgba(8, 7, 6, 0.92);
   --sd-shadow-drop: 0 26px 56px -20px rgba(8, 7, 6, 0.95);
@@ -157,6 +157,21 @@ body {
   text-rendering: optimizeSpeed;
 }
 
+/* Tactile architectural paper/film grain overlay (rule: add subtle texture) */
+.sd-paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+[data-theme="dark"] .sd-paper-grain {
+  opacity: 0.04;
+}
+
 ::selection {
   background-color: var(--sd-accent);
   color: var(--sd-accent-ink);
@@ -216,6 +231,7 @@ h3 {
 a,
 button {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     color 200ms var(--sd-ease),
     background-color 200ms var(--sd-ease),
@@ -223,6 +239,15 @@ button {
     box-shadow 220ms var(--sd-ease),
     transform 220ms var(--sd-ease),
     opacity 200ms var(--sd-ease);
+}
+
+/* Prevent iOS Safari auto-zoom when focusing form inputs on mobile */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 button:active:not(:disabled),
@@ -455,24 +480,9 @@ main > section {
   will-change: transform;
 }
 
-.sd-card-glow:hover {
-  transform: translate3d(0, -6px, 0) scale(1.01);
-  border-color: var(--sd-card-glow-border-hover);
-  box-shadow: var(--sd-shadow-card-hover);
-}
-
 .sd-card-lift {
   transition: transform 240ms var(--sd-ease);
   will-change: transform;
-}
-
-.sd-card-lift:hover {
-  transform: translate3d(0, -6px, 0) scale(1.01);
-}
-
-.sd-card-lift:hover .sd-card-face-glow {
-  border-color: var(--sd-card-glow-border-hover);
-  box-shadow: var(--sd-shadow-card-hover);
 }
 
 .sd-card-face-glow {
@@ -481,6 +491,24 @@ main > section {
   transition:
     border-color 200ms var(--sd-ease),
     box-shadow 240ms var(--sd-ease);
+}
+
+/* Restrict hover lift strictly to fine-pointer devices so mobile taps never stick */
+@media (hover: hover) and (pointer: fine) {
+  .sd-card-glow:hover {
+    transform: translate3d(0, -6px, 0) scale(1.01);
+    border-color: var(--sd-card-glow-border-hover);
+    box-shadow: var(--sd-shadow-card-hover);
+  }
+
+  .sd-card-lift:hover {
+    transform: translate3d(0, -6px, 0) scale(1.01);
+  }
+
+  .sd-card-lift:hover .sd-card-face-glow {
+    border-color: var(--sd-card-glow-border-hover);
+    box-shadow: var(--sd-shadow-card-hover);
+  }
 }
 
 .glass-panel-dark {
@@ -551,10 +579,10 @@ main > section {
 }
 
 @keyframes sd-route-in {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.sd-route-in { animation: sd-route-in 320ms var(--sd-ease) both; }
+.sd-route-in { animation: sd-route-in 210ms var(--sd-ease) both; }
 
 @keyframes sd-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -588,20 +616,20 @@ main > section {
   from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.992); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.sd-panel-in { animation: sd-panel-in 260ms var(--sd-ease) both; }
+.sd-panel-in { animation: sd-panel-in 130ms var(--sd-ease) both; }
 
 @keyframes sd-drawer-in {
-  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.985); }
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.99); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.sd-drawer-in { animation: sd-drawer-in 220ms var(--sd-ease) both; }
+.sd-drawer-in { animation: sd-drawer-in 115ms var(--sd-ease) both; }
 
 @keyframes sd-modal-in {
-  0% { opacity: 0; transform: translate3d(-4px, 18px, 0) scale(0.955); }
-  68% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.008); }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.968); }
+  72% { opacity: 1; transform: translate3d(0, -1.5px, 0) scale(1.005); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
-.sd-modal-in { animation: sd-modal-in 300ms var(--sd-ease) both; }
+.sd-modal-in { animation: sd-modal-in 175ms var(--sd-ease) both; }
 
 @keyframes sd-pop-confirm {
   0% { opacity: 0; transform: scale(0.72) translate3d(0, 6px, 0); }
@@ -623,17 +651,17 @@ main > section {
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.sd-hero-1 { animation: sd-hero-in 380ms var(--sd-ease) 0ms both; }
-.sd-hero-2 { animation: sd-hero-in 420ms var(--sd-ease) 50ms both; }
-.sd-hero-3 { animation: sd-hero-in 420ms var(--sd-ease) 100ms both; }
-.sd-hero-4 { animation: sd-hero-in 420ms var(--sd-ease) 150ms both; }
-.sd-hero-5 { animation: sd-hero-in 480ms var(--sd-ease) 190ms both; }
+.sd-hero-1 { animation: sd-hero-in 260ms var(--sd-ease) 0ms both; }
+.sd-hero-2 { animation: sd-hero-in 280ms var(--sd-ease) 35ms both; }
+.sd-hero-3 { animation: sd-hero-in 290ms var(--sd-ease) 70ms both; }
+.sd-hero-4 { animation: sd-hero-in 300ms var(--sd-ease) 105ms both; }
+.sd-hero-5 { animation: sd-hero-in 320ms var(--sd-ease) 135ms both; }
 
 /* Scoped under .js so content is 100% visible without scripting (Hallmark FAIL 62) */
 .js .sd-reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 520ms var(--sd-ease), transform 520ms var(--sd-ease);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 320ms var(--sd-ease), transform 320ms var(--sd-ease);
   will-change: opacity, transform;
 }
 .js .sd-reveal[data-visible="true"] {
@@ -643,13 +671,284 @@ main > section {
 
 .js .sd-reveal-scale {
   opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.98);
-  transition: opacity 520ms var(--sd-ease), transform 520ms var(--sd-ease);
+  transform: translate3d(0, 12px, 0) scale(0.985);
+  transition: opacity 320ms var(--sd-ease), transform 320ms var(--sd-ease);
   will-change: opacity, transform;
 }
 .js .sd-reveal-scale[data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* =========================================================
+   7-EFFECT STUDIO MOTION SUITE (60fps+ GPU-composited)
+   1. Bending frames · 2. Scribble · 3. Clip reveal
+   4. Fade & sweep   · 5. Color stack · 6. Diagonal clip
+   7. Logo cover
+   ========================================================= */
+
+/* 1. Bending frame (subtle 3D perspective bend on desktop fine pointers) */
+.sd-bend-wrap {
+  perspective: 1400px;
+}
+.sd-bend-inner {
+  transform: rotateX(var(--bend-rx, 0deg)) rotateY(var(--bend-ry, 0deg)) scale(var(--bend-s, 1));
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--sd-ease);
+  will-change: transform;
+}
+
+/* 2. Hand-drawn SVG scribble underline */
+.sd-scribble-path {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  transition: stroke-dashoffset 680ms var(--sd-ease) 120ms;
+}
+.sd-scribble-wrap[data-visible="true"] .sd-scribble-path,
+[data-visible="true"] .sd-scribble-path {
+  stroke-dashoffset: 0;
+}
+
+/* 3. Clip reveal (vertical crisp wipe) */
+.js .sd-reveal-clip {
+  opacity: 0.01;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 10px, 0);
+  transition:
+    clip-path 360ms var(--sd-ease),
+    transform 360ms var(--sd-ease),
+    opacity 220ms var(--sd-ease);
+  will-change: clip-path, transform, opacity;
+}
+.js .sd-reveal-clip[data-visible="true"] {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* 6. Diagonal clip reveal */
+.js .sd-reveal-diagonal {
+  opacity: 0.01;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transform: translate3d(-10px, 0, 0);
+  transition:
+    clip-path 390ms var(--sd-ease),
+    transform 390ms var(--sd-ease),
+    opacity 220ms var(--sd-ease);
+  will-change: clip-path, transform, opacity;
+}
+.js .sd-reveal-diagonal[data-visible="true"] {
+  opacity: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform: translate3d(0, 0, 0);
+}
+
+/* 4. Fade and sweep (luminous sheen glides once across panel on reveal) */
+.js .sd-reveal-sweep {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 480ms var(--sd-ease), transform 520ms var(--sd-ease);
+  will-change: opacity, transform;
+}
+.js .sd-reveal-sweep[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@keyframes sd-sweep-pass {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-18deg); opacity: 0; }
+  22% { opacity: 0.55; }
+  100% { transform: translate3d(220%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+.js .sd-reveal-sweep::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(234, 88, 12, 0.14) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  opacity: 0;
+}
+.js .sd-reveal-sweep[data-visible="true"]::after {
+  animation: sd-sweep-pass 760ms var(--sd-ease) 100ms 1 forwards;
+}
+
+/* 5. Color stack (offset layered color plates behind showcase frames) */
+.sd-color-stack {
+  position: relative;
+}
+.sd-color-stack-back-a,
+.sd-color-stack-back-b {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  pointer-events: none;
+  transition: transform 360ms var(--sd-ease), opacity 320ms var(--sd-ease);
+  will-change: transform;
+}
+.sd-color-stack-back-a {
+  background: rgba(234, 88, 12, 0.22);
+  transform: translate3d(8px, 8px, 0);
+  z-index: 0;
+}
+.sd-color-stack-back-b {
+  background: var(--sd-surface-2);
+  transform: translate3d(4px, 4px, 0);
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sd-color-stack:hover .sd-color-stack-back-a {
+    transform: translate3d(14px, 14px, 0);
+  }
+  .sd-color-stack:hover .sd-color-stack-back-b {
+    transform: translate3d(7px, 7px, 0);
+  }
+}
+
+/* 7. Logo cover curtain wipe (fast, GPU-composited once-per-session reveal) */
+@keyframes sd-logo-cover-mark {
+  0% { opacity: 0; transform: scale(0.86) translate3d(0, 8px, 0); }
+  45% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+  100% { opacity: 1; transform: scale(1.03) translate3d(0, 0, 0); }
+}
+@keyframes sd-logo-cover-curtain {
+  0% { clip-path: inset(0 0 0% 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+.sd-logo-cover-mark {
+  animation: sd-logo-cover-mark 360ms var(--sd-ease) both;
+}
+.sd-logo-cover-exit {
+  animation: sd-logo-cover-curtain 420ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: clip-path;
+}
+
+/* Scroll-driven single-piece MacBook Pro clamshell */
+.sd-mac-scroll-scene {
+  perspective: 1800px;
+  perspective-origin: 50% 44%;
+}
+
+.sd-mac-hinge-outer {
+  transform-style: preserve-3d;
+}
+
+.sd-mac-hinge-flap {
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sd-mac-face-screen {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sd-mac-face-lid-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+.sd-mac-deck-perspective {
+  perspective: 720px;
+}
+
+.sd-mac-deck-plane {
+  transform-origin: center top;
+  transform: rotateX(44deg);
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+
+/* =========================================================
+   5-EFFECT ARCHITECTURAL UI SUITE
+   1. Morphing menu · 2. Glowing edge · 3. Minimal bento grid
+   4. Revealing footer · 5. Stacking panels
+   ========================================================= */
+
+/* 2. Glowing edge — razor-thin pointer-tracking Solar Ember border rim */
+.sd-glow-edge {
+  position: relative;
+  border-radius: 0.75rem;
+  border: 1px solid var(--sd-border);
+  transition: border-color 180ms var(--sd-ease), box-shadow 200ms var(--sd-ease), transform 220ms var(--sd-ease);
+}
+
+.sd-glow-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--sd-ease);
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(234, 88, 12, 0.78),
+    rgba(251, 146, 60, 0.25) 42%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sd-glow-edge:hover::before {
+    opacity: 1;
+  }
+  .sd-glow-edge:hover {
+    border-color: rgba(234, 88, 12, 0.32);
+  }
+}
+
+/* 1. Morphing menu pill & dropdown surface */
+.sd-morph-menu {
+  transform-origin: top center;
+  animation: sd-morph-in 145ms var(--sd-ease) both;
+  will-change: transform, opacity, clip-path;
+}
+
+@keyframes sd-morph-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scaleX(0.94) scaleY(0.92);
+    clip-path: inset(0 8% 18% 8% round 24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+}
+
+/* 4. Revealing footer — desktop curtain reveal behind opaque main surface */
+@media (min-width: 1024px) {
+  .sd-revealing-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+  .sd-main-curtain {
+    position: relative;
+    z-index: 10;
+    background-color: var(--sd-bg);
+    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.16);
+  }
+  [data-theme="dark"] .sd-main-curtain {
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+  }
 }
 
 .flip-perspective { perspective: 1400px; }
@@ -659,7 +958,7 @@ main > section {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 420ms var(--sd-ease);
+  transition: transform 320ms var(--sd-ease);
   will-change: transform;
 }
 
@@ -754,51 +1053,106 @@ footer {
   transition: background-color 180ms var(--sd-ease), color 160ms var(--sd-ease), border-color 180ms var(--sd-ease);
 }
 
-/* Pop-up section choreography scoped under .js (visible without scripting) */
+/* Choreographed section-switching transitions & text animations (sticky-safe, 60fps+ GPU) */
 .js main section[data-sec-state="ready"] {
   opacity: 0;
-  transform: translate3d(0, 36px, 0) scale(0.97);
   transform-origin: center top;
+}
+
+.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="up"] {
+  transform: translate3d(0, 26px, 0) scale(0.988);
+}
+.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="left"] {
+  transform: translate3d(-16px, 12px, 0) scale(0.99);
+}
+.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="right"] {
+  transform: translate3d(16px, 12px, 0) scale(0.99);
+}
+.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="scale"] {
+  transform: translate3d(0, 18px, 0) scale(0.974);
 }
 
 .js main section[data-sec-state="ready"],
 .js main section[data-sec-state="in"] {
   transition:
-    opacity 720ms var(--sd-ease),
-    transform 760ms var(--sd-ease);
-  will-change: opacity, transform;
+    opacity 360ms var(--sd-ease),
+    transform 400ms var(--sd-ease);
 }
 
 .js main section[data-sec-state="in"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
+}
+
+/* Text animation cascade inside every entering section */
+.js main section[data-sec-state="ready"] h2 {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.js main section[data-sec-state="ready"] p {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+.js main section[data-sec-state="in"] h2 {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 340ms var(--sd-ease) 40ms,
+    transform 360ms var(--sd-ease) 40ms;
+}
+.js main section[data-sec-state="in"] p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--sd-ease) 85ms,
+    transform 340ms var(--sd-ease) 85ms;
+}
+
+/* Hairline Solar Ember top-edge sweep announcing each entering section */
+@keyframes sd-sec-hairline {
+  from { transform: scaleX(0); opacity: 0.9; }
+  75% { opacity: 0.7; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+.js main section[data-sec-state="in"]::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent 0%, rgba(234, 88, 12, 0.65) 40%, rgba(251, 146, 60, 0.45) 70%, transparent 100%);
+  animation: sd-sec-hairline 640ms var(--sd-ease) both;
+  z-index: 2;
 }
 
 .js main section[data-sec-state="ready"] > div > .grid > *,
 .js main section[data-sec-state="ready"] > .grid > * {
   opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.97);
+  transform: translate3d(0, 16px, 0) scale(0.985);
 }
 
 .js main section[data-sec-state="in"] > div > .grid > *,
 .js main section[data-sec-state="in"] > .grid > * {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   transition:
-    opacity 620ms var(--sd-ease),
-    transform 660ms var(--sd-ease);
+    opacity 320ms var(--sd-ease),
+    transform 340ms var(--sd-ease);
 }
 
 .js main section[data-sec-state="in"] > div > .grid > *:nth-child(2),
-.js main section[data-sec-state="in"] > .grid > *:nth-child(2) { transition-delay: 60ms; }
+.js main section[data-sec-state="in"] > .grid > *:nth-child(2) { transition-delay: 40ms; }
 .js main section[data-sec-state="in"] > div > .grid > *:nth-child(3),
-.js main section[data-sec-state="in"] > .grid > *:nth-child(3) { transition-delay: 120ms; }
+.js main section[data-sec-state="in"] > .grid > *:nth-child(3) { transition-delay: 80ms; }
 .js main section[data-sec-state="in"] > div > .grid > *:nth-child(4),
-.js main section[data-sec-state="in"] > .grid > *:nth-child(4) { transition-delay: 180ms; }
+.js main section[data-sec-state="in"] > .grid > *:nth-child(4) { transition-delay: 120ms; }
 .js main section[data-sec-state="in"] > div > .grid > *:nth-child(5),
-.js main section[data-sec-state="in"] > .grid > *:nth-child(5) { transition-delay: 240ms; }
+.js main section[data-sec-state="in"] > .grid > *:nth-child(5) { transition-delay: 160ms; }
 .js main section[data-sec-state="in"] > div > .grid > *:nth-child(n+6),
-.js main section[data-sec-state="in"] > .grid > *:nth-child(n+6) { transition-delay: 290ms; }
+.js main section[data-sec-state="in"] > .grid > *:nth-child(n+6) { transition-delay: 195ms; }
 
 /* Storytelling Journey Animations */
 @keyframes sd-scene-in {
@@ -961,13 +1315,24 @@ footer {
   }
   .js .sd-reveal,
   .js .sd-reveal-scale,
+  .js .sd-reveal-clip,
+  .js .sd-reveal-diagonal,
+  .js .sd-reveal-sweep,
   .js main section[data-sec-state="ready"],
+  .js main section[data-sec-state="ready"] h2,
+  .js main section[data-sec-state="ready"] p,
   .js main section[data-sec-state="ready"] > div > .grid > *,
   .js main section[data-sec-state="ready"] > .grid > * {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
   }
+  .js main section[data-sec-state="in"]::before { display: none !important; }
+  .js .sd-reveal-sweep::after { display: none !important; }
+  .sd-scribble-path { stroke-dashoffset: 0 !important; transition: none !important; }
+  .sd-logo-cover-mark, .sd-logo-cover-exit { animation: none !important; }
+  .sd-mac-rig, .sd-mac-lid-hinge, .sd-mac-base-wrap { transition: none !important; }
   .flip-inner { transition: none; }
   .sd-card-glow:hover, .sd-card-lift:hover { transform: none; }
   .sd-cursor-glow { display: none !important; }

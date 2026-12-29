@@ -140,8 +140,10 @@ export const leadSchema = z
       message:
         "Please confirm consent so StackDrove can respond to your request.",
     }),
-    // Honeypot field — must stay empty
-    website: z.string().max(0, "Invalid submission.").optional().default(""),
+    // Honeypot field — silently filtered server-side if filled by bots
+    website: z.string().max(200).optional().default(""),
+    // Time-trap timestamp (ms since epoch when the form mounted/opened)
+    formStartedAt: z.number().finite().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.leadType === "discovery_call") {

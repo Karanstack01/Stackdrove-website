@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
 import { IconResolver } from "@/components/IconResolver";
+import { ColorStackFrame } from "@/components/motion/MotionShowcaseEffects";
 import { LayeredGeometry } from "@/components/LayeredGeometry";
 import { SOLUTION_PILLARS } from "@/data/solution-pillars";
 import { SYSTEMS_CATALOGUE } from "@/data/systems";
@@ -26,18 +28,35 @@ export default function SolutionsHubPage() {
           variant="hero-right"
           className="pointer-events-none absolute -right-14 top-10 hidden h-[336px] w-[336px] opacity-60 lg:block"
         />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-code text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
-            SOLUTIONS // WHAT STACKDROVE BUILDS
-          </p>
-          <h1 className="font-heading text-metallic-dark mt-4 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl">
-            Four engineering pillars. Twelve system categories.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6E6E73] sm:text-lg">
-            Whether you need a custom internal system, end-to-end automation,
-            clean API integrations, or a scalable SaaS platform—start with the
-            pillar that fits your operational priority.
-          </p>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="font-code text-xs font-semibold tracking-[0.04em] text-brand-text">
+              SOLUTIONS // WHAT STACKDROVE BUILDS
+            </p>
+            <h1 className="font-heading text-metallic-dark mt-4 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl">
+              Four engineering pillars. Twelve system categories.
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              Whether you need a custom internal system, end-to-end automation,
+              clean API integrations, or a scalable SaaS platform—start with the
+              pillar that fits your operational priority.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <ColorStackFrame>
+              <div className="overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                <Image
+                  src="/brand/stackdrove-architecture-monitors.jpg"
+                  alt="Systems engineer reviewing code and an automated workflow diagram across dual monitors"
+                  width={1200}
+                  height={675}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="aspect-[16/9] w-full scale-[1.09] object-cover object-center"
+                />
+              </div>
+            </ColorStackFrame>
+          </div>
         </div>
       </section>
 

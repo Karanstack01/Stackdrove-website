@@ -28,7 +28,7 @@ export function OutcomeFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="sd-card-lift flip-perspective relative h-[325px] w-full sm:h-[315px]">
+    <div className="sd-card-lift flip-perspective relative h-[356px] w-full min-[420px]:h-[330px] sm:h-[315px]">
       {/* SINGLE FIXED ORANGE FLIP BUTTON — exact same corner on front & back */}
       <button
         type="button"
@@ -54,7 +54,7 @@ export function OutcomeFlipCard({
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
         {/* Front Face — Default glowing border + theme contrast */}
         <div
-          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-3xl bg-[var(--sd-surface)] p-6"
+          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-6"
           aria-hidden={flipped}
         >
           <div>
@@ -98,7 +98,7 @@ export function OutcomeFlipCard({
 
         {/* Back Face — Glowing border & crisp architecture flow */}
         <div
-          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-3xl bg-[var(--sd-surface)] p-6 text-[var(--sd-text)]"
+          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-6 text-[var(--sd-text)]"
           aria-hidden={!flipped}
         >
           <div>

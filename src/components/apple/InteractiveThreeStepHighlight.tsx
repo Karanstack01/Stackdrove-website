@@ -32,7 +32,7 @@ const STEPS: {
     description:
       "Route intake forms, manager approvals, Email, WhatsApp Cloud alerts, and Google Sheets syncs into one deterministic loop.",
     icon: Workflow,
-    accentClass: "border-[#0284C7]/50 bg-[#0284C7] text-white",
+    accentClass: "border-brand/40 bg-brand-soft text-brand-text",
   },
   {
     id: 2,
@@ -49,10 +49,10 @@ const STEPS: {
 function StepPanel({ id }: { id: StepId }) {
   if (id === 0) {
     return (
-      <div className="flex h-[184px] flex-col justify-between rounded-xl border border-[#2C2621] bg-[#110F0D] p-4 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
-        <div className="flex items-center justify-between text-[#B8AFA6]">
+      <div className="flex min-h-[184px] flex-col justify-between gap-3 rounded-lg bg-[#110F0D] p-3.5 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_32px_-18px_rgba(0,0,0,0.5)] sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[#B8AFA6]">
           <span className="font-medium text-[#F7F5F2]">Intake Audit</span>
-          <span className="rounded-full bg-[#EA580C]/20 px-2 py-0.5 text-[11px] font-semibold text-[#FDBA74]">
+          <span className="whitespace-nowrap rounded-sm bg-[#EA580C]/20 px-2 py-0.5 text-[11px] font-medium text-[#FDBA74]">
             3 gaps found
           </span>
         </div>
@@ -64,16 +64,16 @@ function StepPanel({ id }: { id: StepId }) {
           ].map(([name, note]) => (
             <div
               key={name}
-              className="flex items-center justify-between gap-2 rounded-md border border-[#2A2520] bg-[#1B1815] px-2.5 py-1.5"
+              className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded-sm bg-[#1B1815] px-2.5 py-1.5"
             >
               <span className="truncate text-[#F7F5F2]">{name}</span>
-              <span className="shrink-0 text-[#B8AFA6]">{note}</span>
+              <span className="shrink-0 text-[11px] text-[#B8AFA6]">{note}</span>
             </div>
           ))}
         </div>
         <div className="flex items-center justify-between border-t border-[#26221E] pt-2 text-[11px] text-[#A8A098]">
           <span>Stage 01</span>
-          <span className="font-semibold text-[#FB923C]">Mapped</span>
+          <span className="font-medium text-[#FB923C]">Mapped</span>
         </div>
       </div>
     );
@@ -81,59 +81,59 @@ function StepPanel({ id }: { id: StepId }) {
 
   if (id === 1) {
     return (
-      <div className="flex h-[184px] flex-col justify-between rounded-xl border border-[#242B33] bg-[#0E1116] p-4 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
-        <div className="flex items-center justify-between text-[#A9B4C0]">
+      <div className="flex min-h-[184px] flex-col justify-between gap-3 rounded-lg bg-[#12100E] p-3.5 font-code text-xs text-[#F7F5F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_32px_-18px_rgba(0,0,0,0.5)] sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[#B8AFA6]">
           <span className="font-medium text-[#F7F5F2]">#rule-engine</span>
-          <span className="rounded-full bg-[#38BDF8]/20 px-2 py-0.5 text-[11px] font-semibold text-[#7DD3FC]">
+          <span className="whitespace-nowrap rounded-sm bg-[#EA580C]/20 px-2 py-0.5 text-[11px] font-medium text-[#FDBA74]">
             Active
           </span>
         </div>
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between rounded-md border border-[#38BDF8]/45 bg-[#38BDF8]/15 px-2.5 py-1.5 text-[#F7F5F2]">
-            <span>Lead intake validated</span>
-            <span className="font-semibold text-[#7DD3FC]">OK</span>
+          <div className="flex items-center justify-between gap-2 rounded-sm bg-[#EA580C]/18 px-2.5 py-1.5 text-[#F7F5F2]">
+            <span className="min-w-0 truncate">Lead intake validated</span>
+            <span className="shrink-0 font-medium text-[#FDBA74]">OK</span>
           </div>
-          <div className="flex items-center justify-between rounded-md border border-[#242B33] bg-[#161B22] px-2.5 py-1.5 text-[#D1D7DE]">
-            <span>Sheets webhook synced</span>
-            <span className="text-[#4ADE80]">200</span>
+          <div className="flex items-center justify-between gap-2 rounded-sm bg-[#1B1815] px-2.5 py-1.5 text-[#D8D1C9]">
+            <span className="min-w-0 truncate">Sheets webhook synced</span>
+            <span className="shrink-0 text-[#F7F5F2]">200</span>
           </div>
-          <div className="flex items-center justify-between rounded-md border border-[#242B33] bg-[#161B22] px-2.5 py-1.5 text-[#D1D7DE]">
-            <span>WhatsApp owner alert</span>
-            <span className="text-[#FDBA74]">Queued</span>
+          <div className="flex items-center justify-between gap-2 rounded-sm bg-[#1B1815] px-2.5 py-1.5 text-[#D8D1C9]">
+            <span className="min-w-0 truncate">WhatsApp owner alert</span>
+            <span className="shrink-0 text-[#FDBA74]">Queued</span>
           </div>
         </div>
-        <div className="flex items-center justify-between border-t border-[#20262E] pt-2 text-[11px] text-[#98A4B3]">
+        <div className="flex items-center justify-between border-t border-[#26221E] pt-2 text-[11px] text-[#A8A098]">
           <span>Deterministic routing</span>
-          <span className="font-semibold text-[#7DD3FC]">Zero chase</span>
+          <span className="font-medium text-[#FB923C]">Zero chase</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[184px] flex-col justify-between overflow-hidden rounded-xl border border-[#2C2621] bg-[#110F0D] p-4 font-code text-[11.5px] leading-relaxed text-[#E7E5E4] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_26px_-14px_rgba(0,0,0,0.48)]">
-      <div className="flex items-center justify-between text-[#B8AFA6]">
+    <div className="flex min-h-[184px] flex-col justify-between gap-3 overflow-hidden rounded-lg bg-[#110F0D] p-3.5 font-code text-[11.5px] leading-relaxed text-[#E7E5E4] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_32px_-18px_rgba(0,0,0,0.5)] sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[#B8AFA6]">
         <span className="font-medium text-[#F7F5F2]">lead-schema.ts</span>
-        <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 text-[11px] font-semibold text-[#86EFAC]">
+        <span className="whitespace-nowrap rounded-sm bg-[#F7F5F2]/12 px-2 py-0.5 text-[11px] font-medium text-[#F7F5F2]">
           Validated
         </span>
       </div>
-      <div className="space-y-0.5 text-[#C7C0B8]">
+      <div className="no-scrollbar space-y-0.5 overflow-x-auto whitespace-nowrap text-[#C7C0B8]">
         <p>
-          <span className="font-semibold text-[#FDBA74]">const</span> status ={" "}
+          <span className="font-medium text-[#FDBA74]">const</span> status ={" "}
           <span className="text-[#FB923C]">&quot;Discovery Requested&quot;</span>
         </p>
         <p>
-          <span className="font-semibold text-[#FDBA74]">await</span> sheet.appendRow({`{`}
+          <span className="font-medium text-[#FDBA74]">await</span> sheet.appendRow({`{`}
         </p>
         <p className="pl-3">
-          owner, sla, <span className="text-[#7DD3FC]">sourcePage</span>
+          owner, sla, <span className="text-[#F7F5F2]">sourcePage</span>
         </p>
         <p>{`}`})</p>
       </div>
       <div className="flex items-center justify-between border-t border-[#26221E] pt-2 text-[11px] text-[#A8A098]">
         <span>Audit trail saved</span>
-        <span className="font-semibold text-[#F7F5F2]">Live MIS</span>
+        <span className="font-medium text-[#F7F5F2]">Live MIS</span>
       </div>
     </div>
   );
@@ -147,7 +147,7 @@ export function InteractiveThreeStepHighlight() {
   const [active, setActive] = useState<StepId>(0);
 
   return (
-    <section className="relative z-10 border-b border-line bg-canvas/50 py-24 backdrop-blur-[1px] sm:py-32">
+    <section className="relative z-10 border-b border-line bg-canvas/50 py-16 backdrop-blur-[1px] sm:py-22">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Interactive Headline with Inline Highlighted Keywords */}
         <h2 className="font-heading max-w-4xl text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.3] tracking-[-0.025em] text-muted">
@@ -170,14 +170,14 @@ export function InteractiveThreeStepHighlight() {
             type="button"
             onClick={() => setActive(1)}
             onMouseEnter={() => setActive(1)}
-            className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
+            className={`inline-flex items-baseline gap-1 rounded-sm border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 1
-                ? "border-[#0284C7]/55 bg-[#0284C7]/14 text-ink"
+                ? "border-brand/45 bg-brand-soft text-ink"
                 : "border-transparent bg-surface-2/80 text-ink/75 hover:text-ink"
             }`}
           >
             <span>automates</span>
-            <sup className="font-code text-[11px] font-semibold text-[#0284C7] dark:text-[#7DD3FC]">02</sup>
+            <sup className="font-code text-[11px] font-medium text-brand-text">02</sup>
           </button>
           <span> handoffs, and brings </span>
           <button
@@ -213,7 +213,7 @@ export function InteractiveThreeStepHighlight() {
                     setActive(step.id);
                   }
                 }}
-                className={`sd-card-glow focus-royal cursor-pointer rounded-2xl bg-surface p-5 ${
+                className={`sd-card-glow focus-royal cursor-pointer rounded-xl bg-surface p-5 sm:p-6 ${
                   isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
                 }`}
               >

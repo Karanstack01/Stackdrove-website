@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `${SITE_CONFIG.company} | Business Systems Engineering & Operations Automation`,
+  },
+  description:
+    "Custom business systems, deterministic workflow automation, CRM, HRMS, and live MIS dashboards engineered to replace scattered spreadsheets.",
+  alternates: { canonical: "/" },
+};
 import { ComparisonMatrix } from "@/components/apple/ComparisonMatrix";
 import { ControlFeatureShowcase } from "@/components/apple/ControlFeatureShowcase";
 import { FaqAccordion } from "@/components/apple/FaqAccordion";
@@ -7,6 +17,11 @@ import { HeroStage } from "@/components/apple/HeroStage";
 import { InteractiveThreeStepHighlight } from "@/components/apple/InteractiveThreeStepHighlight";
 import { ScrollLitThesis } from "@/components/apple/ScrollLitThesis";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
+import { FooterPipelineShowcase } from "@/components/footer/FooterPipelineShowcase";
+import {
+  ColorStackFrame,
+  ScribbleUnderline,
+} from "@/components/motion/MotionShowcaseEffects";
 import { Reveal } from "@/components/Reveal";
 import { StoryJourney } from "@/components/story/StoryJourney";
 import { SystemFlipCard } from "@/components/systems/SystemFlipCard";
@@ -84,38 +99,50 @@ export default function HomePage() {
       {/* 3. INTERFERE-STYLE 3-STEP INTERACTIVE HIGHLIGHT SHOWCASE */}
       <InteractiveThreeStepHighlight />
 
+      {/* 3B. OPERATIONS ENGINE CONVEYOR SHOWCASE (relocated cleanly from footer) */}
+      <section className="relative z-10 border-b border-line bg-canvas/55 py-10 sm:py-12">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <FooterPipelineShowcase />
+        </div>
+      </section>
+
       {/* 4. STICKY SPLIT FEATURE SHOWCASE ("Stay in control") */}
       <ControlFeatureShowcase />
 
       {/* 4. FEATURED 3D FLIP SYSTEMS */}
-      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-24 sm:py-32">
+      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-16 sm:py-22">
         <SectionArtwork variant="systems" opacity="balanced" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="min-w-0 max-w-xl">
-              <h2 className="font-heading text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-                Real systems built for daily operations
-              </h2>
-              <p className="mt-3 text-base text-muted">
-                Use the flip icon on any card to inspect its preview and
-                architecture.
-              </p>
+          <Reveal variant="clip">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0 max-w-xl">
+                <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+                  Real systems built for{" "}
+                  <ScribbleUnderline>daily operations</ScribbleUnderline>
+                </h2>
+                <p className="mt-3 text-base text-muted">
+                  Use the flip icon on any card to inspect its preview and
+                  architecture.
+                </p>
+              </div>
+              <Link
+                href="/systems"
+                prefetch={true}
+                className="focus-royal inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-inverse hover:text-inverse-ink"
+              >
+                <span>View all 12 systems</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              href="/systems"
-              prefetch={true}
-              className="focus-royal inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-inverse hover:text-inverse-ink"
-            >
-              <span>View all 12 systems</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-7">
             {featured.map((system, idx) =>
               system ? (
-                <Reveal key={system.slug} delayMs={idx * 40} variant="scale">
-                  <SystemFlipCard system={system} />
+                <Reveal key={system.slug} delayMs={idx * 60} variant="scale">
+                  <ColorStackFrame>
+                    <SystemFlipCard system={system} />
+                  </ColorStackFrame>
                 </Reveal>
               ) : null
             )}
@@ -130,11 +157,11 @@ export default function HomePage() {
       <ComparisonMatrix />
 
       {/* 7. FULL-WIDTH EDITORIAL INDEX DIRECTORY (replaces repetitive 3-col cards) */}
-      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-24 sm:py-32">
+      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-16 sm:py-22">
         <SectionArtwork variant="clarity" opacity="balanced" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="font-heading text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
               Explore StackDrove
             </h2>
             <Link
@@ -147,34 +174,54 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 border-t border-line">
-            {DIRECTORY_ROWS.map((row) => (
-              <Link
-                key={row.href}
-                href={row.href}
-                prefetch={true}
-                className="focus-royal group grid grid-cols-1 gap-3 border-b border-line px-2 py-6 transition-colors duration-150 hover:bg-surface sm:px-4 md:grid-cols-12 md:items-center md:gap-6"
-              >
-                <span className="font-code text-xs font-medium text-muted md:col-span-1">
-                  {row.index}
-                </span>
-                <h3 className="font-heading text-lg font-semibold text-ink md:col-span-3">
-                  {row.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted md:col-span-6">
-                  {row.description}
-                </p>
-                <div className="flex items-center justify-between gap-3 md:col-span-2 md:justify-end">
-                  <span className="text-xs font-medium text-muted">
-                    {row.meta}
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-            ))}
+          {/* 3. Minimal Bento Grid with 2. Glowing Edge */}
+          <div className="mt-10 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+            {DIRECTORY_ROWS.map((row, idx) => {
+              const spanClass =
+                idx === 0
+                  ? "md:col-span-6 lg:col-span-7"
+                  : idx === 1
+                  ? "md:col-span-3 lg:col-span-5"
+                  : idx === 2
+                  ? "md:col-span-3 lg:col-span-4"
+                  : idx === 3
+                  ? "md:col-span-3 lg:col-span-4"
+                  : idx === 4
+                  ? "md:col-span-3 lg:col-span-4"
+                  : "md:col-span-6 lg:col-span-12";
+
+              return (
+                <Link
+                  key={row.href}
+                  href={row.href}
+                  prefetch={true}
+                  className={`sd-glow-edge focus-royal group flex flex-col justify-between bg-surface p-6 transition-colors duration-150 ${spanClass}`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-code text-xs font-medium text-brand-text">
+                      {row.index}
+                    </span>
+                    <span className="text-xs font-medium text-muted">
+                      {row.meta}
+                    </span>
+                  </div>
+                  <div className="mt-6 flex items-end justify-between gap-4">
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-lg font-medium text-ink">
+                        {row.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-[52ch] text-sm leading-relaxed text-muted">
+                        {row.description}
+                      </p>
+                    </div>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-ink transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand-text"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-2.5">

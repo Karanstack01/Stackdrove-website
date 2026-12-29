@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useDiscoveryCall } from "@/components/DiscoveryCallProvider";
 import { CustomSelect } from "@/components/ui/CustomSelect";
@@ -43,6 +43,8 @@ const INITIAL_STATE: FormState = {
 
 export function ContactForm() {
   const pathname = usePathname();
+  const router = useRouter();
+  const formStartedAtRef = useRef<number>(0);
   const { openDiscoveryModal } = useDiscoveryCall();
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [submitting, setSubmitting] = useState(false);
@@ -52,6 +54,10 @@ export function ContactForm() {
     referenceId: string;
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -79,6 +85,7 @@ export function ContactForm() {
           leadType: "business_inquiry",
           timezone: "IST (UTC+05:30)",
           sourcePage: `${pathname === "/" ? "Home (/)" : pathname || "/contact"} — Business Inquiry Form`,
+          formStartedAt: formStartedAtRef.current || undefined,
         }),
       });
       const data = await response.json();
@@ -91,8 +98,13 @@ export function ContactForm() {
         return;
       }
 
-      setSuccess({ referenceId: data.referenceId, message: data.message });
       setForm(INITIAL_STATE);
+      formStartedAtRef.current = Date.now();
+      const params = new URLSearchParams({
+        ref: String(data.referenceId || ""),
+        type: "business_inquiry",
+      });
+      router.push(`/thank-you?${params.toString()}`);
     } catch {
       setServerError(
         `Network error while sending inquiry. You can email us directly at ${SITE_CONFIG.email}.`

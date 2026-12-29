@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileCheck2 } from "lucide-react";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
@@ -16,19 +17,34 @@ export default function HowWeWorkPage() {
   return (
     <>
       {/* Hero */}
-      <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
-            Engineering Methodology
-          </p>
-          <h1 className="font-heading mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            We understand the business first, then engineer systems that make it run better.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
-            Software alone does not fix disorganized operations. Our eight-stage
-            methodology keeps business reality at the center of every architecture,
-            automation, and deployment decision.
-          </p>
+      <section className="ambient-dark relative overflow-hidden pb-12 pt-24 text-white sm:pb-14 sm:pt-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="font-heading text-xs font-semibold tracking-[0.01em] text-brand-text">
+              Engineering Methodology
+            </p>
+            <h1 className="font-heading mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">
+              We understand the business first, then engineer systems that make it run better.
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
+              Software alone does not fix disorganized operations. Our eight-stage
+              methodology keeps business reality at the center of every architecture,
+              automation, and deployment decision.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[var(--sd-shadow-card)]">
+              <Image
+                src="/brand/stackdrove-process-whiteboard.jpg"
+                alt="StackDrove engineer mapping Process to Automation and Integration to Scale on a whiteboard"
+                width={1200}
+                height={675}
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

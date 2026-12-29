@@ -23,6 +23,7 @@ export type ModuleKey = "overview" | "crm" | "hrms" | "invoice" | "workflow";
 interface HeroOperationsPreviewProps {
   activeModule?: ModuleKey;
   onModuleChange?: (next: ModuleKey) => void;
+  embedded?: boolean;
 }
 
 type TimeRange = "7D" | "30D" | "90D";
@@ -143,6 +144,7 @@ const INITIAL_FEED: FeedEntry[] = [
 export function HeroOperationsPreview({
   activeModule,
   onModuleChange,
+  embedded = false,
 }: HeroOperationsPreviewProps) {
   const [internalActive, setInternalActive] = useState<ModuleKey>("overview");
   const active = activeModule ?? internalActive;
@@ -271,28 +273,47 @@ export function HeroOperationsPreview({
   };
 
   return (
-    <div id="live-workspace" className="relative mx-auto w-full max-w-5xl scroll-mt-24">
-      <div className="sd-card-face-glow relative overflow-hidden rounded-[22px] bg-[var(--sd-surface)] text-[var(--sd-text)]">
+    <div
+      id={embedded ? undefined : "live-workspace"}
+      className={
+        embedded
+          ? "relative h-full w-full"
+          : "relative mx-auto w-full max-w-5xl scroll-mt-24"
+      }
+    >
+      <div
+        className={
+          embedded
+            ? "relative flex h-full flex-col overflow-hidden bg-[var(--sd-surface)] text-[var(--sd-text)]"
+            : "sd-card-face-glow relative overflow-hidden rounded-[22px] bg-[var(--sd-surface)] text-[var(--sd-text)]"
+        }
+      >
         {/* Top Window Chrome — subtle warm theme bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-brand/45" />
-            <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-            <span className="ml-2 font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)]">
-              StackDrove Operations Workspace
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] ${
+            embedded ? "px-3.5 py-2 sm:px-4 sm:py-2" : "px-3.5 py-2.5 sm:px-4 sm:py-3"
+          }`}
+        >
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)] sm:h-2.5 sm:w-2.5" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-brand/45 sm:h-2.5 sm:w-2.5" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-brand sm:h-2.5 sm:w-2.5" />
+            <span className="ml-1 truncate font-heading text-xs font-semibold tracking-wider text-[var(--sd-text)] sm:ml-2">
+              <span className="sm:hidden">Operations Workspace</span>
+              <span className="hidden sm:inline">StackDrove Operations Workspace</span>
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/30 bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-text">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/30 bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-text sm:px-2.5 sm:text-xs">
               <span className="sd-pulse h-1.5 w-1.5 rounded-full bg-brand" />
-              Interactive Sandbox
+              <span className="sm:hidden">Live</span>
+              <span className="hidden sm:inline">Interactive Sandbox</span>
             </span>
             <button
               type="button"
               onClick={resetSandbox}
               aria-label="Reset sample data"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-muted)] transition-colors hover:border-brand/50 hover:text-brand-text"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--sd-muted)] transition-colors hover:border-brand/50 hover:text-brand-text"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Reset</span>
@@ -301,9 +322,15 @@ export function HeroOperationsPreview({
         </div>
 
         {/* 3-Pane Theme-Tinted Executive Dashboard */}
-        <div className="grid lg:grid-cols-12">
+        <div
+          className={
+            embedded
+              ? "grid min-h-0 flex-1 lg:grid-cols-12"
+              : "grid lg:grid-cols-12"
+          }
+        >
           {/* LEFT PANE: Subtle tinted Module Sidebar with Solar Ember active highlight */}
-          <aside className="flex gap-1.5 overflow-x-auto border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] p-3 no-scrollbar lg:col-span-2 lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
+          <aside className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] p-2.5 no-scrollbar sm:p-3 lg:col-span-2 lg:h-full lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
             <p className="mb-1.5 hidden px-2.5 text-xs font-semibold tracking-wider text-[var(--sd-muted)] lg:block">
               Modules
             </p>
@@ -325,7 +352,7 @@ export function HeroOperationsPreview({
                   key={tab.key}
                   type="button"
                   onClick={() => setActive(tab.key)}
-                  className={`focus-royal relative inline-flex shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-150 ${
+                  className={`focus-royal relative inline-flex min-h-[40px] shrink-0 snap-start items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-150 ${
                     isCurrent
                       ? "bg-brand-soft font-semibold text-ink shadow-xs ring-1 ring-brand/40"
                       : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface)]/80 hover:text-[var(--sd-text)]"
@@ -369,15 +396,22 @@ export function HeroOperationsPreview({
           </aside>
 
           {/* CENTER PANE: Dynamic Interactive Views */}
-          <div key={active} className="sd-panel-in p-4 sm:p-5 lg:col-span-7">
+          <div
+            key={active}
+            className={`sd-panel-in no-scrollbar lg:col-span-7 ${
+              embedded
+                ? "p-2.5 sm:p-3 lg:h-full lg:overflow-y-auto"
+                : "p-4 sm:p-5"
+            }`}
+          >
             {active === "overview" && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className={embedded ? "space-y-2.5" : "space-y-4"}>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {[
                     { k: "Open Deals", v: `${openDealsCount} active`, icon: Briefcase, target: "crm" as ModuleKey },
-                    { k: "HR Approvals", v: `${pendingApprovals} pending`, icon: Users, target: "hrms" as ModuleKey },
+                    { k: "Approvals", v: `${pendingApprovals} pending`, icon: Users, target: "hrms" as ModuleKey },
                     { k: "Invoices", v: `${activeInvoices} tracked`, icon: FileText, target: "invoice" as ModuleKey },
-                    { k: "Rules Active", v: `${enabledRules} / ${rules.length}`, icon: Database, target: "workflow" as ModuleKey },
+                    { k: "Rules", v: `${enabledRules} / ${rules.length} ON`, icon: Database, target: "workflow" as ModuleKey },
                   ].map((tile) => {
                     const Icon = tile.icon;
                     return (
@@ -385,13 +419,13 @@ export function HeroOperationsPreview({
                         key={tile.k}
                         type="button"
                         onClick={() => setActive(tile.target)}
-                        className="focus-royal group rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-[var(--sd-surface)] hover:shadow-xs"
+                        className="focus-royal group min-w-0 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-[var(--sd-surface)] hover:shadow-xs"
                       >
-                        <div className="flex items-center justify-between text-[var(--sd-muted)]">
-                          <span className="text-xs font-medium">{tile.k}</span>
-                          <Icon className="h-3.5 w-3.5 text-[var(--sd-muted)] transition-colors group-hover:text-brand-text" aria-hidden="true" />
+                        <div className="flex items-center justify-between gap-1.5 text-[var(--sd-muted)]">
+                          <span className="truncate text-[11px] font-medium">{tile.k}</span>
+                          <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--sd-muted)] transition-colors group-hover:text-brand-text" aria-hidden="true" />
                         </div>
-                        <p className="font-heading mt-1.5 text-sm font-semibold text-[var(--sd-text)]">
+                        <p className="font-heading mt-1 truncate text-[13px] font-semibold text-[var(--sd-text)]">
                           {tile.v}
                         </p>
                       </button>
@@ -401,7 +435,7 @@ export function HeroOperationsPreview({
 
                 <div className="grid gap-3 sm:grid-cols-12">
                   <div className="rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5 sm:col-span-7">
-                    <div className="mb-3 flex items-center justify-between gap-2">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[var(--sd-text)]">
                         Operational Rhythm
                       </span>
@@ -423,7 +457,7 @@ export function HeroOperationsPreview({
                       </div>
                     </div>
 
-                    <div className="flex h-24 items-end gap-2">
+                    <div className={embedded ? "flex h-20 items-end gap-1.5" : "flex h-24 items-end gap-2"}>
                       {currentBars.map((bar) => {
                         const isSel = selectedBar === bar.label;
                         return (
@@ -431,9 +465,9 @@ export function HeroOperationsPreview({
                             key={bar.label}
                             type="button"
                             onClick={() => setSelectedBar(bar.label)}
-                            className="focus-royal group flex flex-1 flex-col items-center gap-1.5 rounded-md"
+                            className="focus-royal group flex flex-1 flex-col items-center gap-1 rounded-md"
                           >
-                            <div className="flex h-20 w-full items-end rounded-md bg-[var(--sd-surface-2)]/70 p-0.5">
+                            <div className={`flex w-full items-end rounded-md bg-[var(--sd-surface-2)]/70 p-0.5 ${embedded ? "h-16" : "h-20"}`}>
                               <div
                                 className={`w-full rounded-[4px] transition-[background-color,height,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                   isSel
@@ -506,16 +540,16 @@ export function HeroOperationsPreview({
                           strokeLinecap="round"
                         />
                       </svg>
-                      <ul className="space-y-1.5 text-xs text-[var(--sd-muted)]">
-                        <li className="flex items-center gap-1.5">
+                      <ul className="min-w-0 space-y-1.5 text-xs text-[var(--sd-muted)]">
+                        <li className="flex items-center gap-1.5 whitespace-nowrap">
                           <span className="h-2 w-2 shrink-0 rounded-full bg-brand" />
                           <span>Rules: {enabledRules} ON</span>
                         </li>
-                        <li className="flex items-center gap-1.5">
+                        <li className="flex items-center gap-1.5 whitespace-nowrap">
                           <span className="h-2 w-2 shrink-0 rounded-full bg-[#78716C]" />
                           <span>Deals: {wonDealsCount} won</span>
                         </li>
-                        <li className="flex items-center gap-1.5">
+                        <li className="flex items-center gap-1.5 whitespace-nowrap">
                           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--sd-border-strong)]" />
                           <span>Modular scope</span>
                         </li>
@@ -527,20 +561,20 @@ export function HeroOperationsPreview({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3.5">
-                  <div className="mb-2.5 flex items-center justify-between">
+                <div className="rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] p-3">
+                  <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-semibold text-[var(--sd-text)]">
                       Connected Workflow Pipeline
                     </span>
                     <Activity className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                   </div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                  <div className="flex flex-wrap items-center gap-1 text-[11px]">
                     {(
                       [
                         ["Lead Intake", "crm"],
                         ["CRM Stage", "crm"],
-                        ["HR Approval", "hrms"],
-                        ["Invoice Alert", "invoice"],
+                        ["Approval", "hrms"],
+                        ["Alert", "invoice"],
                         ["Rule Engine", "workflow"],
                       ] as const
                     ).map(([node, target], idx, arr) => (
@@ -548,7 +582,7 @@ export function HeroOperationsPreview({
                         <button
                           type="button"
                           onClick={() => setActive(target)}
-                          className={`whitespace-nowrap rounded-md px-2 py-1 font-semibold transition-colors ${
+                          className={`whitespace-nowrap rounded-md px-2 py-1 font-medium transition-colors ${
                             idx === arr.length - 1
                               ? "bg-brand text-brand-ink shadow-[0_4px_12px_-4px_rgba(234,88,12,0.55)] hover:bg-brand-hover"
                               : "border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text)] hover:border-brand/50 hover:text-brand-text"
@@ -830,9 +864,13 @@ export function HeroOperationsPreview({
             )}
           </div>
 
-          {/* RIGHT PANE: Tinted Live Activity Feed */}
-          <aside className="hidden border-l border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] p-3.5 lg:col-span-3 lg:block">
-            <div className="mb-3 flex items-center justify-between border-b border-[var(--sd-border)] pb-2">
+          {/* RIGHT PANE: Tinted Live Activity Feed (visible on mobile as compact feed too!) */}
+          <aside
+            className={`no-scrollbar border-t border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] lg:col-span-3 lg:border-l lg:border-t-0 ${
+              embedded ? "p-2.5 lg:h-full lg:overflow-y-auto" : "p-3.5"
+            }`}
+          >
+            <div className="mb-2.5 flex items-center justify-between border-b border-[var(--sd-border)] pb-2 lg:mb-3">
               <span className="text-xs font-semibold tracking-wider text-[var(--sd-text)]">
                 Live Activity Feed
               </span>
@@ -841,13 +879,15 @@ export function HeroOperationsPreview({
                 Live
               </span>
             </div>
-            <div className="space-y-2.5">
-              {feed.map((item) => {
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 lg:gap-2.5">
+              {feed.map((item, idx) => {
                 const Icon = feedIcon(item.module);
                 return (
                   <div
                     key={item.id}
-                    className="sd-panel-in rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] p-2.5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-brand/40"
+                    className={`sd-panel-in rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface)] p-2.5 transition-[transform,border-color,box-shadow] duration-200 lg:hover:-translate-y-0.5 lg:hover:border-brand/40 ${
+                      idx >= 2 ? "hidden sm:block" : ""
+                    }`}
                   >
                     <div className="flex items-start gap-2">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-text">

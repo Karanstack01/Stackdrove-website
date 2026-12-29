@@ -17,6 +17,10 @@ import {
   Workflow,
 } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
+import {
+  BendingFrame,
+  ColorStackFrame,
+} from "@/components/motion/MotionShowcaseEffects";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 
 interface Chapter {
@@ -93,30 +97,30 @@ function ChapterVisual({ index }: { index: number }) {
   if (index === 0) {
     // Chapter 01 — Fragmented sprawl visual
     return (
-      <div className="sd-scene-in relative flex h-full min-h-[336px] flex-col justify-between p-6 sm:p-8">
-        <div className="flex items-center justify-between text-xs">
+      <div className="sd-scene-in relative flex h-full min-h-[280px] flex-col justify-between p-4 sm:min-h-[336px] sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)]">
-            <AlertTriangle className="h-3.5 w-3.5 text-ink " aria-hidden="true" />
-            Before StackDrove · Fragmented Tools
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
+            <span>Before StackDrove · Fragmented Tools</span>
           </span>
           <span className="font-code text-xs text-[var(--sd-muted)]">
             4 disconnected sources
           </span>
         </div>
 
-        <div className="relative my-6 grid grid-cols-2 gap-3.5">
+        <div className="relative my-5 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:my-6 sm:gap-3.5">
           {[
-            { icon: FileSpreadsheet, label: "Leads_Final_v3.xlsx", note: "Outdated copy", rot: "-rotate-2" },
-            { icon: MessageSquare, label: "WhatsApp Chats", note: "Missed follow-up", rot: "rotate-2 translate-y-2" },
-            { icon: Mail, label: "HR Leave Emails", note: "Buried in inbox", rot: "rotate-1 -translate-y-1" },
-            { icon: Database, label: "Invoices_Track.csv", note: "Manual chasing", rot: "-rotate-2 translate-y-1" },
+            { icon: FileSpreadsheet, label: "Leads_Final_v3.xlsx", note: "Outdated copy", rot: "sm:-rotate-2" },
+            { icon: MessageSquare, label: "WhatsApp Chats", note: "Missed follow-up", rot: "sm:rotate-2 sm:translate-y-2" },
+            { icon: Mail, label: "HR Leave Emails", note: "Buried in inbox", rot: "sm:rotate-1 sm:-translate-y-1" },
+            { icon: Database, label: "Invoices_Track.csv", note: "Manual chasing", rot: "sm:-rotate-2 sm:translate-y-1" },
           ].map((card, i) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.label}
                 style={{ animationDelay: `${i * 70}ms` }}
-                className={`sd-card-drift rounded-2xl border border-dashed border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] p-4 shadow-sm ${card.rot}`}
+                className={`sd-card-drift rounded-2xl border border-dashed border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] p-3.5 shadow-sm sm:p-4 ${card.rot}`}
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--sd-surface-2)] text-[var(--sd-muted)]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +254,7 @@ function ChapterVisual({ index }: { index: number }) {
             <span className="sd-flow-horizontal absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-inverse to-transparent" />
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 text-xs">
+          <div className="grid grid-cols-1 gap-2 text-xs min-[420px]:grid-cols-3 sm:gap-2.5">
             {[
               ["Sheets API v4", "Row appended"],
               ["WhatsApp Cloud", "Alert queued"],
@@ -409,26 +413,26 @@ export function StoryJourney() {
     <section
       ref={sectionRef}
       id="story"
-      className="relative overflow-x-clip border-b border-line bg-canvas/45 py-20 sm:py-24"
+      className="relative overflow-x-clip border-b border-line bg-canvas/45 py-16 sm:py-22"
     >
       <SectionArtwork variant="systems" opacity="subtle" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        {/* Section Intro */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-ink ">
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        {/* Section Intro — left-aligned editorial */}
+        <div className="max-w-3xl text-left">
+          <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
             The StackDrove Story
           </p>
-          <h2 className="font-heading mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--sd-text)] sm:text-3xl">
+          <h2 className="font-heading mt-3 text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--sd-text)]">
             From manual friction to connected operational clarity
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--sd-muted)] sm:text-[15px]">
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[var(--sd-muted)]">
             Scroll through four chapters to see how StackDrove turns scattered
             daily work into calm, scalable business systems.
           </p>
         </div>
 
-        {/* Interactive Chapter Switcher Pills (Desktop & Mobile) */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        {/* Interactive Chapter Switcher Pills — left-aligned */}
+        <div className="no-scrollbar mt-10 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {CHAPTERS.map((ch, idx) => {
             const active = activeIndex === idx;
             return (
@@ -436,15 +440,15 @@ export function StoryJourney() {
                 key={ch.id}
                 type="button"
                 onClick={() => jumpToChapter(idx)}
-                className={`focus-royal inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ${
+                className={`focus-royal inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 ${
                   active
-                    ? "border-line-strong bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-sm"
+                    ? "border-brand/50 bg-brand-soft text-ink shadow-sm"
                     : "border-[var(--sd-border)] bg-transparent text-[var(--sd-muted)] hover:border-[var(--sd-border-strong)] hover:text-[var(--sd-text)]"
                 }`}
               >
                 <span
                   className={`font-code text-xs font-semibold ${
-                    active ? "text-ink" : "text-[var(--sd-muted)]"
+                    active ? "text-brand-text" : "text-[var(--sd-muted)]"
                   }`}
                 >
                   {ch.number}
@@ -456,18 +460,18 @@ export function StoryJourney() {
         </div>
 
         {/* 2-Column Sticky Narrative Layout */}
-        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* LEFT: Scrolling Story Chapters with Live Progress Spine */}
-          <div className="relative pl-7 lg:col-span-5">
+          <div className="relative pl-5 sm:pl-7 lg:col-span-5">
             {/* Background spine line */}
             <div
               aria-hidden="true"
-              className="absolute left-[11px] top-3 bottom-3 w-[2px] rounded-full bg-[var(--sd-border)]"
+              className="absolute left-[7px] top-3 bottom-3 w-[2px] rounded-full bg-[var(--sd-border)] sm:left-[11px]"
             >
               <div
                 ref={progressRef}
                 style={{ transform: "scaleY(0)" }}
-                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-ink via-ink to-muted will-change-transform"
+                className="h-full w-full origin-top rounded-full bg-gradient-to-b from-brand via-ink to-muted will-change-transform"
               />
             </div>
 
@@ -480,10 +484,10 @@ export function StoryJourney() {
                     ref={(el) => {
                       chapterRefs.current[idx] = el;
                     }}
-                    className={`relative transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-500 ${
+                    className={`relative transition-[opacity,transform] duration-400 ${
                       active
-                        ? "opacity-100 translate-x-0"
-                        : "opacity-65 lg:opacity-45 hover:opacity-85"
+                        ? "opacity-100"
+                        : "opacity-100 lg:opacity-45 lg:hover:opacity-85"
                     }`}
                   >
                     {/* Spine indicator dot */}
@@ -491,9 +495,9 @@ export function StoryJourney() {
                       type="button"
                       onClick={() => jumpToChapter(idx)}
                       aria-label={`Jump to ${ch.eyebrow}`}
-                      className={`focus-royal absolute -left-[25px] top-1.5 h-3.5 w-3.5 rounded-full border-2 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
+                      className={`focus-royal absolute -left-[20px] top-1.5 h-3.5 w-3.5 rounded-full border-2 transition-[background-color,border-color,transform,box-shadow] duration-300 sm:-left-[25px] ${
                         active
-                          ? "scale-125 border-ink bg-inverse shadow-sm"
+                          ? "scale-125 border-brand bg-brand shadow-sm"
                           : "border-[var(--sd-border-strong)] bg-[var(--sd-surface)]"
                       }`}
                     />
@@ -535,7 +539,7 @@ export function StoryJourney() {
                     </Link>
 
                     {/* Mobile / Tablet inline scene visual */}
-                    <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-sm lg:hidden">
+                    <div className="mt-6 overflow-hidden rounded-xl bg-[var(--sd-surface)] shadow-[var(--sd-shadow-card)] lg:hidden">
                       <ChapterVisual index={idx} />
                     </div>
                   </div>
@@ -546,38 +550,42 @@ export function StoryJourney() {
 
           {/* RIGHT: Sticky Morphing Visual Stage (Desktop lg+) */}
           <div className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
-            <div className="overflow-hidden rounded-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-sm">
-              <div className="flex items-center justify-between border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-5 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-muted)]/50" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-inverse" />
-                  <span className="ml-2 font-heading text-xs font-semibold text-[var(--sd-text)]">
-                    Chapter {CHAPTERS[activeIndex]?.number} ·{" "}
-                    {CHAPTERS[activeIndex]?.eyebrow.split("·")[1]?.trim()}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {CHAPTERS.map((c, idx) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => jumpToChapter(idx)}
-                      aria-label={`Show chapter ${c.number}`}
-                      className={`h-1.5 rounded-full transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ${
-                        activeIndex === idx
-                          ? "w-6 bg-inverse"
-                          : "w-1.5 bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
+            <BendingFrame maxDeg={1.8}>
+              <ColorStackFrame>
+                <div className="overflow-hidden rounded-xl bg-[var(--sd-surface)] shadow-[var(--sd-shadow-card)]">
+                  <div className="flex items-center justify-between border-b border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-5 py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-border-strong)]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--sd-muted)]/50" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-brand" />
+                      <span className="ml-2 font-heading text-xs font-medium text-[var(--sd-text)]">
+                        Chapter {CHAPTERS[activeIndex]?.number} ·{" "}
+                        {CHAPTERS[activeIndex]?.eyebrow.split("·")[1]?.trim()}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {CHAPTERS.map((c, idx) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => jumpToChapter(idx)}
+                          aria-label={`Show chapter ${c.number}`}
+                          className={`h-1.5 rounded-full transition-[background-color,width] duration-300 ${
+                            activeIndex === idx
+                              ? "w-6 bg-brand"
+                              : "w-1.5 bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
 
-              <div key={activeIndex}>
-                <ChapterVisual index={activeIndex} />
-              </div>
-            </div>
+                  <div key={activeIndex}>
+                    <ChapterVisual index={activeIndex} />
+                  </div>
+                </div>
+              </ColorStackFrame>
+            </BendingFrame>
           </div>
         </div>
       </div>

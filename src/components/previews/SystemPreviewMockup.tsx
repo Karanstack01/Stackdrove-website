@@ -1,9 +1,9 @@
 import {
   ArrowRight,
+  BarChart3,
   CheckCircle2,
   Clock,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import type { SystemItem } from "@/data/systems";
 
@@ -292,9 +292,9 @@ export function SystemPreviewMockup({
         {/* Mini Bar Chart for visual rhythm on detailed view */}
         {!isCompact && (
           <div className="rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface)] p-4">
-            <div className="mb-3 flex items-center justify-between text-xs font-semibold tracking-wider text-[var(--sd-text)]">
+            <div className="mb-3 flex items-center justify-between text-xs font-medium tracking-wide text-[var(--sd-text)]">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#1D1D1F]" />
+                <BarChart3 className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
                 Representative Operational Rhythm
               </span>
               <span className="text-[var(--sd-muted)]">Illustrative Layout</span>
@@ -306,8 +306,8 @@ export function SystemPreviewMockup({
                     <div
                       className={`w-full rounded-sm ${
                         idx === cfg.barSeries.length - 1
-                          ? "bg-[#1D1D1F]"
-                          : "bg-[#6E6E73]/65 dark:bg-[#8E8E93]/55"
+                          ? "bg-brand"
+                          : "bg-[#6E6E73]/55 dark:bg-[#8E8E93]/45"
                       }`}
                       style={{ height: `${height}%` }}
                     />

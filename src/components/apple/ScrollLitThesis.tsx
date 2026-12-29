@@ -1,6 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import {
+  BendingFrame,
+  ColorStackFrame,
+} from "@/components/motion/MotionShowcaseEffects";
+import { Reveal } from "@/components/Reveal";
 
 const WORDS =
   "Every hour spent chasing spreadsheets is time away from growing your business. We fix the process first, then build the system around it.".split(
@@ -49,34 +55,55 @@ export function ScrollLitThesis() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 border-b border-line bg-canvas/55 py-24 backdrop-blur-[1px] sm:py-32"
+      className="relative z-10 border-b border-line bg-canvas/55 py-18 backdrop-blur-[1px] sm:py-24"
     >
-      <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <p className="font-heading text-[clamp(1.65rem,3.4vw,2.75rem)] font-medium leading-[1.24] tracking-[-0.025em] text-ink">
-          <span className="mr-1 inline-block text-muted">&ldquo;</span>
-          {WORDS.map((word, idx) => {
-            const threshold = idx / Math.max(1, WORDS.length - 1);
-            const lit = Math.min(
-              1,
-              Math.max(0, (progress - threshold * 0.82) / 0.22)
-            );
-            const opacity = 0.24 + lit * 0.76;
-            return (
-              <span
-                key={`${word}-${idx}`}
-                style={{ opacity }}
-                className="inline-block mr-[0.26em] transition-opacity duration-150 will-change-[opacity]"
-              >
-                {word}
-              </span>
-            );
-          })}
-          <span className="inline-block text-muted">&rdquo;</span>
-        </p>
+      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+        <div className="lg:col-span-7">
+          <p className="font-heading max-w-3xl text-left text-[clamp(1.85rem,3.6vw,3.1rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink">
+            <span className="mr-1 inline-block text-brand-text">&ldquo;</span>
+            {WORDS.map((word, idx) => {
+              const threshold = idx / Math.max(1, WORDS.length - 1);
+              const lit = Math.min(
+                1,
+                Math.max(0, (progress - threshold * 0.82) / 0.22)
+              );
+              const opacity = 0.24 + lit * 0.76;
+              return (
+                <span
+                  key={`${word}-${idx}`}
+                  style={{ opacity }}
+                  className="mr-[0.26em] inline-block transition-opacity duration-150 will-change-[opacity]"
+                >
+                  {word}
+                </span>
+              );
+            })}
+            <span className="inline-block text-brand-text">&rdquo;</span>
+          </p>
 
-        <p className="font-code mt-8 text-xs tracking-[0.02em] text-muted">
-          StackDrove Engineering Principle
-        </p>
+          <p className="font-code mt-7 text-xs tracking-[0.02em] text-muted">
+            StackDrove Engineering Principle
+          </p>
+        </div>
+
+        <div className="lg:col-span-5">
+          <Reveal variant="sweep" className="rounded-xl">
+            <BendingFrame maxDeg={3.2}>
+              <ColorStackFrame>
+                <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                  <Image
+                    src="/brand/stackdrove-process-whiteboard.jpg"
+                    alt="Systems engineer mapping Process to Automation and Integration to Scale on a whiteboard with workflow notes"
+                    width={1200}
+                    height={675}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  />
+                </div>
+              </ColorStackFrame>
+            </BendingFrame>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -54,8 +54,8 @@ export function FooterPipelineShowcase() {
     >
       {/* Compact single-line header */}
       <div className="relative z-20 mx-auto mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 text-center">
-        <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F] dark:text-[#FFFFFF]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] sd-pulse" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold tracking-[0.01em] text-ink">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand sd-pulse" aria-hidden="true" />
           <span>Operations Engine</span>
         </span>
         <span className="text-[var(--sd-border-strong)]" aria-hidden="true">·</span>
@@ -83,7 +83,7 @@ export function FooterPipelineShowcase() {
             <path d="M142 0 V132" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.4" />
             <path
               d="M120 0 V132"
-              stroke="#FFFFFF"
+              stroke="#EA580C"
               strokeWidth="1.8"
               strokeDasharray="14 118"
               className="sd-trace-pulse"
@@ -151,8 +151,8 @@ export function FooterPipelineShowcase() {
                     aria-hidden="true"
                   />
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#FFFFFF]">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                   <span className="truncate">{card.status}</span>
                 </span>
               </div>

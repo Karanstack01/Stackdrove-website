@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -9,6 +10,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
+import {
+  BendingFrame,
+  ColorStackFrame,
+} from "@/components/motion/MotionShowcaseEffects";
+import { Reveal } from "@/components/Reveal";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -80,12 +86,12 @@ export function ControlFeatureShowcase() {
   const pillarIdx = activeIdx >= 2 ? 1 : 0;
 
   return (
-    <section className="relative overflow-x-clip border-b border-line bg-canvas/45 py-24 sm:py-32">
+    <section className="relative overflow-x-clip border-b border-line bg-canvas/45 py-16 sm:py-22">
       <SectionArtwork variant="architecture" opacity="balanced" />
       <div className="relative mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-10">
         {/* Left Sticky Column */}
         <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
-          <h2 className="font-heading text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+          <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
             Run complex operations without the guesswork
           </h2>
 
@@ -104,7 +110,7 @@ export function ControlFeatureShowcase() {
                     active ? "opacity-100" : "opacity-45"
                   }`}
                 >
-                  <p className="font-heading text-sm font-semibold text-ink">
+                  <p className="font-heading text-sm font-medium text-ink">
                     {pillar.label}
                   </p>
                   <p className="mt-0.5 text-sm text-muted">{pillar.note}</p>
@@ -112,14 +118,45 @@ export function ControlFeatureShowcase() {
               );
             })}
           </div>
+
+          <div className="mt-8 hidden max-w-[460px] lg:block">
+            <Reveal variant="sweep" className="rounded-xl">
+              <BendingFrame maxDeg={3}>
+                <ColorStackFrame>
+                  <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                    <Image
+                      src="/brand/stackdrove-dashboard-laptop.jpg"
+                      alt="StackDrove Operations Overview dashboard running on a MacBook with live task status and KPI cards"
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 1024px) 100vw, 460px"
+                      className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </ColorStackFrame>
+              </BendingFrame>
+            </Reveal>
+          </div>
+
+          <div className="mt-7 hidden lg:block">
+            <DiscoveryCallTrigger
+              sourceLabel="Control Showcase — Discuss Your System"
+              className="focus-royal group inline-flex min-h-[48px] items-center justify-between gap-4 rounded-lg bg-brand px-6 py-3.5 text-left text-brand-ink shadow-[var(--sd-shadow-btn)] transition-colors duration-150 hover:bg-brand-hover"
+            >
+              <span className="font-heading text-sm font-medium sm:text-base">
+                {SITE_CONFIG.primaryCtaLabel}
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </DiscoveryCallTrigger>
+          </div>
         </div>
 
-        {/* Right Stacked Scroll-Activated Monochrome Cards */}
-        <div className="min-w-0 space-y-4 lg:col-span-7">
+        {/* 5. Stacking Panels — cards glide up & stack cleanly on scroll (desktop lg+) */}
+        <div className="min-w-0 space-y-5 pb-4 lg:col-span-7 lg:space-y-6">
           {FEATURES.map((item, idx) => {
             const Icon = item.icon;
-            const isFocus = idx <= activeIdx;
             const isCurrent = idx === activeIdx;
+            const stickyTop = 104 + idx * 18;
             return (
               <div
                 key={item.id}
@@ -127,48 +164,50 @@ export function ControlFeatureShowcase() {
                   cardRefs.current[idx] = el;
                 }}
                 onMouseEnter={() => setActiveIdx(idx)}
-                className={`rounded-2xl border p-6 transition-[opacity,background-color,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-7 ${
-                  isCurrent
-                    ? "border-line-strong bg-surface opacity-100"
-                    : isFocus
-                    ? "border-line bg-surface-2 opacity-95"
-                    : "border-line bg-surface-2 opacity-60"
+                style={{ top: `${stickyTop}px`, zIndex: idx + 1 }}
+                className={`sd-glow-edge bg-surface p-6 shadow-[var(--sd-shadow-card)] transition-[border-color,box-shadow] duration-200 sm:p-7 lg:sticky ${
+                  isCurrent ? "border-brand/35" : ""
                 }`}
               >
-                <div className="flex items-start gap-4 sm:gap-5">
-                  <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
-                      isCurrent
-                        ? "border-brand bg-brand text-brand-ink"
-                        : "border-line-strong bg-surface text-ink"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-lg font-semibold leading-snug text-ink sm:text-xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-muted">
-                      {item.description}
-                    </p>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <span
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 ${
+                        isCurrent
+                          ? "bg-brand text-brand-ink"
+                          : "bg-surface-2 text-ink"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-lg font-medium leading-snug text-ink sm:text-xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-muted">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
+                  <span className="font-code shrink-0 text-xs font-medium text-muted">
+                    0{idx + 1}
+                  </span>
                 </div>
               </div>
             );
           })}
 
-          <DiscoveryCallTrigger
-            sourceLabel="Control Showcase — Discuss Your System"
-            className="focus-royal group flex w-full items-center justify-between gap-4 rounded-2xl border border-brand bg-brand px-6 py-4 text-left text-brand-ink transition-colors duration-200 hover:bg-brand-hover"
-          >
-            <span className="font-heading text-sm font-semibold sm:text-base">
-              {SITE_CONFIG.primaryCtaLabel}
-            </span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </DiscoveryCallTrigger>
+          <div className="pt-2 lg:hidden">
+            <DiscoveryCallTrigger
+              sourceLabel="Control Showcase — Discuss Your System"
+              className="focus-royal group inline-flex min-h-[48px] w-full items-center justify-between gap-4 rounded-lg bg-brand px-6 py-3.5 text-left text-brand-ink shadow-[var(--sd-shadow-btn)] transition-colors duration-150 hover:bg-brand-hover sm:w-auto sm:min-w-[260px]"
+            >
+              <span className="font-heading text-sm font-medium sm:text-base">
+                {SITE_CONFIG.primaryCtaLabel}
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </DiscoveryCallTrigger>
+          </div>
         </div>
       </div>
     </section>

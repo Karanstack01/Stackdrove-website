@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
 import { IconResolver } from "@/components/IconResolver";
+import { ColorStackFrame } from "@/components/motion/MotionShowcaseEffects";
 import { ServiceInteractiveCard } from "@/components/ui/ServiceInteractiveCard";
 import { CORE_SERVICES } from "@/data/services";
 import { getSystemBySlug } from "@/data/systems";
@@ -18,28 +20,45 @@ export default function ServicesPage() {
   return (
     <>
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F] dark:text-[#FFFFFF]">
-            Services
-          </p>
-          <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            How StackDrove engineers stronger business operations
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D1D1D6] sm:text-lg">
-            We combine process optimization, workflow automation, custom systems
-            engineering, and operational intelligence—so technology serves the
-            business instead of creating new friction.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {CORE_SERVICES.map((service) => (
-              <a
-                key={service.id}
-                href={`#${service.id}`}
-                className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#D1D1D6] transition-colors hover:border-[#1D1D1F]/60 hover:text-white"
-              >
-                {service.order}. {service.shortTitle}
-              </a>
-            ))}
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="font-heading text-xs font-semibold tracking-[0.04em] text-brand-text">
+              Services
+            </p>
+            <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+              How StackDrove engineers stronger business operations
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D1D1D6] sm:text-lg">
+              We combine process optimization, workflow automation, custom systems
+              engineering, and operational intelligence—so technology serves the
+              business instead of creating new friction.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {CORE_SERVICES.map((service) => (
+                <a
+                  key={service.id}
+                  href={`#${service.id}`}
+                  className="glass-pill-dark rounded-full px-3.5 py-1.5 text-xs font-medium text-[#D1D1D6] transition-colors hover:border-brand/60 hover:text-white"
+                >
+                  {service.order}. {service.shortTitle}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <ColorStackFrame>
+              <div className="overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                <Image
+                  src="/brand/stackdrove-architecture-monitors.jpg"
+                  alt="Systems engineer building automated workflows and custom code on dual displays"
+                  width={1200}
+                  height={675}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="aspect-[16/9] w-full scale-[1.09] object-cover object-center"
+                />
+              </div>
+            </ColorStackFrame>
           </div>
         </div>
       </section>

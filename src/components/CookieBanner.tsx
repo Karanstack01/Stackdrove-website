@@ -73,14 +73,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="btn-sheen whitespace-nowrap rounded-full bg-brand px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-brand-hover dark:bg-[#FFFFFF] dark:text-[#000000] dark:hover:bg-[#E5E5EA]"
+              className="btn-sheen min-h-[40px] whitespace-nowrap rounded-full bg-brand px-4 py-2 text-xs font-semibold tracking-wide text-brand-ink transition-colors hover:bg-brand-hover"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => handleChoice("essential")}
-              className="whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F] dark:hover:border-[#FFFFFF]"
+              className="min-h-[40px] whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-brand/60"
             >
               Essential Only
             </button>

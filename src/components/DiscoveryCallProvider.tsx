@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import {
@@ -83,6 +84,8 @@ export function DiscoveryCallProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const formStartedAtRef = useRef<number>(0);
   const [open, setOpen] = useState(false);
   const [sourceLabel, setSourceLabel] = useState("Discovery Call Modal");
   const [form, setForm] = useState<ModalFormState>(INITIAL_FORM);
@@ -99,6 +102,7 @@ export function DiscoveryCallProvider({
       setSuccess(null);
       setServerError(null);
       setFieldErrors({});
+      formStartedAtRef.current = Date.now();
       setSourceLabel(originLabel || "Discovery Call Modal");
       if (defaultService) {
         setForm((prev) => ({ ...prev, serviceRequired: defaultService }));
@@ -155,6 +159,7 @@ export function DiscoveryCallProvider({
           leadType: "discovery_call",
           timezone: "IST (UTC+05:30)",
           sourcePage: `${pathname === "/" ? "Home (/)" : pathname} — ${sourceLabel}`,
+          formStartedAt: formStartedAtRef.current || undefined,
         }),
       });
       const data = await response.json();
@@ -167,8 +172,13 @@ export function DiscoveryCallProvider({
         return;
       }
 
-      setSuccess({ referenceId: data.referenceId, message: data.message });
       setForm(INITIAL_FORM);
+      setOpen(false);
+      const params = new URLSearchParams({
+        ref: String(data.referenceId || ""),
+        type: "discovery_call",
+      });
+      router.push(`/thank-you?${params.toString()}`);
     } catch {
       setServerError(
         `Network error. You can also email us at ${SITE_CONFIG.email}.`
@@ -180,7 +190,7 @@ export function DiscoveryCallProvider({
 
   // Minimal flat soft-ivory inputs — calm borders only on focus or error
   const inputClass = (name: string) =>
-    `min-h-[42px] w-full rounded-lg border px-3 py-2 text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
+    `min-h-[44px] w-full rounded-lg border px-3 py-2 text-base sm:min-h-[42px] sm:text-[13px] text-[var(--sd-text)] placeholder:text-[var(--sd-muted)]/65 focus:outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ${
       fieldErrors[name]
         ? "sd-field-shake border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-2 focus:ring-red-500/15 dark:bg-red-950/20"
         : "border-transparent bg-[var(--sd-input-bg)] hover:border-[var(--sd-border-strong)] focus:border-[#1D1D1F] focus:bg-[var(--sd-surface)] focus:ring-2 focus:ring-[#1D1D1F]/12 dark:focus:border-[#FFFFFF] dark:focus:ring-[#FFFFFF]/18"
@@ -213,7 +223,7 @@ export function DiscoveryCallProvider({
           role="dialog"
           aria-modal="true"
           aria-labelledby="discovery-modal-title"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-6"
         >
           {/* Backdrop */}
           <div
@@ -222,8 +232,8 @@ export function DiscoveryCallProvider({
             aria-hidden="true"
           />
 
-          {/* Minimal 2-column booking dialog */}
-          <div className="sd-modal-in no-scrollbar relative max-h-[90svh] w-full max-w-[824px] overflow-y-auto rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.38)] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
+          {/* Mobile bottom-sheet / Desktop 2-column booking dialog */}
+          <div className="sd-modal-in no-scrollbar relative max-h-[92svh] w-full max-w-[824px] overflow-y-auto overscroll-contain rounded-t-3xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.38)] sm:max-h-[90svh] sm:rounded-2xl dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)]">
             {/* Hairline top completion bar (zero text clutter) */}
             <div className="h-1 w-full bg-[var(--sd-surface-2)]">
               <div

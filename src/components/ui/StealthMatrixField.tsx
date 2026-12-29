@@ -33,13 +33,14 @@ export function StealthMatrixField() {
     let darkMix = targetDark;
     let lastNow = performance.now();
 
-    const STEP = 10; // crisp tight architectural dot spacing tuned for locked 60fps+
+    let step = 10; // Adaptive dot spacing: wider on mobile for cool battery-saving 60fps+
     const DOT_SIZE = 2; // tiny rectangular pixel dots
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      step = width < 640 ? 15 : width < 1024 ? 12 : 10;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -50,8 +51,8 @@ export function StealthMatrixField() {
     const drawFrame = (timeSec: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      const cols = Math.ceil(width / STEP);
-      const rows = Math.ceil(height / STEP);
+      const cols = Math.ceil(width / step);
+      const rows = Math.ceil(height / step);
       const halfCols = cols / 2;
 
       // Smoothly interpolate dot RGB & opacity between porcelain light & warm obsidian dark
@@ -72,7 +73,7 @@ export function StealthMatrixField() {
 
       for (let row = 0; row < rows; row++) {
         const ny = row / Math.max(1, rows); // 0 top -> 1 bottom
-        const y = row * STEP;
+        const y = row * step;
 
         // Strong cascade near top/upper-middle, gentle cathedral fade into bottom corners
         const topCurtain = Math.pow(1 - ny, 1.05);
@@ -86,7 +87,7 @@ export function StealthMatrixField() {
         const calmColLimit = cols * 0.42;
 
         for (let col = 0; col < cols; col++) {
-          const x = col * STEP;
+          const x = col * step;
 
           // Symmetrical mirrored horizontal coordinate (0 at center -> 1 at outer edges)
           const mx = Math.abs(col - halfCols) / Math.max(1, halfCols);

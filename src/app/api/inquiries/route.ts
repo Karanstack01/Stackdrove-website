@@ -77,8 +77,15 @@ export async function POST(request: Request) {
     );
   }
 
-  // Honeypot trap silently succeeds without forwarding
-  if (parsed.data.website) {
+  // Honeypot & fast-bot time-trap silently succeed without forwarding
+  const elapsedMs =
+    typeof parsed.data.formStartedAt === "number"
+      ? Date.now() - parsed.data.formStartedAt
+      : null;
+  const isSuspiciouslyFast =
+    elapsedMs !== null && elapsedMs >= 0 && elapsedMs < 1500;
+
+  if (parsed.data.website.trim().length > 0 || isSuspiciouslyFast) {
     return NextResponse.json({
       ok: true,
       referenceId: "SD-FILTERED",

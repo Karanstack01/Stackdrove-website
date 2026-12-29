@@ -1,6 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
+import {
+  BendingFrame,
+  ColorStackFrame,
+} from "@/components/motion/MotionShowcaseEffects";
+import { Reveal } from "@/components/Reveal";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -18,23 +24,23 @@ export function DiscoveryCtaBand({
   secondaryHref = "/contact",
 }: DiscoveryCtaBandProps) {
   return (
-    <section className="relative overflow-hidden border-t border-[var(--sd-border)] bg-canvas/45 py-16 text-[var(--sd-text)] sm:py-20">
+    <section className="relative overflow-hidden border-t border-[var(--sd-border)] bg-canvas/45 py-16 text-[var(--sd-text)] sm:py-24">
       <SectionArtwork variant="cta" opacity="rich" />
-      <div className="relative mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-line-strong bg-surface px-6 py-10 text-center shadow-sm sm:px-12 sm:py-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-text">
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+        <div className="max-w-2xl text-left lg:col-span-7">
+          <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
             Next Step
-          </div>
-          <h2 className="font-heading mt-5 text-2xl font-semibold tracking-tight text-[var(--sd-text)] sm:text-3xl">
+          </p>
+          <h2 className="font-heading mt-4 text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[var(--sd-text)]">
             {heading}
           </h2>
-          <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[var(--sd-muted)] sm:text-base">
+          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--sd-muted)]">
             {description}
           </p>
-          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
             <DiscoveryCallTrigger
               sourceLabel="CTA Band — Discovery Call"
-              className="focus-royal inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-ink transition-colors duration-150 hover:bg-brand-hover sm:w-auto"
+              className="focus-royal inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand px-7 py-3 text-sm font-medium text-brand-ink shadow-[var(--sd-shadow-btn)] transition-colors duration-150 hover:bg-brand-hover sm:w-auto"
             >
               <span>{SITE_CONFIG.shortCtaLabel}</span>
               <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -42,13 +48,13 @@ export function DiscoveryCtaBand({
             <Link
               href={secondaryHref}
               prefetch={true}
-              className="focus-royal inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] px-6 py-3 text-sm font-semibold text-[var(--sd-text)] transition-colors duration-150 hover:border-[var(--sd-text)]/40 hover:bg-[var(--sd-surface-2)] sm:w-auto"
+              className="focus-royal inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[var(--sd-muted)] underline decoration-[var(--sd-border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--sd-text)] hover:decoration-brand"
             >
               <span>{secondaryLabel}</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
-          <p className="mt-5 text-xs font-medium text-ink">
+          <p className="mt-7 text-xs font-medium text-ink">
             Limited weekly walkthrough slots. We respond within 1 business day.
           </p>
           <p className="mt-1.5 text-xs text-[var(--sd-muted)]">
@@ -68,6 +74,25 @@ export function DiscoveryCtaBand({
             </a>{" "}
             · {SITE_CONFIG.location}
           </p>
+        </div>
+
+        <div className="lg:col-span-5">
+          <Reveal variant="sweep" className="rounded-xl">
+            <BendingFrame maxDeg={3.2}>
+              <ColorStackFrame>
+                <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                  <Image
+                    src="/brand/stackdrove-hands-laptop.jpg"
+                    alt="Systems engineer working at a laptop beside a StackDrove ceramic mug"
+                    width={1200}
+                    height={675}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  />
+                </div>
+              </ColorStackFrame>
+            </BendingFrame>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -242,7 +242,7 @@ export function InteractiveWideWordmark() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerDown={handleTap}
-      className="relative w-full select-none overflow-hidden px-3 pb-3 pt-4 sm:px-5 sm:pb-4 sm:pt-6 lg:px-6 lg:pt-8"
+      className="relative w-full select-none touch-pan-y overflow-hidden px-3 pb-2.5 pt-2 sm:px-5 sm:pb-3 sm:pt-3 lg:px-6"
     >
       <Link
         href="/"
@@ -261,7 +261,7 @@ export function InteractiveWideWordmark() {
             width={512}
             height={512}
             unoptimized
-            className="sd-logo-for-light h-[clamp(1.85rem,7.2vw,6.8rem)] w-auto object-contain"
+            className="sd-logo-for-light h-[clamp(1.3rem,4.8vw,4.5rem)] w-auto object-contain"
           />
           <Image
             src="/brand/sd-symbol-light.png"
@@ -269,14 +269,14 @@ export function InteractiveWideWordmark() {
             width={512}
             height={512}
             unoptimized
-            className="sd-logo-for-dark h-[clamp(1.85rem,7.2vw,6.8rem)] w-auto object-contain"
+            className="sd-logo-for-dark h-[clamp(1.3rem,4.8vw,4.5rem)] w-auto object-contain"
           />
         </span>
 
         {/* Full-width interactive dual-sliced kinetic wordmark */}
         <span
           aria-hidden="true"
-          className="font-heading flex flex-1 items-center justify-between text-[clamp(1.8rem,9.2vw,8.8rem)] font-semibold leading-[0.86] tracking-[-0.045em] text-ink"
+          className="font-heading flex flex-1 items-center justify-between text-[clamp(1.25rem,6.2vw,5.8rem)] font-semibold leading-[0.86] tracking-[-0.045em] text-ink"
         >
           {LETTERS.map((cfg, i) => (
             <span

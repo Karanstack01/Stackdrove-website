@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
+import { LogoCoverReveal } from "@/components/ui/LogoCoverReveal";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { CookieBanner } from "@/components/CookieBanner";
 import { DiscoveryCallProvider } from "@/components/DiscoveryCallProvider";
 import { Footer } from "@/components/Footer";
@@ -177,19 +179,22 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <DiscoveryCallProvider>
+            <LogoCoverReveal />
             <ScrollProgress />
             <StealthMatrixField />
+            <div aria-hidden="true" className="sd-paper-grain" />
             <CursorAura />
             <Header />
             <SectionChoreographer />
-            <main className="relative z-10 flex flex-1 flex-col">
+            <main className="sd-main-curtain relative z-10 flex flex-1 flex-col">
               <RouteTransition>{children}</RouteTransition>
             </main>
-            <div className="relative z-10">
+            <div className="sd-revealing-footer">
               <Footer />
             </div>
             <CookieBanner />
             <BackToTop />
+            <GoogleAnalytics />
           </DiscoveryCallProvider>
         </ThemeProvider>
       </body>

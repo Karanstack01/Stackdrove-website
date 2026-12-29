@@ -56,7 +56,10 @@ export function Header() {
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSolutionsOpen(false);
+      if (e.key === "Escape") {
+        setSolutionsOpen(false);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDocClick);
     window.addEventListener("keydown", onKey);
@@ -66,6 +69,16 @@ export function Header() {
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     };
   }, []);
+
+  // Lock body scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   const isActive = (href: string) =>
     href === "/"
@@ -118,17 +131,17 @@ export function Header() {
           {/* Balanced 3-zone floating frosted pill — responsive from 320px to 4K */}
           <div
             data-scrolled={scrolled ? "true" : "false"}
-            className={`sd-glass-nav pointer-events-auto mx-auto flex items-center justify-between gap-2 rounded-full text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-2 xl:gap-4 ${
+            className={`sd-glass-nav pointer-events-auto mx-auto flex items-center justify-between gap-2 rounded-full text-[var(--sd-text)] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-2 xl:gap-4 ${
               scrolled
-                ? "h-14 max-w-[1120px] pl-4 pr-2 sm:h-14 sm:pl-6 sm:pr-2.5 lg:pl-5 xl:h-[60px] xl:pl-7 xl:pr-3"
-                : "h-14 max-w-[1216px] pl-4 pr-2 sm:h-16 sm:pl-7 sm:pr-3 lg:pl-6 xl:h-16 xl:pl-8 xl:pr-3.5"
+                ? "h-14 max-w-[1120px] pl-3.5 pr-2 sm:h-14 sm:pl-6 sm:pr-2.5 lg:pl-5 xl:h-[60px] xl:pl-7 xl:pr-3"
+                : "h-14 max-w-[1216px] pl-3.5 pr-2 sm:h-16 sm:pl-7 sm:pr-3 lg:pl-6 xl:h-16 xl:pl-8 xl:pr-3.5"
             }`}
           >
             {/* LEFT ZONE: Brand Logo with clean optical breathing room inside pill arc */}
             <Link
               href="/"
               prefetch={true}
-              className="flex shrink-0 items-center justify-self-start py-1 transition-opacity duration-200 hover:opacity-90"
+              className="flex min-w-0 shrink items-center justify-self-start py-1 transition-opacity duration-200 hover:opacity-90"
               aria-label="Stackdrove Home"
               onClick={() => {
                 setMobileOpen(false);
@@ -139,16 +152,16 @@ export function Header() {
                 variant="dark"
                 className={`sd-logo-for-light transition-[height] duration-300 ${
                   scrolled
-                    ? "h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-7 sm:h-8 lg:h-8 xl:h-9"
+                    ? "h-5 min-[380px]:h-6 sm:h-7 lg:h-7 xl:h-8"
+                    : "h-5.5 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9"
                 }`}
               />
               <BrandLogo
                 variant="light"
                 className={`sd-logo-for-dark transition-[height] duration-300 ${
                   scrolled
-                    ? "h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-7 sm:h-8 lg:h-8 xl:h-9"
+                    ? "h-5 min-[380px]:h-6 sm:h-7 lg:h-7 xl:h-8"
+                    : "h-5.5 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9"
                 }`}
               />
             </Link>
@@ -171,7 +184,7 @@ export function Header() {
                   width: `${pill.width.toFixed(1)}px`,
                   opacity: pill.opacity,
                 }}
-                className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/85 shadow-xs transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/85 shadow-xs transition-[transform,width,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <span className="absolute -bottom-[1px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-brand" />
               </span>
@@ -255,21 +268,24 @@ export function Header() {
               </DiscoveryCallTrigger>
             </div>
 
-            {/* Mobile Controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+            {/* Mobile Controls — compact circular icon trio fits cleanly down to 320px */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
               <button
                 type="button"
-                onClick={() => window.dispatchEvent(new Event("stackdrove-open-command"))}
+                onClick={() => {
+                  setMobileOpen(false);
+                  window.dispatchEvent(new Event("stackdrove-open-command"));
+                }}
                 aria-label="Open quick search"
-                className="focus-royal inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] transition-colors hover:bg-[var(--sd-surface-2)]"
+                className="focus-royal relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] transition-colors hover:bg-[var(--sd-surface-2)] before:absolute before:-inset-1 before:content-['']"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
               </button>
-              <ThemeToggle />
+              <ThemeToggle iconOnly />
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="focus-royal inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] backdrop-blur-md transition-colors hover:bg-[var(--sd-surface-2)]"
+                className="focus-royal relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 text-[var(--sd-text)] backdrop-blur-md transition-colors hover:bg-[var(--sd-surface-2)] before:absolute before:-inset-1 before:content-['']"
                 aria-expanded={mobileOpen}
                 aria-label={
                   mobileOpen ? "Close navigation menu" : "Open navigation menu"
@@ -291,7 +307,7 @@ export function Header() {
                 if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
               }}
               onMouseLeave={scheduleCloseMenu}
-              className="sd-dropdown-panel sd-drawer-in pointer-events-auto relative z-50 mx-auto mt-2.5 hidden max-w-3xl rounded-3xl p-4 text-[var(--sd-text)] lg:block"
+              className="sd-dropdown-panel sd-morph-menu pointer-events-auto relative z-50 mx-auto mt-2.5 hidden max-w-3xl rounded-3xl p-4 text-[var(--sd-text)] lg:block"
             >
               <div className="grid gap-2 sm:grid-cols-2">
                 {SOLUTION_PILLARS.map((pillar) => (
@@ -355,47 +371,57 @@ export function Header() {
             </div>
           )}
 
-          {/* Mobile Drawer */}
+          {/* Mobile Backdrop + Scrollable Drawer */}
           {mobileOpen && (
-            <div className="sd-dropdown-panel pointer-events-auto sd-drawer-in mx-auto mt-2.5 max-w-md rounded-3xl p-4 text-[var(--sd-text)] lg:hidden">
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-                {[...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS].map((item) => {
-                  const active = isActive(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      prefetch={true}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
-                        active
-                          ? "bg-[var(--sd-surface-2)]/85 font-semibold text-[var(--sd-text)]"
-                          : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)]/55 hover:text-[var(--sd-text)]"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-              <div className="mt-4 border-t border-[var(--sd-border)] pt-4">
-                <DiscoveryCallTrigger
-                  sourceLabel="Mobile Menu — Discuss Your System"
-                  onBeforeOpen={() => setMobileOpen(false)}
-                  className="btn-sheen flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-3 text-xs font-semibold tracking-wide text-brand-ink hover:bg-brand-hover"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/85" aria-hidden="true" />
-                  <span>{SITE_CONFIG.primaryCtaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </DiscoveryCallTrigger>
-                <p className="mt-2.5 text-center text-xs text-[var(--sd-muted)]">
-                  {SITE_CONFIG.location} · {SITE_CONFIG.phone}
-                </p>
+            <>
+              <div
+                aria-hidden="true"
+                onClick={() => setMobileOpen(false)}
+                className="pointer-events-auto fixed inset-0 -z-10 bg-black/35 backdrop-blur-[2px] lg:hidden"
+              />
+              <div className="sd-dropdown-panel pointer-events-auto sd-drawer-in no-scrollbar mx-auto mt-2.5 max-h-[calc(100svh-5.25rem)] max-w-md overflow-y-auto rounded-3xl p-4 text-[var(--sd-text)] lg:hidden">
+                <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                  {[...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS].map((item) => {
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        prefetch={true}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 ${
+                          active
+                            ? "bg-brand-soft font-semibold text-ink ring-1 ring-brand/30"
+                            : "text-[var(--sd-muted)] hover:bg-[var(--sd-surface-2)]/55 hover:text-[var(--sd-text)]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {active && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                        )}
+                      </Link>
+                    );
+                  })}
+                </nav>
+                <div className="mt-4 border-t border-[var(--sd-border)] pt-4">
+                  <DiscoveryCallTrigger
+                    sourceLabel="Mobile Menu — Discuss Your System"
+                    onBeforeOpen={() => setMobileOpen(false)}
+                    className="btn-sheen flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-4 py-3 text-xs font-semibold tracking-wide text-brand-ink hover:bg-brand-hover"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/85" aria-hidden="true" />
+                    <span>{SITE_CONFIG.primaryCtaLabel}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </DiscoveryCallTrigger>
+                  <p className="mt-2.5 text-center text-xs text-[var(--sd-muted)]">
+                    {SITE_CONFIG.location} ·{" "}
+                    <a href={SITE_CONFIG.phoneHref} className="underline-offset-2 hover:underline">
+                      {SITE_CONFIG.phone}
+                    </a>
+                  </p>
+                </div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </header>

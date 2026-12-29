@@ -1,4 +1,4 @@
-import { Check, CheckCircle2, History, Minus, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, CheckSquare, History, Minus, SlidersHorizontal } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
 const COMPARISON_ROWS = [
@@ -24,7 +24,7 @@ const PRINCIPLES = [
       "Rules, reminders, and escalations evolve smoothly as volume or policies change.",
   },
   {
-    icon: Sparkles,
+    icon: CheckSquare,
     title: "Built for real adoption",
     description:
       "A calm, clear interface designed so your team adopts the system without friction.",
@@ -33,23 +33,62 @@ const PRINCIPLES = [
 
 export function ComparisonMatrix() {
   return (
-    <section className="border-b border-line bg-canvas/60 py-24 backdrop-blur-[1px] sm:py-32">
+    <section className="border-b border-line bg-canvas/60 py-16 backdrop-blur-[1px] sm:py-22">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal>
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
               Not all operational setups scale cleanly
             </h2>
-            <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-muted">
+            <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted">
               How engineered business systems compare against manual
               spreadsheets and disconnected tools.
             </p>
           </div>
         </Reveal>
 
-        <Reveal delayMs={60}>
-          <div className="mt-12 overflow-x-auto rounded-2xl border border-line-strong bg-canvas">
-            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+        <Reveal delayMs={60} variant="diagonal">
+          {/* Mobile stacked comparison cards — zero sideways scrolling */}
+          <div className="mt-10 divide-y divide-line border-t border-b border-line md:hidden">
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.label}
+                className="py-4"
+              >
+                <p className="font-heading text-sm font-medium leading-snug text-ink">
+                  {row.label}
+                </p>
+                <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] font-medium">
+                  <div className="flex flex-col items-center gap-1 rounded-lg bg-brand-soft px-2 py-2 text-brand-text">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand text-brand-ink">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>StackDrove</span>
+                  </div>
+                  <div className="flex flex-col items-center gap-1 rounded-lg bg-surface-inset px-2 py-2 text-muted">
+                    {row.sheets ? (
+                      <CheckCircle2 className="h-5 w-5 text-ink" aria-label="Partial" />
+                    ) : (
+                      <Minus className="h-5 w-5 text-muted" aria-label="Not included" />
+                    )}
+                    <span>Sheets</span>
+                  </div>
+                  <div className="flex flex-col items-center gap-1 rounded-lg bg-surface-inset px-2 py-2 text-muted">
+                    {row.tools ? (
+                      <CheckCircle2 className="h-5 w-5 text-ink" aria-label="Partial" />
+                    ) : (
+                      <Minus className="h-5 w-5 text-muted" aria-label="Not included" />
+                    )}
+                    <span>Tools</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop full matrix table — fewer borders, sharper corners */}
+          <div className="mt-10 hidden overflow-x-auto rounded-xl bg-surface/70 shadow-[var(--sd-shadow-card)] md:block">
+            <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line text-xs font-medium text-muted">
                   <th className="px-6 py-4 font-medium">Capability</th>
@@ -112,7 +151,7 @@ export function ComparisonMatrix() {
           </div>
         </Reveal>
 
-        <div className="mt-20 grid gap-8 border-t border-line pt-14 md:grid-cols-12 md:items-start">
+        <div className="mt-12 grid gap-8 border-t border-line pt-10 md:mt-14 md:grid-cols-12 md:items-start">
           <div className="md:col-span-4">
             <h3 className="font-heading text-2xl font-semibold tracking-[-0.025em] text-ink">
               Clarity, speed, and structure in every system
