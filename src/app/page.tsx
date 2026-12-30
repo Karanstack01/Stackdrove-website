@@ -116,7 +116,7 @@ export default function HomePage() {
           <Reveal variant="clip">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0 max-w-xl">
-                <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+                <h2 className="sd-heading-section text-ink">
                   Real systems built for{" "}
                   <ScribbleUnderline>daily operations</ScribbleUnderline>
                 </h2>
@@ -161,7 +161,7 @@ export default function HomePage() {
         <SectionArtwork variant="clarity" opacity="balanced" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+            <h2 className="sd-heading-section text-ink">
               Explore StackDrove
             </h2>
             <Link

@@ -25,7 +25,7 @@ export default function ServicesPage() {
             <p className="font-heading text-xs font-semibold tracking-[0.04em] text-brand-text">
               Services
             </p>
-            <h1 className="font-heading text-metallic-light mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            <h1 className="sd-heading-page text-metallic-light mt-4 max-w-3xl">
               How StackDrove engineers stronger business operations
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D1D1D6] sm:text-lg">
@@ -47,15 +47,15 @@ export default function ServicesPage() {
           </div>
           <div className="lg:col-span-5">
             <ColorStackFrame>
-              <div className="overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+              <div className="sd-shared-media overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                 <Image
-                  src="/brand/stackdrove-architecture-monitors.jpg"
-                  alt="Systems engineer building automated workflows and custom code on dual displays"
+                  src="/brand/stackdrove-services-api-nodes.jpg"
+                  alt="Ultrawide engineering monitor displaying interconnected Solar Ember workflow nodes and API pipeline geometry in a sunlit studio"
                   width={1200}
                   height={675}
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="aspect-[16/9] w-full scale-[1.09] object-cover object-center"
+                  className="aspect-[16/9] w-full object-cover object-center"
                 />
               </div>
             </ColorStackFrame>

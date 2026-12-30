@@ -31,7 +31,7 @@ export function DiscoveryCtaBand({
           <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
             Next Step
           </p>
-          <h2 className="font-heading mt-4 text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[var(--sd-text)]">
+          <h2 className="sd-heading-section mt-4 text-[var(--sd-text)]">
             {heading}
           </h2>
           <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--sd-muted)]">
@@ -80,14 +80,14 @@ export function DiscoveryCtaBand({
           <Reveal variant="sweep" className="rounded-xl">
             <BendingFrame maxDeg={3.2}>
               <ColorStackFrame>
-                <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                <div className="sd-shared-media group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                   <Image
                     src="/brand/stackdrove-hands-laptop.jpg"
                     alt="Systems engineer working at a laptop beside a StackDrove ceramic mug"
                     width={1200}
                     height={675}
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
               </ColorStackFrame>

@@ -33,7 +33,7 @@ export default function SolutionsHubPage() {
             <p className="font-code text-xs font-semibold tracking-[0.04em] text-brand-text">
               SOLUTIONS // WHAT STACKDROVE BUILDS
             </p>
-            <h1 className="font-heading text-metallic-dark mt-4 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl">
+            <h1 className="sd-heading-page text-metallic-dark mt-4 max-w-3xl">
               Four engineering pillars. Twelve system categories.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6E6E73] sm:text-lg">
@@ -44,7 +44,7 @@ export default function SolutionsHubPage() {
           </div>
           <div className="lg:col-span-5">
             <ColorStackFrame>
-              <div className="overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+              <div className="sd-shared-media sd-shared-media-crop overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                 <Image
                   src="/brand/stackdrove-architecture-monitors.jpg"
                   alt="Systems engineer reviewing code and an automated workflow diagram across dual monitors"
@@ -52,7 +52,7 @@ export default function SolutionsHubPage() {
                   height={675}
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="aspect-[16/9] w-full scale-[1.09] object-cover object-center"
+                  className="aspect-[16/9] w-full object-cover object-center"
                 />
               </div>
             </ColorStackFrame>

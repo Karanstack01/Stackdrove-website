@@ -422,7 +422,7 @@ export function StoryJourney() {
           <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
             The StackDrove Story
           </p>
-          <h2 className="font-heading mt-3 text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--sd-text)]">
+          <h2 className="sd-heading-section mt-3 text-[var(--sd-text)]">
             From manual friction to connected operational clarity
           </h2>
           <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[var(--sd-muted)]">

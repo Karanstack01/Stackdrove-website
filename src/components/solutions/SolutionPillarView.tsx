@@ -58,7 +58,7 @@ export function SolutionPillarView({
               <span>{pillar.label}</span>
             </div>
 
-            <h1 className="font-heading text-metallic-dark mt-5 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-[54px]">
+            <h1 className="sd-heading-page text-metallic-dark mt-5">
               {pillar.title}
             </h1>
 

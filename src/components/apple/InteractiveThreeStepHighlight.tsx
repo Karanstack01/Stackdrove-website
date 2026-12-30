@@ -150,7 +150,7 @@ export function InteractiveThreeStepHighlight() {
     <section className="relative z-10 border-b border-line bg-canvas/50 py-16 backdrop-blur-[1px] sm:py-22">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Interactive Headline with Inline Highlighted Keywords */}
-        <h2 className="font-heading max-w-4xl text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.3] tracking-[-0.025em] text-muted">
+        <h2 className="sd-heading-section max-w-4xl leading-[1.28] text-muted">
           <span className="text-ink">StackDrove </span>
           <button
             type="button"

@@ -7,7 +7,7 @@ import {
   useEffect,
   useSyncExternalStore,
 } from "react";
-import { Lightbulb, LightbulbOff } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 export interface ThemeOrigin {
@@ -182,13 +182,13 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
         className="focus-royal relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-ink transition-colors duration-150 hover:border-brand hover:bg-brand-soft hover:text-brand-text before:absolute before:-inset-1 before:content-['']"
       >
         {isDark ? (
-          <LightbulbOff
-            className="h-4 w-4 text-muted transition-colors"
+          <Sun
+            className="h-4 w-4 text-brand-text transition-colors"
             aria-hidden="true"
           />
         ) : (
-          <Lightbulb
-            className="h-4 w-4 text-brand-text transition-colors"
+          <Moon
+            className="h-4 w-4 text-ink transition-colors"
             aria-hidden="true"
           />
         )}
@@ -205,9 +205,9 @@ export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
     >
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface text-ink shadow-sm">
         {isDark ? (
-          <LightbulbOff className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+          <Sun className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
         ) : (
-          <Lightbulb className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
+          <Moon className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
         )}
       </span>
       <span className="hidden whitespace-nowrap sm:inline">

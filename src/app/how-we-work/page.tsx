@@ -23,7 +23,7 @@ export default function HowWeWorkPage() {
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-brand-text">
               Engineering Methodology
             </p>
-            <h1 className="font-heading mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            <h1 className="sd-heading-page mt-4 max-w-4xl">
               We understand the business first, then engineer systems that make it run better.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
@@ -33,10 +33,10 @@ export default function HowWeWorkPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[var(--sd-shadow-card)]">
+            <div className="sd-shared-media overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[var(--sd-shadow-card)]">
               <Image
-                src="/brand/stackdrove-process-whiteboard.jpg"
-                alt="StackDrove engineer mapping Process to Automation and Integration to Scale on a whiteboard"
+                src="/brand/stackdrove-how-we-work-blueprint.jpg"
+                alt="Architectural grid workflow cards with orange tab markers beside a matte-black notebook, pen, and laptop on a sunlit engineering desk"
                 width={1200}
                 height={675}
                 priority
@@ -114,7 +114,7 @@ export default function HowWeWorkPage() {
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Working Principles
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
+            <h2 className="sd-heading-section mt-3 text-[#1D1D1F]">
               What makes our engagements predictable
             </h2>
           </div>

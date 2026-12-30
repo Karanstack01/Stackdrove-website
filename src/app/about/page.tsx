@@ -22,7 +22,7 @@ export default function AboutPage() {
           <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             About StackDrove
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="sd-heading-page mt-4 max-w-3xl">
             Business growth requires better systems—not just harder work.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Company Overview
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
+            <h2 className="sd-heading-section mt-3 text-[#1D1D1F]">
               Operational clarity through disciplined systems engineering
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-[#6E6E73]">
@@ -68,10 +68,10 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-5 lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-[#1D1D1F]/12 bg-surface shadow-[var(--sd-shadow-card)]">
+            <div className="sd-shared-media overflow-hidden rounded-xl border border-[#1D1D1F]/12 bg-surface shadow-[var(--sd-shadow-card)]">
               <Image
-                src="/brand/stackdrove-hands-laptop.jpg"
-                alt="Systems engineering workspace with a StackDrove laptop and ceramic mug"
+                src="/brand/stackdrove-about-studio-desk.jpg"
+                alt="Minimalist sunlit engineering studio desk with a closed aluminum laptop, matte-black ceramic mug, desk lamp, and sketchbook with an orange bookmark"
                 width={1200}
                 height={675}
                 sizes="(max-width: 1024px) 100vw, 40vw"

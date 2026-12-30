@@ -34,8 +34,8 @@ export function ScrollLitThesis() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Starts lighting when top enters 82% of viewport, completes at 26%
-      const raw = (vh * 0.84 - rect.top) / (vh * 0.56);
+      // Starts lighting when top enters 88% of viewport, completes smoothly by 42% so final word is crisp
+      const raw = (vh * 0.88 - rect.top) / (vh * 0.44);
       setProgress(Math.min(1, Math.max(0, raw)));
     };
     const onScroll = () => {
@@ -55,11 +55,11 @@ export function ScrollLitThesis() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 border-b border-line bg-canvas/55 py-18 backdrop-blur-[1px] sm:py-24"
+      className="relative z-10 border-b border-line bg-canvas/55 py-14 backdrop-blur-[1px] sm:py-20"
     >
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div className="lg:col-span-7">
-          <p className="font-heading max-w-3xl text-left text-[clamp(1.85rem,3.6vw,3.1rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink">
+          <p className="font-heading max-w-3xl text-balance text-left text-[clamp(1.4rem,3vw,2.4rem)] font-medium leading-[1.24] tracking-[-0.025em] text-ink">
             <span className="mr-1 inline-block text-brand-text">&ldquo;</span>
             {WORDS.map((word, idx) => {
               const threshold = idx / Math.max(1, WORDS.length - 1);
@@ -90,14 +90,14 @@ export function ScrollLitThesis() {
           <Reveal variant="sweep" className="rounded-xl">
             <BendingFrame maxDeg={3.2}>
               <ColorStackFrame>
-                <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                <div className="sd-shared-media group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                   <Image
                     src="/brand/stackdrove-process-whiteboard.jpg"
                     alt="Systems engineer mapping Process to Automation and Integration to Scale on a whiteboard with workflow notes"
                     width={1200}
                     height={675}
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
               </ColorStackFrame>

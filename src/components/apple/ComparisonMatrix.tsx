@@ -37,7 +37,7 @@ export function ComparisonMatrix() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="max-w-3xl">
-            <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+            <h2 className="sd-heading-section text-ink">
               Not all operational setups scale cleanly
             </h2>
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted">

@@ -158,6 +158,25 @@ body {
 }
 
 /* Tactile architectural paper/film grain overlay (rule: add subtle texture) */
+/* Unified symmetric heading scale across every page & section */
+.sd-heading-section {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.sd-heading-page {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
 .sd-paper-grain {
   position: fixed;
   inset: 0;
@@ -662,7 +681,6 @@ main > section {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   transition: opacity 320ms var(--sd-ease), transform 320ms var(--sd-ease);
-  will-change: opacity, transform;
 }
 .js .sd-reveal[data-visible="true"] {
   opacity: 1;
@@ -673,7 +691,6 @@ main > section {
   opacity: 0;
   transform: translate3d(0, 12px, 0) scale(0.985);
   transition: opacity 320ms var(--sd-ease), transform 320ms var(--sd-ease);
-  will-change: opacity, transform;
 }
 .js .sd-reveal-scale[data-visible="true"] {
   opacity: 1;
@@ -933,21 +950,16 @@ main > section {
   }
 }
 
-/* 4. Revealing footer — desktop curtain reveal behind opaque main surface */
+/* 4. Footer sits cleanly in normal flow so desktop backdrop dot-matrix & square-dot grid stay visible */
 @media (min-width: 1024px) {
   .sd-revealing-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 0;
+    position: relative;
+    z-index: 20;
   }
   .sd-main-curtain {
     position: relative;
     z-index: 10;
-    background-color: var(--sd-bg);
-    box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.16);
-  }
-  [data-theme="dark"] .sd-main-curtain {
-    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+    background-color: transparent;
   }
 }
 
@@ -1053,30 +1065,21 @@ footer {
   transition: background-color 180ms var(--sd-ease), color 160ms var(--sd-ease), border-color 180ms var(--sd-ease);
 }
 
-/* Choreographed section-switching transitions & text animations (sticky-safe, 60fps+ GPU) */
+/* Unified shared scroll-transition choreography (sticky-safe, 60fps+ GPU) */
 .js main section[data-sec-state="ready"] {
   opacity: 0;
   transform-origin: center top;
 }
 
-.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="up"] {
-  transform: translate3d(0, 26px, 0) scale(0.988);
-}
-.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="left"] {
-  transform: translate3d(-16px, 12px, 0) scale(0.99);
-}
-.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="right"] {
-  transform: translate3d(16px, 12px, 0) scale(0.99);
-}
-.js main section[data-sec-state="ready"]:not([data-has-sticky="true"])[data-sec-dir="scale"] {
-  transform: translate3d(0, 18px, 0) scale(0.974);
+.js main section[data-sec-state="ready"]:not([data-has-sticky="true"]) {
+  transform: translate3d(0, 22px, 0) scale(0.986);
 }
 
 .js main section[data-sec-state="ready"],
 .js main section[data-sec-state="in"] {
   transition:
-    opacity 360ms var(--sd-ease),
-    transform 400ms var(--sd-ease);
+    opacity 420ms var(--sd-ease),
+    transform 460ms var(--sd-ease);
 }
 
 .js main section[data-sec-state="in"] {
@@ -1084,10 +1087,10 @@ footer {
   transform: none;
 }
 
-/* Text animation cascade inside every entering section */
+/* Shared text cascade inside every entering section */
 .js main section[data-sec-state="ready"] h2 {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 .js main section[data-sec-state="ready"] p {
   opacity: 0;
@@ -1097,24 +1100,22 @@ footer {
   opacity: 1;
   transform: none;
   transition:
-    opacity 340ms var(--sd-ease) 40ms,
-    transform 360ms var(--sd-ease) 40ms;
+    opacity 360ms var(--sd-ease) 40ms,
+    transform 400ms var(--sd-ease) 40ms;
 }
 .js main section[data-sec-state="in"] p {
   opacity: 1;
   transform: none;
   transition:
-    opacity 320ms var(--sd-ease) 85ms,
-    transform 340ms var(--sd-ease) 85ms;
+    opacity 340ms var(--sd-ease) 85ms,
+    transform 360ms var(--sd-ease) 85ms;
 }
 
-/* Hairline Solar Ember top-edge sweep announcing each entering section */
-@keyframes sd-sec-hairline {
-  from { transform: scaleX(0); opacity: 0.9; }
-  75% { opacity: 0.7; }
-  to { transform: scaleX(1); opacity: 0; }
+/* Continuous scroll-linked Solar Ember seam hairline linking every section */
+.js main section[data-sec-shared="true"] {
+  position: relative;
 }
-.js main section[data-sec-state="in"]::before {
+.js main section[data-sec-shared="true"]::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -1123,9 +1124,30 @@ footer {
   top: 0;
   height: 1.5px;
   transform-origin: left center;
-  background: linear-gradient(90deg, transparent 0%, rgba(234, 88, 12, 0.65) 40%, rgba(251, 146, 60, 0.45) 70%, transparent 100%);
-  animation: sd-sec-hairline 640ms var(--sd-ease) both;
+  transform: scaleX(var(--sd-sec-p, 0));
+  opacity: calc(var(--sd-sec-p, 0) * 0.72);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(234, 88, 12, 0.72) 45%,
+    rgba(251, 146, 60, 0.52) 75%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
   z-index: 2;
+}
+
+/* Shared subtle scroll parallax depth across every editorial image frame */
+.sd-shared-media {
+  overflow: hidden;
+}
+.sd-shared-media img {
+  transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.06);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.sd-shared-media-crop img {
+  transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.12);
 }
 
 .js main section[data-sec-state="ready"] > div > .grid > *,
@@ -1197,10 +1219,17 @@ footer {
 /* Solid high-opacity navigation bar & dropdowns (tokenized) */
 .sd-glass-nav {
   background: var(--sd-nav-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--sd-border);
   box-shadow: var(--sd-shadow-nav);
+}
+
+@media (min-width: 768px) {
+  .sd-glass-nav {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
 }
 
 .sd-glass-nav[data-scrolled="true"] {
@@ -1328,7 +1357,11 @@ footer {
     transform: none !important;
     transition: none !important;
   }
-  .js main section[data-sec-state="in"]::before { display: none !important; }
+  .js main section[data-sec-state="in"]::before,
+  .js main section[data-sec-shared="true"]::before { display: none !important; }
+  .sd-shared-media img,
+  .sd-shared-media-crop img { transform: none !important; transition: none !important; }
+  .sd-shared-media-crop img { transform: scale(1.09) !important; }
   .js .sd-reveal-sweep::after { display: none !important; }
   .sd-scribble-path { stroke-dashoffset: 0 !important; transition: none !important; }
   .sd-logo-cover-mark, .sd-logo-cover-exit { animation: none !important; }

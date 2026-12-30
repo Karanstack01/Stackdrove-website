@@ -45,7 +45,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <StatusBadge status={system.status} tone="dark" />
               </div>
 
-              <h1 className="font-heading mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
+              <h1 className="sd-heading-page mt-5">
                 {system.name}
               </h1>
 

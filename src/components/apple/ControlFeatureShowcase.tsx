@@ -91,7 +91,7 @@ export function ControlFeatureShowcase() {
       <div className="relative mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-10">
         {/* Left Sticky Column */}
         <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
-          <h2 className="font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+          <h2 className="sd-heading-section text-ink">
             Run complex operations without the guesswork
           </h2>
 
@@ -123,14 +123,14 @@ export function ControlFeatureShowcase() {
             <Reveal variant="sweep" className="rounded-xl">
               <BendingFrame maxDeg={3}>
                 <ColorStackFrame>
-                  <div className="group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+                  <div className="sd-shared-media group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                     <Image
                       src="/brand/stackdrove-dashboard-laptop.jpg"
                       alt="StackDrove Operations Overview dashboard running on a MacBook with live task status and KPI cards"
                       width={1200}
                       height={675}
                       sizes="(max-width: 1024px) 100vw, 460px"
-                      className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      className="aspect-[16/9] w-full object-cover"
                     />
                   </div>
                 </ColorStackFrame>

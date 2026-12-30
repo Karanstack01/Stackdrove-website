@@ -21,7 +21,7 @@ export default function IndustriesPage() {
           <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
             Target Industries
           </p>
-          <h1 className="font-heading mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="sd-heading-page mt-4 max-w-3xl">
             Business systems tailored to operational realities.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EBEBEF]/80 sm:text-lg">

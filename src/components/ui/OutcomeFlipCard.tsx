@@ -28,7 +28,7 @@ export function OutcomeFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="sd-card-lift flip-perspective relative h-[356px] w-full min-[420px]:h-[330px] sm:h-[315px]">
+    <div className="sd-card-lift flip-perspective relative h-[288px] w-full min-[420px]:h-[274px] sm:h-[296px] lg:h-[304px]">
       {/* SINGLE FIXED ORANGE FLIP BUTTON — exact same corner on front & back */}
       <button
         type="button"
@@ -54,27 +54,27 @@ export function OutcomeFlipCard({
       <div className="flip-inner" data-flipped={flipped ? "true" : "false"}>
         {/* Front Face — Default glowing border + theme contrast */}
         <div
-          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-6"
+          className="flip-face sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-4 sm:p-6"
           aria-hidden={flipped}
         >
           <div>
-            <span className="font-code inline-flex h-8 w-10 items-center justify-center rounded-lg border border-brand/25 bg-brand-soft text-xs font-semibold text-brand-text">
+            <span className="font-code inline-flex h-7 w-9 items-center justify-center rounded-lg border border-brand/25 bg-brand-soft text-xs font-semibold text-brand-text sm:h-8 sm:w-10">
               {number}
             </span>
-            <p className="mt-4 pr-10 text-xs font-medium text-[var(--sd-muted)]">
+            <p className="mt-3 pr-10 text-xs font-medium text-[var(--sd-muted)] sm:mt-4">
               <span className="mr-1.5 font-semibold tracking-wider text-[var(--sd-text)]">
                 Replaces:
               </span>
               {problem}
             </p>
-            <h3 className="font-heading mt-2 text-lg font-semibold leading-snug text-[var(--sd-text)]">
+            <h3 className="font-heading mt-1.5 text-[16px] font-semibold leading-snug text-[var(--sd-text)] sm:mt-2 sm:text-lg">
               {outcome}
             </h3>
-            <p className="mt-2 text-sm font-normal leading-relaxed text-[var(--sd-muted)]">
+            <p className="mt-1.5 line-clamp-3 text-[13px] font-normal leading-relaxed text-[var(--sd-muted)] sm:mt-2 sm:text-sm">
               {detail}
             </p>
           </div>
-          <div className="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-3.5">
+          <div className="mt-3 flex shrink-0 items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-2.5 sm:mt-4 sm:pt-3.5">
             <button
               type="button"
               onClick={() => setFlipped(true)}
@@ -98,21 +98,21 @@ export function OutcomeFlipCard({
 
         {/* Back Face — Glowing border & crisp architecture flow */}
         <div
-          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-6 text-[var(--sd-text)]"
+          className="flip-face flip-face-back sd-card-face-glow absolute inset-0 flex flex-col justify-between rounded-xl bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] sm:p-6"
           aria-hidden={!flipped}
         >
           <div>
             <span className="font-heading block pr-12 text-xs font-semibold tracking-[0.01em] text-brand-text">
               Architecture Flow · {number}
             </span>
-            <p className="mt-2.5 text-[13px] font-normal leading-relaxed text-[var(--sd-muted)]">
+            <p className="mt-2 line-clamp-2 text-[12.5px] font-normal leading-relaxed text-[var(--sd-muted)] sm:mt-2.5 sm:text-[13px]">
               {architectureNote}
             </p>
-            <div className="mt-4 space-y-2">
+            <div className="mt-2.5 space-y-1.5 sm:mt-4 sm:space-y-2">
               {steps.map((step, i) => (
                 <div
                   key={step}
-                  className="flex items-center gap-2.5 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3 py-2 text-xs font-medium text-[var(--sd-text)]"
+                  className="flex items-center gap-2 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-2.5 py-1.5 text-xs font-medium text-[var(--sd-text)] sm:gap-2.5 sm:rounded-xl sm:px-3 sm:py-2"
                 >
                   <span className="font-heading flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-xs font-semibold text-brand-text">
                     {i + 1}

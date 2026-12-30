@@ -35,7 +35,7 @@ export function FaqAccordion() {
       <SectionArtwork variant="clarity" opacity="subtle" />
       <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 className="font-heading text-[clamp(2.2rem,4vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+          <h2 className="sd-heading-section text-ink">
             Questions, answered
           </h2>
           <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-muted">

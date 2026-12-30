@@ -3,18 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const DIRS = ["up", "left", "scale", "right"] as const;
-
 /**
- * Global scroll-choreography controller:
- * Automatically choreographs EVERY below-the-fold <section> inside <main>:
- * - Assigns alternating directional transforms (up / left / scale / right)
- *   for distinct section-to-section switching feel.
- * - Marks sections with sticky children (`data-has-sticky="true"`) so sticky
- *   stacking panels & story stages never lose their sticky containing block.
- * - Triggers crisp 60fps text animations (h2/p stagger) & hairline ember sweep.
- * - Keeps hero instant for LCP, uses scroll fallback so nothing ever gets stuck hidden,
- *   and respects prefers-reduced-motion: reduce.
+ * Unified shared scroll-transition choreography controller:
+ * - Applies ONE cohesive architectural rise + scale + opacity transition across every <section>.
+ * - Continuously updates `--sd-sec-p` (0 -> 1) on each entering section so the Solar Ember
+ *   top-edge hairline sweep smoothly links section-to-section scrolling.
+ * - Continuously drives subtle GPU parallax (`--sd-media-y`) on editorial image frames
+ *   (`.sd-shared-media img`) so every photo shares the same tactile depth.
+ * - Strictly sticky-safe: never applies transforms on sections containing `position: sticky`.
+ * - Respects `prefers-reduced-motion: reduce`.
  */
 export function SectionChoreographer() {
   const pathname = usePathname();
@@ -30,48 +27,93 @@ export function SectionChoreographer() {
     let observer: IntersectionObserver | null = null;
     let scrollRaf = 0;
     let sections: HTMLElement[] = [];
+    let mediaFrames: { wrap: HTMLElement; img: HTMLElement }[] = [];
 
-    const revealInView = () => {
+    const lastP = new WeakMap<HTMLElement, number>();
+    const lastY = new WeakMap<HTMLElement, number>();
+
+    const updateScrollEffects = () => {
+      if (document.hidden) return;
       const vh = window.innerHeight || 800;
+
       for (const sec of sections) {
-        if (sec.dataset.secState !== "ready") continue;
         const rect = sec.getBoundingClientRect();
-        if (rect.top < vh * 0.96 && rect.bottom > -20) {
+
+        // Trigger unified entrance once entering viewport (never gets stuck hidden)
+        if (sec.dataset.secState === "ready" && rect.top < vh * 0.94 && rect.bottom > -20) {
           sec.dataset.secState = "in";
           observer?.unobserve(sec);
+        }
+
+        // Only update CSS custom property when change is visually meaningful (avoids style churn)
+        const enterProgress = Math.min(
+          1,
+          Math.max(0, (vh - rect.top) / Math.max(1, vh * 0.65))
+        );
+        const prevP = lastP.get(sec) ?? -1;
+        if (Math.abs(enterProgress - prevP) > 0.012 || (enterProgress === 1 && prevP !== 1)) {
+          lastP.set(sec, enterProgress);
+          sec.style.setProperty("--sd-sec-p", enterProgress.toFixed(3));
+        }
+      }
+
+      // Shared tactile vertical parallax on editorial image frames
+      for (const { wrap, img } of mediaFrames) {
+        const r = wrap.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        const centerOffset = (r.top + r.height * 0.5 - vh * 0.5) / Math.max(1, vh);
+        const shiftY = Math.max(-14, Math.min(14, centerOffset * 24));
+        const prevY = lastY.get(img) ?? 999;
+        if (Math.abs(shiftY - prevY) > 0.25) {
+          lastY.set(img, shiftY);
+          img.style.setProperty("--sd-media-y", `${shiftY.toFixed(2)}px`);
         }
       }
     };
 
     const onScroll = () => {
       cancelAnimationFrame(scrollRaf);
-      scrollRaf = requestAnimationFrame(revealInView);
+      scrollRaf = requestAnimationFrame(updateScrollEffects);
     };
 
     const rafId = requestAnimationFrame(() => {
       sections = Array.from(main.querySelectorAll("section"));
-      if (sections.length <= 1) return;
+      if (sections.length === 0) return;
+
+      // Auto-tag editorial image wrappers inside <main> for shared parallax continuity
+      const wraps = Array.from(
+        main.querySelectorAll<HTMLElement>(".sd-shared-media")
+      );
+      mediaFrames = wraps
+        .map((wrap) => {
+          const img = wrap.querySelector<HTMLElement>("img");
+          return img ? { wrap, img } : null;
+        })
+        .filter((pair): pair is { wrap: HTMLElement; img: HTMLElement } => Boolean(pair));
 
       const vh = window.innerHeight || 800;
 
       sections.forEach((sec, idx) => {
-        sec.dataset.secDir = DIRS[idx % DIRS.length];
+        sec.dataset.secShared = "true";
 
         // Preserve sticky positioning inside ControlFeatureShowcase & StoryJourney
         if (sec.querySelector("[class*='sticky']")) {
           sec.dataset.hasSticky = "true";
         }
 
-        // Keep the hero / top banner instant for instant LCP
+        // Keep the hero / top banner instant for LCP
         if (idx === 0) {
           sec.dataset.secState = "in";
+          sec.style.setProperty("--sd-sec-p", "1");
           return;
         }
         const rect = sec.getBoundingClientRect();
-        if (rect.top < vh * 0.96) {
+        if (rect.top < vh * 0.94) {
           sec.dataset.secState = "in";
+          sec.style.setProperty("--sd-sec-p", "1");
         } else {
           sec.dataset.secState = "ready";
+          sec.style.setProperty("--sd-sec-p", "0");
         }
       });
 
@@ -97,6 +139,7 @@ export function SectionChoreographer() {
         }
       });
 
+      updateScrollEffects();
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
     });

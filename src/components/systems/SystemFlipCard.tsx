@@ -21,7 +21,7 @@ export function SystemFlipCard({
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="sd-card-lift flip-perspective relative h-[440px] w-full min-[420px]:h-[416px] sm:h-[408px]">
+    <div className="sd-card-lift flip-perspective relative h-[346px] w-full min-[420px]:h-[336px] sm:h-[364px] md:h-[358px] lg:h-[382px] xl:h-[368px]">
       {/* SINGLE FIXED ORANGE FLIP BUTTON — exact same spot on front & back */}
       <button
         type="button"
@@ -64,7 +64,7 @@ export function SystemFlipCard({
             </div>
           </div>
 
-          <h3 className="font-heading mt-4 shrink-0 line-clamp-2 text-[17px] font-semibold leading-snug text-[var(--sd-text)]">
+          <h3 className="font-heading mt-3 shrink-0 line-clamp-2 text-[16px] font-semibold leading-snug text-[var(--sd-text)] sm:mt-3.5 sm:text-[17px]">
             {showOrder && (
               <span className="mr-1.5 text-xs font-semibold text-brand-text">
                 {system.order}.
@@ -73,20 +73,20 @@ export function SystemFlipCard({
             {system.name}
           </h3>
 
-          <p className="mt-2 line-clamp-2 shrink-0 text-sm font-normal leading-relaxed text-[var(--sd-muted)]">
+          <p className="mt-1.5 line-clamp-2 shrink-0 text-[13px] font-normal leading-relaxed text-[var(--sd-muted)] sm:mt-2 sm:text-sm">
             {system.shortDescription}
           </p>
 
-          <div className="mt-3.5 shrink-0 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3.5 py-2.5">
-            <p className="text-xs font-semibold tracking-wider text-brand-text">
+          <div className="mt-2.5 shrink-0 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-surface-inset)] px-3 py-2 sm:mt-3.5 sm:px-3.5 sm:py-2.5">
+            <p className="text-[11px] font-semibold tracking-wider text-brand-text sm:text-xs">
               Problem Solved
             </p>
-            <p className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-[var(--sd-text)]">
+            <p className="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[var(--sd-text)] sm:text-[13px]">
               {system.challengePoints[0]}
             </p>
           </div>
 
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3">
             {system.coreModules.slice(0, 2).map((mod) => (
               <span
                 key={mod}

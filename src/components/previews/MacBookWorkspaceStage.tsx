@@ -376,7 +376,7 @@ export function MacBookWorkspaceStage({
                                     >
                                       <span
                                         style={{ height: bar.h }}
-                                        className={`w-full rounded-[3px] transition-all duration-200 ${
+                                        className={`w-full rounded-[3px] transition-[height,background-color,box-shadow] duration-200 ${
                                           selected
                                             ? "bg-brand shadow-[0_2px_6px_rgba(234,88,12,0.35)]"
                                             : "bg-[var(--sd-muted)]/35"

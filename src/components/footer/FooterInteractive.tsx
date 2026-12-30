@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Lightbulb, LightbulbOff, Search } from "lucide-react";
+import { Check, Copy, Moon, Search, Sun } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -73,9 +73,9 @@ export function FooterUtilityControls() {
         className="focus-royal inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-brand"
       >
         {isDark ? (
-          <LightbulbOff className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
+          <Sun className="h-3.5 w-3.5 shrink-0 text-brand-text" aria-hidden="true" />
         ) : (
-          <Lightbulb className="h-3.5 w-3.5 shrink-0 text-brand-text" aria-hidden="true" />
+          <Moon className="h-3.5 w-3.5 shrink-0 text-ink" aria-hidden="true" />
         )}
         <span>{isDark ? "Light" : "Dark"}</span>
       </button>

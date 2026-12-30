@@ -64,7 +64,7 @@ export default function DmePage() {
               <StatusBadge status="solution_concept" tone="dark" />
             </div>
 
-            <h1 className="font-heading mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
+            <h1 className="sd-heading-page mt-5">
               Data Management Executive (DME)
             </h1>
             <p className="mt-5 text-base leading-relaxed text-[#EBEBEF]/85 sm:text-lg">
@@ -114,7 +114,7 @@ export default function DmePage() {
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Why It Matters
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
+            <h2 className="sd-heading-section mt-3 text-[#1D1D1F]">
               Automation and dashboards are only as reliable as your data.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#6E6E73]">
@@ -155,7 +155,7 @@ export default function DmePage() {
             <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#1D1D1F]">
               Core Capabilities
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-semibold text-[#1D1D1F]">
+            <h2 className="sd-heading-section mt-3 text-[#1D1D1F]">
               Six pillars of structured data operations
             </h2>
           </div>

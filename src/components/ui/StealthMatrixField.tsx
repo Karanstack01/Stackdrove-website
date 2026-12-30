@@ -37,10 +37,10 @@ export function StealthMatrixField() {
     const DOT_SIZE = 2.2;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      step = width < 640 ? 15 : width < 1024 ? 13 : 12;
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+      step = width < 640 ? 18 : width < 1024 ? 14 : 12;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -186,7 +186,15 @@ export function StealthMatrixField() {
     window.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
     const start = performance.now();
+    let lastDraw = 0;
     const tick = (now: number) => {
+      rafId = requestAnimationFrame(tick);
+      if (document.hidden) return;
+      // Smooth 30fps cap on narrow phones to stay cool & fluid; full 60fps+ on tablet/desktop
+      const minGap = width < 640 ? 32 : 14;
+      if (now - lastDraw < minGap) return;
+      lastDraw = now;
+
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
       lastNow = now;
       if (Math.abs(targetDark - darkMix) > 0.002) {
@@ -196,7 +204,6 @@ export function StealthMatrixField() {
       }
       const elapsed = 2.4 + (now - start) / 1000;
       drawFrame(elapsed);
-      rafId = requestAnimationFrame(tick);
     };
 
     if (!reduced) {
