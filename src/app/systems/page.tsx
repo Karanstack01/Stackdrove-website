@@ -77,7 +77,7 @@ export default function SystemsPage() {
 
       {/* Transparency Legend */}
       <section className="border-b border-[#1D1D1F]/10 bg-white py-6">
-        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-6 lg:grid-cols-3 lg:px-8">
           {(["implemented", "in_development", "solution_concept"] as const).map(
             (key) => (
               <div key={key} className="flex items-start gap-3">

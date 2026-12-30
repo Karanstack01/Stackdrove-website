@@ -242,7 +242,7 @@ export function InteractiveWideWordmark() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerDown={handleTap}
-      className="relative w-full select-none touch-pan-y overflow-hidden px-3 pb-2.5 pt-2 sm:px-5 sm:pb-3 sm:pt-3 lg:px-6"
+      className="relative w-full select-none touch-pan-y overflow-hidden px-4 pb-5 pt-2 sm:px-5 sm:pb-4 sm:pt-3 lg:px-6"
     >
       <Link
         href="/"

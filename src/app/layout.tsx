@@ -171,6 +171,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-[100svh] flex-col bg-[var(--sd-bg)] text-[var(--sd-text)] antialiased transition-colors duration-200">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-brand-ink focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -186,7 +192,7 @@ export default function RootLayout({
             <CursorAura />
             <Header />
             <SectionChoreographer />
-            <main className="sd-main-curtain relative z-10 flex flex-1 flex-col">
+            <main id="main-content" tabIndex={-1} className="sd-main-curtain relative z-10 flex flex-1 flex-col outline-none">
               <RouteTransition>{children}</RouteTransition>
             </main>
             <div className="sd-revealing-footer">

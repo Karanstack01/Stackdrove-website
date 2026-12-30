@@ -33,14 +33,14 @@ export function StealthMatrixField() {
     let darkMix = targetDark;
     let lastNow = performance.now();
 
-    let step = 10; // Adaptive dot spacing: wider on mobile for cool battery-saving 60fps+
-    const DOT_SIZE = 2; // tiny rectangular pixel dots
+    let step = 12; // Adaptive dot spacing: crisp & smooth 60fps across mobile and desktop
+    const DOT_SIZE = 2.2;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      step = width < 640 ? 15 : width < 1024 ? 12 : 10;
+      step = width < 640 ? 15 : width < 1024 ? 13 : 12;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -56,82 +56,93 @@ export function StealthMatrixField() {
       const halfCols = cols / 2;
 
       // Smoothly interpolate dot RGB & opacity between porcelain light & warm obsidian dark
-      const r = Math.round(30 + (236 - 30) * darkMix);
-      const g = Math.round(26 + (224 - 26) * darkMix);
-      const b = Math.round(22 + (212 - 22) * darkMix);
-      const baseOpacity = 0.22 + (0.42 - 0.22) * darkMix;
+      const r = Math.round(30 + (238 - 30) * darkMix);
+      const g = Math.round(25 + (226 - 25) * darkMix);
+      const b = Math.round(21 + (214 - 21) * darkMix);
+      const baseOpacity = 0.36 + (0.54 - 0.36) * darkMix;
       const dotPrefix = `rgba(${r},${g},${b},`;
 
-      // Scroll phase softly drifts the vertical curtain as the user explores
-      const scrollDrift = (window.scrollY || 0) * 0.0022;
-      const sinT1 = Math.sin(timeSec * 0.25);
-      const cosT1 = Math.cos(timeSec * 0.25);
-      const tA = timeSec * 0.52;
-      const tB = timeSec * 0.34;
-      const tD = timeSec * 0.85 + scrollDrift;
-      const tM = timeSec * 1.1;
+      // Solar Ember accent tint for peak wave crests & interactive cursor ripple
+      const emberPrefix = darkMix > 0.5 ? "rgba(251,146,60," : "rgba(234,88,12,";
+
+      // Scroll phase drifts the vertical curtain as the user scrolls
+      const scrollDrift = (window.scrollY || 0) * 0.0028;
+      const sinT1 = Math.sin(timeSec * 0.42);
+      const cosT1 = Math.cos(timeSec * 0.42);
+      const tA = timeSec * 0.92;
+      const tB = timeSec * 0.64;
+      const tD = timeSec * 1.42 + scrollDrift;
+      const tM = timeSec * 1.7;
 
       for (let row = 0; row < rows; row++) {
         const ny = row / Math.max(1, rows); // 0 top -> 1 bottom
         const y = row * step;
 
-        // Strong cascade near top/upper-middle, gentle cathedral fade into bottom corners
-        const topCurtain = Math.pow(1 - ny, 1.05);
+        // Strong cascade near top/upper-middle, gentle fade toward bottom center
+        const topCurtain = Math.pow(1 - ny, 0.98);
         const nyAngle = ny * 4.2;
         const cosNy = Math.cos(nyAngle) * cosT1 - Math.sin(nyAngle) * sinT1;
-        const waveOffset = cosNy * 1.15;
+        const waveOffset = cosNy * 1.25;
         const ny28 = ny * 2.8;
         const ny62 = ny * 6.2 - tD;
         const rowMicro = row * 0.38 - tM;
-        const inCalmBand = ny > 0.32 && ny < 0.82;
-        const calmColLimit = cols * 0.42;
+        const inCalmBand = ny > 0.36 && ny < 0.8;
+        const calmColLimit = cols * 0.38;
 
         for (let col = 0; col < cols; col++) {
           const x = col * step;
 
           // Symmetrical mirrored horizontal coordinate (0 at center -> 1 at outer edges)
           const mx = Math.abs(col - halfCols) / Math.max(1, halfCols);
-          const edgeBoost = 0.28 + Math.pow(mx, 1.15) * 0.58;
-          const weight = topCurtain * 0.86 + edgeBoost * 0.64;
+          const edgeBoost = 0.32 + Math.pow(mx, 1.1) * 0.6;
+          const weight = topCurtain * 0.88 + edgeBoost * 0.66;
 
           // Early exit when maximum possible wave amplitude cannot clear threshold
-          if (weight < 0.4) continue;
+          if (weight < 0.38) continue;
 
-          // Layered flowing wave harmonics creating cascading stalactite-like data pillars
+          // Layered flowing wave harmonics creating cascading data pillars
           const colWaveA = Math.sin(mx * 16.5 - tA + waveOffset);
-          const colWaveB = Math.cos(mx * 31.0 + tB - ny28);
+          const colWaveB = Math.cos(mx * 30.0 + tB - ny28);
           const drip = Math.sin(mx * 9.5 + ny62);
-          const micro = Math.sin(col * 0.65 + rowMicro) * 0.25;
+          const micro = Math.sin(col * 0.62 + rowMicro) * 0.28;
 
           const pillar = (colWaveA * 0.5 + colWaveB * 0.32 + drip * 0.42 + micro) * 0.5 + 0.5;
           const density = pillar * weight;
 
-          if (density < 0.43) continue;
+          if (density < 0.41) continue;
 
           // Crisp staggered intensity quantization (gives that sharp ASCII/dot-matrix print look)
-          let alpha = (density - 0.43) / 0.57;
-          alpha = Math.min(1, Math.pow(alpha, 1.35));
+          let alpha = (density - 0.41) / 0.59;
+          alpha = Math.min(1, Math.pow(alpha, 1.22));
 
-          // Soft calm breathing space over far-left hero reading zone (still alive, never loud)
+          // Gentle breathing space over far-left hero reading zone (still clearly alive)
           if (inCalmBand && col < calmColLimit) {
-            alpha *= 0.48;
+            alpha *= 0.62;
           }
 
-          // Gentle interactive ripple near the mouse pointer
+          // Interactive cursor wave ripple on web/desktop view
+          let emberBoost = 0;
           if (pointerX > -900) {
             const dx = x - pointerX;
             const dy = y - pointerY;
             const distSq = dx * dx + dy * dy;
-            if (distSq < 19600) {
-              const boost = 1 - Math.sqrt(distSq) / 140;
-              alpha = Math.min(1, alpha + boost * 0.46);
+            if (distSq < 28900) {
+              const boost = 1 - Math.sqrt(distSq) / 170;
+              alpha = Math.min(1, alpha + boost * 0.58);
+              emberBoost = boost;
             }
           }
 
           const finalAlpha = alpha * baseOpacity;
           if (finalAlpha < 0.03) continue;
 
-          ctx.fillStyle = `${dotPrefix}${finalAlpha.toFixed(3)})`;
+          // Subtle Solar Ember highlights on peak moving crests & hovered ripple
+          if (emberBoost > 0.28 || density > 0.94) {
+            const eAlpha = Math.min(0.68, finalAlpha * (emberBoost > 0.28 ? 1.15 : 0.85));
+            ctx.fillStyle = `${emberPrefix}${eAlpha.toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `${dotPrefix}${finalAlpha.toFixed(3)})`;
+          }
           ctx.fillRect(x, y, DOT_SIZE, DOT_SIZE);
         }
       }

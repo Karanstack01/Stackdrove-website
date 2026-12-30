@@ -25,24 +25,24 @@ export function FooterUtilityControls() {
   };
 
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-2">
+    <div className="mt-4 flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={copyEmail}
-        className={`focus-royal inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
+        className={`focus-royal inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
           copied
             ? "border-[#1D1D1F]/35 bg-[#EBEBEF] text-[#1D1D1F] dark:border-[#FFFFFF]/40 dark:bg-[#1D1D1F]/35 dark:text-[#E5E5EA]"
-            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] hover:border-[#1D1D1F]"
+            : "border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] text-[var(--sd-text)] hover:border-brand"
         }`}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Copied</span>
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Copy Email</span>
           </>
         )}
@@ -51,11 +51,11 @@ export function FooterUtilityControls() {
       <button
         type="button"
         onClick={openSearch}
-        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F]"
+        className="focus-royal inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-brand"
       >
-        <Search className="h-3.5 w-3.5 text-[var(--sd-muted)]" aria-hidden="true" />
+        <Search className="h-3.5 w-3.5 shrink-0 text-[var(--sd-muted)]" aria-hidden="true" />
         <span>Search</span>
-        <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface)] px-1 py-0.5 text-xs leading-none text-[var(--sd-muted)]">
+        <kbd className="font-code hidden rounded border border-[var(--sd-border)] bg-[var(--sd-surface)] px-1 py-0.5 text-[11px] leading-none text-[var(--sd-muted)] sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -70,14 +70,14 @@ export function FooterUtilityControls() {
           });
         }}
         aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-        className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-[#1D1D1F]"
+        className="focus-royal inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-inset)] px-3 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-brand"
       >
         {isDark ? (
-          <LightbulbOff className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+          <LightbulbOff className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
         ) : (
-          <Lightbulb className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
+          <Lightbulb className="h-3.5 w-3.5 shrink-0 text-brand-text" aria-hidden="true" />
         )}
-        <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
+        <span>{isDark ? "Light" : "Dark"}</span>
       </button>
     </div>
   );

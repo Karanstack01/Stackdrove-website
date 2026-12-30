@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights",
     "/contact",
     "/privacy",
+    "/terms",
+    "/refund",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),

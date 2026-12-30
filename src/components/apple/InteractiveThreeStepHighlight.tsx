@@ -197,7 +197,7 @@ export function InteractiveThreeStepHighlight() {
         </h2>
 
         {/* 3 Synchronized High-Contrast Cards with default glow & smooth hover lift */}
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((step) => {
             const isCurrent = active === step.id;
             return (

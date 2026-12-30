@@ -102,7 +102,7 @@ export function SystemFlipCard({
             )}
           </div>
 
-          <div className="mt-auto flex shrink-0 items-center justify-between gap-3 border-t border-[var(--sd-border)] pt-3">
+          <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] pt-3">
             <button
               type="button"
               onClick={() => setFlipped(true)}

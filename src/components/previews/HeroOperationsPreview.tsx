@@ -290,8 +290,8 @@ export function HeroOperationsPreview({
       >
         {/* Top Window Chrome — subtle warm theme bar */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] ${
-            embedded ? "px-3.5 py-2 sm:px-4 sm:py-2" : "px-3.5 py-2.5 sm:px-4 sm:py-3"
+          className={`flex shrink-0 items-center justify-between gap-2 border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] ${
+            embedded ? "px-3 py-1.5 sm:px-4 sm:py-2" : "flex-wrap px-3.5 py-2.5 sm:px-4 sm:py-3"
           }`}
         >
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -325,12 +325,12 @@ export function HeroOperationsPreview({
         <div
           className={
             embedded
-              ? "grid min-h-0 flex-1 lg:grid-cols-12"
+              ? "flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-12"
               : "grid lg:grid-cols-12"
           }
         >
           {/* LEFT PANE: Subtle tinted Module Sidebar with Solar Ember active highlight */}
-          <aside className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] p-2.5 no-scrollbar sm:p-3 lg:col-span-2 lg:h-full lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
+          <aside className="flex shrink-0 snap-x snap-mandatory gap-1.5 overflow-x-auto border-b border-[var(--sd-border-strong)] bg-[var(--sd-workspace-rail)] p-2 no-scrollbar sm:p-2.5 lg:col-span-2 lg:h-full lg:flex-col lg:gap-1 lg:border-b-0 lg:border-r lg:p-3.5">
             <p className="mb-1.5 hidden px-2.5 text-xs font-semibold tracking-wider text-[var(--sd-muted)] lg:block">
               Modules
             </p>
@@ -395,6 +395,14 @@ export function HeroOperationsPreview({
             </div>
           </aside>
 
+          {/* Scrollable Body (unified scroll on mobile/tablet embedded mode; independent panes on desktop) */}
+          <div
+            className={
+              embedded
+                ? "no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain lg:contents"
+                : "contents"
+            }
+          >
           {/* CENTER PANE: Dynamic Interactive Views */}
           <div
             key={active}
@@ -907,12 +915,23 @@ export function HeroOperationsPreview({
               })}
             </div>
           </aside>
+          </div>
         </div>
 
         {/* Footer Disclaimer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] px-4 py-2 text-xs text-[var(--sd-muted)]">
-          <span>Interactive sandbox · Every button &amp; switch updates state live</span>
-          <span>Anonymized sample data</span>
+        <div
+          className={`flex shrink-0 items-center justify-between gap-2 border-t border-[var(--sd-border-strong)] bg-[var(--sd-workspace-bar)] text-[11px] text-[var(--sd-muted)] sm:text-xs ${
+            embedded ? "px-3 py-1.5 sm:px-4 sm:py-2" : "flex-wrap px-4 py-2"
+          }`}
+        >
+          <span className="truncate">
+            <span className="sm:hidden">Interactive sandbox · Scroll inside</span>
+            <span className="hidden sm:inline">Interactive sandbox · Every button &amp; switch updates state live</span>
+          </span>
+          <span className="shrink-0">
+            <span className="sm:hidden">Sample data</span>
+            <span className="hidden sm:inline">Anonymized sample data</span>
+          </span>
         </div>
       </div>
     </div>

@@ -325,7 +325,7 @@ export function SystemDetailView({ system }: SystemDetailViewProps) {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((rel) => (
                 <Link
                   key={rel.slug}

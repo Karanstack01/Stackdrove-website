@@ -19,7 +19,13 @@ export function BackToTop() {
       const scrollable = Math.max(1, doc.scrollHeight - doc.clientHeight);
       const ratio = Math.min(1, Math.max(0, scrollY / scrollable));
       setProgress(ratio);
-      setVisible(scrollY > 320);
+
+      // Keep the wide STACKDROVE footer wordmark 100% unobstructed on every screen ratio
+      const wordmark = document.getElementById("sd-footer-wordmark");
+      const overWordmark = wordmark
+        ? wordmark.getBoundingClientRect().top < window.innerHeight - 10
+        : false;
+      setVisible(scrollY > 320 && !overWordmark);
     };
 
     const onScroll = () => {

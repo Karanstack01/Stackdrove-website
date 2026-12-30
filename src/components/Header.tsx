@@ -206,7 +206,7 @@ export function Header() {
                         }}
                         aria-expanded={solutionsOpen}
                         onClick={() => setSolutionsOpen((prev) => !prev)}
-                        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[12px] transition-colors duration-200 xl:px-3 xl:text-[13px] ${
+                        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full px-2 text-[12px] transition-colors duration-150 xl:px-3 xl:text-[13px] ${
                           active || solutionsOpen || hoverHref === item.href
                             ? "font-semibold text-[var(--sd-text)]"
                             : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"
@@ -238,7 +238,7 @@ export function Header() {
                     }}
                     onFocus={() => setHoverHref(item.href)}
                     onBlur={() => setHoverHref(null)}
-                    className={`relative z-10 inline-flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-[12px] transition-colors duration-200 xl:px-3 xl:text-[13px] ${
+                    className={`relative z-10 inline-flex h-9 items-center whitespace-nowrap rounded-full px-2 text-[12px] transition-colors duration-150 xl:px-3 xl:text-[13px] ${
                       active || hoverHref === item.href
                         ? "font-semibold text-[var(--sd-text)]"
                         : "font-medium text-[var(--sd-muted)] hover:text-[var(--sd-text)]"

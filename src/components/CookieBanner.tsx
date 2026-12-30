@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ShieldCheck, X } from "lucide-react";
 
 const STORAGE_KEY = "stackdrove_cookie_consent_v1";
 const CONSENT_EVENT = "stackdrove-cookie-consent-change";
+const OPEN_EVENT = "stackdrove-open-cookie-banner";
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -34,6 +35,20 @@ export function CookieBanner() {
     getSnapshot,
     getServerSnapshot
   );
+  const [forceOpen, setForceOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setForceOpen(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setForceOpen(false);
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   const handleChoice = (choice: "accepted" | "essential") => {
     try {
@@ -42,30 +57,41 @@ export function CookieBanner() {
     } catch {
       // ignore storage errors
     }
+    setForceOpen(false);
   };
 
-  if (consent !== null) return null;
+  const visible = consent === null || forceOpen;
+  if (!visible || consent === "pending-ssr") return null;
 
   return (
     <div
       role="dialog"
-      aria-label="Privacy and cookie notice"
-      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] p-4 text-[var(--sd-text)] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.28)] sm:bottom-5 sm:left-5 sm:right-auto dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.82)]"
+      aria-label="Privacy and cookie preferences"
+      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-line-strong bg-surface p-4 text-ink shadow-[var(--sd-shadow-drop)] sm:bottom-5 sm:left-5 sm:right-auto"
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EBEBEF] text-[#1D1D1F] dark:bg-[#1D1D1F] dark:text-[#FFFFFF]">
-          <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-text">
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="flex-1 text-xs leading-relaxed">
-          <p className="font-heading font-semibold text-[var(--sd-text)]">Privacy &amp; Cookie Notice</p>
-          <p className="mt-1 text-[var(--sd-muted)]">
-            This website uses essential storage to remember your preferences and
-            ensure secure inquiry submissions. Read our{" "}
+          <p className="font-heading font-semibold text-ink">
+            Privacy &amp; Cookie Preferences
+          </p>
+          <p className="mt-1 text-muted">
+            Essential storage keeps navigation and forms working. Optional
+            analytics loads only if you click <strong>Accept</strong>. Read our{" "}
             <Link
-              href="/privacy"
-              className="font-medium text-[#1D1D1F] underline decoration-[#1D1D1F]/40 underline-offset-2 transition-colors hover:text-[#1D1D1F] dark:text-[#FFFFFF] dark:decoration-[#FFFFFF]/50"
+              href="/privacy#cookies"
+              className="font-medium text-brand-text underline underline-offset-2"
             >
-              Privacy Policy
+              Cookie Policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/terms"
+              className="font-medium text-ink underline underline-offset-2"
+            >
+              Terms
             </Link>
             .
           </p>
@@ -73,14 +99,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice("accepted")}
-              className="btn-sheen min-h-[40px] whitespace-nowrap rounded-full bg-brand px-4 py-2 text-xs font-semibold tracking-wide text-brand-ink transition-colors hover:bg-brand-hover"
+              className="focus-royal min-h-[40px] whitespace-nowrap rounded-lg bg-brand px-4 py-2 text-xs font-medium text-brand-ink transition-colors hover:bg-brand-hover"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => handleChoice("essential")}
-              className="min-h-[40px] whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--sd-text)] transition-colors hover:border-brand/60"
+              className="focus-royal min-h-[40px] whitespace-nowrap rounded-lg border border-line-strong bg-surface-2 px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-brand/60"
             >
               Essential Only
             </button>
@@ -88,9 +114,9 @@ export function CookieBanner() {
         </div>
         <button
           type="button"
-          onClick={() => handleChoice("essential")}
-          aria-label="Dismiss cookie notice"
-          className="rounded-full p-1 text-[var(--sd-muted)] transition-colors hover:bg-[var(--sd-surface-2)] hover:text-[var(--sd-text)]"
+          onClick={() => handleChoice(consent === "accepted" ? "accepted" : "essential")}
+          aria-label="Close cookie preferences"
+          className="focus-royal rounded-lg p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-ink"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

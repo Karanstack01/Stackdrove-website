@@ -118,7 +118,7 @@ export default function HowWeWorkPage() {
               What makes our engagements predictable
             </h2>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 title: "Clarity before code",

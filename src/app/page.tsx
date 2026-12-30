@@ -136,7 +136,7 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-7">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {featured.map((system, idx) =>
               system ? (
                 <Reveal key={system.slug} delayMs={idx * 60} variant="scale">
