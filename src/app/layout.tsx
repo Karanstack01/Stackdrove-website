@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RouteTransition } from "@/components/RouteTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { ScrollRail } from "@/components/ScrollRail";
 import { SectionChoreographer } from "@/components/SectionChoreographer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CursorAura } from "@/components/ui/CursorAura";
@@ -187,6 +188,7 @@ export default function RootLayout({
           <DiscoveryCallProvider>
             <LogoCoverReveal />
             <ScrollProgress />
+            <ScrollRail />
             <StealthMatrixField />
             <div aria-hidden="true" className="sd-paper-grain" />
             <CursorAura />

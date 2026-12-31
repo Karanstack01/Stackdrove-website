@@ -17,7 +17,7 @@ const FOOTER_NAV = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line-strong bg-canvas/85 text-ink backdrop-blur-[2px]">
+    <footer className="relative overflow-hidden border-t border-line-strong bg-canvas/95 text-ink">
       {/* Compact 3-Zone Meta Band — cleanly structured & aligned across every screen ratio */}
       <div className="mx-auto max-w-7xl px-5 pb-4 pt-8 sm:px-6 sm:pb-5 lg:px-8 lg:pt-9">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
@@ -37,21 +37,17 @@ export function Footer() {
                 {SITE_CONFIG.phone}
               </a>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted">
               <span>© 2026 {SITE_CONFIG.company}</span>
-              <span className="text-line-strong" aria-hidden="true">·</span>
               <Link href="/privacy" className="font-medium text-ink transition-colors hover:text-brand-text">
                 Privacy
               </Link>
-              <span className="text-line-strong" aria-hidden="true">·</span>
               <Link href="/terms" className="font-medium text-ink transition-colors hover:text-brand-text">
                 Terms
               </Link>
-              <span className="text-line-strong" aria-hidden="true">·</span>
               <Link href="/refund" className="font-medium text-ink transition-colors hover:text-brand-text">
                 Refunds
               </Link>
-              <span className="text-line-strong" aria-hidden="true">·</span>
               <CookieSettingsButton />
             </div>
             <FooterUtilityControls />

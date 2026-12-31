@@ -37,10 +37,50 @@ export function Reveal({
     const el = outerRef.current;
     if (!el) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+
+    // Hold reveal animations until the full enclosing slide has opened into view
+    const hostSection = el.closest("section") as HTMLElement | null;
+    if (hostSection && hostSection.hasAttribute("data-sec-shared")) {
+      if (hostSection.dataset.secState === "in") {
+        const id = requestAnimationFrame(() => setVisible(true));
+        return () => cancelAnimationFrame(id);
+      }
+
+      const checkHost = () => {
+        if (hostSection.dataset.secState === "in") {
+          setVisible(true);
+          return true;
+        }
+        return false;
+      };
+
+      const mo = new MutationObserver(() => {
+        if (checkHost()) mo.disconnect();
+      });
+      mo.observe(hostSection, { attributes: true, attributeFilter: ["data-sec-state"] });
+
+      const onSlideOpen = () => {
+        if (checkHost()) mo.disconnect();
+      };
+      window.addEventListener("sd-slide-open", onSlideOpen);
+
+      return () => {
+        mo.disconnect();
+        window.removeEventListener("sd-slide-open", onSlideOpen);
+      };
+    }
+
     const checkRect = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      if (rect.top < vh * 0.96 && rect.bottom > -40) {
+      const atBottom =
+        window.scrollY + vh >= document.documentElement.scrollHeight - 24;
+      if ((rect.top < vh * 0.58 && rect.bottom > 0) || (atBottom && rect.top < vh)) {
         setVisible(true);
         return true;
       }
@@ -74,8 +114,8 @@ export function Reveal({
           }
         },
         {
-          threshold: 0.01,
-          rootMargin: "0px 0px -2% 0px",
+          threshold: 0.35,
+          rootMargin: "0px 0px -10% 0px",
         }
       );
       observer.observe(el);

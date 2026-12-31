@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeftRight, ArrowRight } from "lucide-react";
+import { ArrowRight, Rotate3d } from "lucide-react";
 
 interface OutcomeFlipCardProps {
   number: string;
@@ -39,12 +39,12 @@ export function OutcomeFlipCard({
             ? `Flip card ${number} back to summary`
             : `Flip card ${number} to see how we build it`
         }
-        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-brand bg-brand text-brand-ink shadow-[0_6px_18px_-6px_rgba(234,88,12,0.62)] transition-[background-color,transform,box-shadow] duration-200 hover:scale-105 hover:bg-brand-hover hover:shadow-[0_10px_24px_-6px_rgba(234,88,12,0.75)] before:absolute before:-inset-1.5 before:content-[''] ${
+        className={`focus-royal absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-brand bg-brand text-brand-ink shadow-[var(--sd-shadow-btn)] transition-[background-color,transform,box-shadow] duration-200 hover:scale-105 hover:bg-brand-hover before:absolute before:-inset-1.5 before:content-[''] ${
           flipped ? "ring-2 ring-brand/35" : ""
         }`}
       >
-        <ArrowLeftRight
-          className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        <Rotate3d
+          className={`h-4 w-4 transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             flipped ? "rotate-180" : "rotate-0"
           }`}
           aria-hidden="true"
@@ -62,7 +62,7 @@ export function OutcomeFlipCard({
               {number}
             </span>
             <p className="mt-3 pr-10 text-xs font-medium text-[var(--sd-muted)] sm:mt-4">
-              <span className="mr-1.5 font-semibold tracking-wider text-[var(--sd-text)]">
+              <span className="mr-1.5 font-semibold text-[var(--sd-text)]">
                 Replaces:
               </span>
               {problem}
@@ -81,7 +81,7 @@ export function OutcomeFlipCard({
               tabIndex={flipped ? -1 : 0}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-text transition-colors hover:text-brand-hover"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Rotate3d className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Flip build flow</span>
             </button>
             <Link

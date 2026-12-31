@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_CONFIG.primaryPositioning,
     start_url: "/",
     display: "standalone",
-    background_color: "#F5F5F7",
-    theme_color: "#1D1D1F",
+    background_color: "#080706",
+    theme_color: "#EA580C",
     icons: [
       {
         src: "/favicons/stackdrove-favicon-192.png",

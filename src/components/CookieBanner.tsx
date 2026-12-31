@@ -67,7 +67,7 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie preferences"
-      className="sd-panel-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-line-strong bg-surface p-4 text-ink shadow-[var(--sd-shadow-drop)] sm:bottom-5 sm:left-5 sm:right-auto"
+      className="sd-modal-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-line-strong bg-surface p-4 text-ink shadow-[var(--sd-shadow-drop)] sm:bottom-5 sm:left-5 sm:right-auto"
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-text">

@@ -44,10 +44,10 @@ export default function SolutionsHubPage() {
           </div>
           <div className="lg:col-span-5">
             <ColorStackFrame>
-              <div className="sd-shared-media sd-shared-media-crop overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
+              <div className="sd-shared-media overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
                 <Image
                   src="/brand/stackdrove-architecture-monitors.jpg"
-                  alt="Systems engineer reviewing code and an automated workflow diagram across dual monitors"
+                  alt="StackDrove engineer building the WorkflowEngine service alongside a Lead Management onboarding diagram on dual displays"
                   width={1200}
                   height={675}
                   priority

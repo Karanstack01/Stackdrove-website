@@ -143,12 +143,16 @@ function StepPanel({ id }: { id: StepId }) {
  * Interactive 3-Step Numbered Highlight Showcase (inspired by Interfere 00:06–00:12).
  * - Click or hover inline keyword pills [01] [02] [03] or any card to shift focus.
  */
-export function InteractiveThreeStepHighlight() {
+export function InteractiveThreeStepHighlight({
+  children,
+}: {
+  children?: React.ReactNode;
+}) {
   const [active, setActive] = useState<StepId>(0);
 
   return (
-    <section className="relative z-10 border-b border-line bg-canvas/50 py-16 backdrop-blur-[1px] sm:py-22">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <section className="relative z-10 flex flex-col justify-center border-b border-line bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Interactive Headline with Inline Highlighted Keywords */}
         <h2 className="sd-heading-section max-w-4xl leading-[1.28] text-muted">
           <span className="text-ink">StackDrove </span>
@@ -240,6 +244,8 @@ export function InteractiveThreeStepHighlight() {
             );
           })}
         </div>
+
+        {children}
       </div>
     </section>
   );

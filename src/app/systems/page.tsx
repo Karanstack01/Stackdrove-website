@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
+import {
+  OdometerNumber,
+  TextDecode,
+} from "@/components/motion/MotionPrimitives";
 import { StatusBadge } from "@/components/StatusBadge";
 import { SystemsDirectory } from "@/components/systems/SystemsDirectory";
 import { SYSTEMS_CATALOGUE } from "@/data/systems";
@@ -29,7 +33,7 @@ export default function SystemsPage() {
       <section className="ambient-dark relative overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-semibold tracking-[0.01em] text-[#FFFFFF]">
-            Systems Portfolio
+            <TextDecode text="Systems Portfolio" replayOnHover />
           </p>
           <h1 className="sd-heading-page mt-4 max-w-3xl">
             Systems that make business operations work better.
@@ -45,7 +49,7 @@ export default function SystemsPage() {
           <div className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-semibold text-[#FFFFFF]">
-                {SYSTEMS_CATALOGUE.length}
+                <OdometerNumber value={SYSTEMS_CATALOGUE.length} />
               </p>
               <p className="mt-1 text-xs text-[#EBEBEF]/75">
                 Solution Categories
@@ -53,19 +57,19 @@ export default function SystemsPage() {
             </div>
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-semibold text-white">
-                {implementedCount}
+                <OdometerNumber value={implementedCount} />
               </p>
               <p className="mt-1 text-xs text-[#EBEBEF]/75">Implemented</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-semibold text-white">
-                {inDevCount}
+                <OdometerNumber value={inDevCount} />
               </p>
               <p className="mt-1 text-xs text-[#EBEBEF]/75">In Development</p>
             </div>
             <div className="glass-dark rounded-2xl p-4">
               <p className="font-heading text-2xl font-semibold text-white">
-                {conceptCount}
+                <OdometerNumber value={conceptCount} />
               </p>
               <p className="mt-1 text-xs text-[#EBEBEF]/75">
                 Solution Concepts

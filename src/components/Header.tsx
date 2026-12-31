@@ -43,7 +43,14 @@ export function Header() {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    let last = false;
+    const onScroll = () => {
+      const next = window.scrollY > 18;
+      if (next !== last) {
+        last = next;
+        setScrolled(next);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -150,18 +157,14 @@ export function Header() {
             >
               <BrandLogo
                 variant="dark"
-                className={`sd-logo-for-light transition-[height] duration-300 ${
-                  scrolled
-                    ? "h-5 min-[380px]:h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-5.5 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9"
+                className={`sd-logo-for-light h-5.5 origin-left transition-transform duration-300 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9 ${
+                  scrolled ? "scale-[0.9]" : "scale-100"
                 }`}
               />
               <BrandLogo
                 variant="light"
-                className={`sd-logo-for-dark transition-[height] duration-300 ${
-                  scrolled
-                    ? "h-5 min-[380px]:h-6 sm:h-7 lg:h-7 xl:h-8"
-                    : "h-5.5 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9"
+                className={`sd-logo-for-dark h-5.5 origin-left transition-transform duration-300 min-[380px]:h-6.5 sm:h-8 lg:h-8 xl:h-9 ${
+                  scrolled ? "scale-[0.9]" : "scale-100"
                 }`}
               />
             </Link>
@@ -184,7 +187,7 @@ export function Header() {
                   width: `${pill.width.toFixed(1)}px`,
                   opacity: pill.opacity,
                 }}
-                className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/85 shadow-xs transition-[transform,width,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-2)]/85 shadow-xs transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <span className="absolute -bottom-[1px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-brand" />
               </span>
@@ -215,7 +218,7 @@ export function Header() {
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            solutionsOpen ? "rotate-180 text-[#1D1D1F] dark:text-[#FFFFFF]" : "opacity-65"
+                            solutionsOpen ? "rotate-180 text-ink" : "opacity-65"
                           }`}
                           aria-hidden="true"
                         />
@@ -343,7 +346,7 @@ export function Header() {
                     href="/systems"
                     prefetch={true}
                     onClick={() => setSolutionsOpen(false)}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)] hover:text-[#1D1D1F] dark:hover:text-[#FFFFFF]"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-text)] hover:text-brand-text"
                   >
                     <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>12-System Portfolio</span>
@@ -362,7 +365,7 @@ export function Header() {
                   href="/solutions"
                   prefetch={true}
                   onClick={() => setSolutionsOpen(false)}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1D1D1F] hover:underline dark:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 font-semibold text-ink hover:text-brand-text hover:underline"
                 >
                   <span>All Solutions</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

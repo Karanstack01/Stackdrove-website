@@ -3,16 +3,16 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const SESSION_KEY = "sd_logo_cover_seen_v1";
+const SESSION_KEY = "sd_logo_loader_seen_v2";
 
 /**
- * 7. Logo cover — snappy once-per-session architectural curtain reveal
- * featuring the official StackDrove SD monogram.
- * - Never blocks SSR, SEO, or reduced-motion users.
- * - Sweeps cleanly away in ~680ms using GPU clip-path.
+ * Minimal non-blocking floating logo loader pill:
+ * - Zero fullscreen white/black flash on mobile or desktop!
+ * - Renders cleanly over the live page with the new orange SD brand mark
+ *   and a smooth Solar Ember progress hairline, then glides smoothly out.
  */
 export function LogoCoverReveal() {
-  const [phase, setPhase] = useState<"hidden" | "hold" | "exit">("hidden");
+  const [phase, setPhase] = useState<"hidden" | "show" | "exit">("hidden");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -22,12 +22,12 @@ export function LogoCoverReveal() {
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
       window.sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
-      // If sessionStorage is blocked, play cleanly once
+      // Ignore storage restriction
     }
 
-    const startTimer = window.setTimeout(() => setPhase("hold"), 0);
-    const exitTimer = window.setTimeout(() => setPhase("exit"), 220);
-    const doneTimer = window.setTimeout(() => setPhase("hidden"), 600);
+    const startTimer = window.setTimeout(() => setPhase("show"), 0);
+    const exitTimer = window.setTimeout(() => setPhase("exit"), 420);
+    const doneTimer = window.setTimeout(() => setPhase("hidden"), 780);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -41,30 +41,32 @@ export function LogoCoverReveal() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[200] flex items-center justify-center bg-[#0C0A09] ${
-        phase === "exit" ? "sd-logo-cover-exit" : ""
+      className={`pointer-events-none fixed left-1/2 top-20 z-[200] -translate-x-1/2 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:top-24 ${
+        phase === "exit"
+          ? "-translate-y-2 scale-95 opacity-0"
+          : "translate-y-0 scale-100 opacity-100"
       }`}
     >
-      <div className="sd-logo-cover-mark flex flex-col items-center gap-3.5">
-        <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-[#EA580C]/45 bg-[#161311] shadow-[0_0_40px_-8px_rgba(234,88,12,0.55)]">
-          <Image
-            src="/brand/sd-symbol-light.png"
-            alt=""
-            width={44}
-            height={44}
-            unoptimized
-            className="h-10 w-10 object-contain"
-          />
+      <div className="flex items-center gap-2.5 rounded-full border border-line-strong bg-surface px-3.5 py-2 shadow-[var(--sd-shadow-drop)]">
+        <Image
+          src="/favicons/stackdrove-favicon-64.png"
+          alt=""
+          width={24}
+          height={24}
+          unoptimized
+          className="h-6 w-6 rounded-md object-cover"
+        />
+        <div className="flex flex-col gap-1">
+          <span className="font-heading text-xs font-semibold leading-none text-ink">
+            Stackdrove
+          </span>
+          <span className="h-[2px] w-16 overflow-hidden rounded-full bg-line-strong">
+            <span
+              className="block h-full w-full origin-left bg-brand transition-transform duration-300 ease-out"
+              style={{ transform: phase === "exit" ? "scaleX(1)" : "scaleX(0.68)" }}
+            />
+          </span>
         </div>
-        <span className="font-heading text-xs font-medium tracking-[0.22em] text-[#F7F5F2]/85 uppercase">
-          Stackdrove
-        </span>
-        <span className="h-[2px] w-16 overflow-hidden rounded-full bg-white/15">
-          <span
-            className="block h-full w-full origin-left bg-[#EA580C] transition-transform duration-300 ease-out"
-            style={{ transform: phase === "exit" ? "scaleX(1)" : "scaleX(0.62)" }}
-          />
-        </span>
       </div>
     </div>
   );

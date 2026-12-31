@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  TextDecode,
+  WordMaskReveal,
+} from "@/components/motion/MotionPrimitives";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import {
   BendingFrame,
@@ -24,15 +28,15 @@ export function DiscoveryCtaBand({
   secondaryHref = "/contact",
 }: DiscoveryCtaBandProps) {
   return (
-    <section className="relative overflow-hidden border-t border-[var(--sd-border)] bg-canvas/45 py-16 text-[var(--sd-text)] sm:py-24">
+    <section className="relative flex flex-col justify-center overflow-hidden border-t border-[var(--sd-border)] bg-canvas pt-24 pb-16 text-[var(--sd-text)] sm:pt-28 sm:pb-24 md:min-h-[100svh]">
       <SectionArtwork variant="cta" opacity="rich" />
-      <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div className="max-w-2xl text-left lg:col-span-7">
           <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
-            Next Step
+            <TextDecode text="Next Step" replayOnHover />
           </p>
           <h2 className="sd-heading-section mt-4 text-[var(--sd-text)]">
-            {heading}
+            <WordMaskReveal text={heading} />
           </h2>
           <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--sd-muted)]">
             {description}

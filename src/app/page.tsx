@@ -18,16 +18,21 @@ import { InteractiveThreeStepHighlight } from "@/components/apple/InteractiveThr
 import { ScrollLitThesis } from "@/components/apple/ScrollLitThesis";
 import { DiscoveryCtaBand } from "@/components/DiscoveryCtaBand";
 import { FooterPipelineShowcase } from "@/components/footer/FooterPipelineShowcase";
+import { FullscreenTakeover } from "@/components/motion/FullscreenTakeover";
 import {
-  ColorStackFrame,
+  OdometerNumber,
+  TextDecode,
+  TypewriterText,
+  WordMaskReveal,
+} from "@/components/motion/MotionPrimitives";
+import {
   ScribbleUnderline,
 } from "@/components/motion/MotionShowcaseEffects";
-import { Reveal } from "@/components/Reveal";
 import { StoryJourney } from "@/components/story/StoryJourney";
-import { SystemFlipCard } from "@/components/systems/SystemFlipCard";
+import { SystemsCardDeck } from "@/components/systems/SystemsCardDeck";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 import { SOLUTION_PILLARS } from "@/data/solution-pillars";
-import { getSystemBySlug } from "@/data/systems";
+import { getSystemBySlug, type SystemItem } from "@/data/systems";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const DIRECTORY_ROWS = [
@@ -82,70 +87,70 @@ const DIRECTORY_ROWS = [
 ] as const;
 
 export default function HomePage() {
-  const featured = [
-    getSystemBySlug("crm"),
+  const featuredDeck: SystemItem[] = [
     getSystemBySlug("hrms"),
     getSystemBySlug("invoice-automation"),
-  ].filter((s) => Boolean(s));
+    getSystemBySlug("crm"),
+    getSystemBySlug("mis-dashboard"),
+    getSystemBySlug("workflow-automation"),
+  ].filter((s): s is SystemItem => Boolean(s));
 
   return (
     <>
-      {/* 1. ASYMMETRIC STAGE HERO (Left editorial head + Right live workspace) */}
+      {/* ── CHAPTER 1 · PRODUCT & VISION ─────────────────────────────────── */}
       <HeroStage />
-
-      {/* 2. INTERFERE-STYLE SCROLL-LIT THESIS STATEMENT */}
       <ScrollLitThesis />
 
-      {/* 3. INTERFERE-STYLE 3-STEP INTERACTIVE HIGHLIGHT SHOWCASE */}
-      <InteractiveThreeStepHighlight />
-
-      {/* 3B. OPERATIONS ENGINE CONVEYOR SHOWCASE (relocated cleanly from footer) */}
-      <section className="relative z-10 border-b border-line bg-canvas/55 py-10 sm:py-12">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      {/* ── CHAPTER 2 · HOW WE ENGINEER ──────────────────────────────────── */}
+      {/* Unified 3-step process + live Operations Engine conveyor in one calm band */}
+      <InteractiveThreeStepHighlight>
+        <div className="mt-12 sm:mt-16">
           <FooterPipelineShowcase />
         </div>
-      </section>
+      </InteractiveThreeStepHighlight>
 
-      {/* 4. STICKY SPLIT FEATURE SHOWCASE ("Stay in control") */}
       <ControlFeatureShowcase />
 
-      {/* 4. FEATURED 3D FLIP SYSTEMS */}
-      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-16 sm:py-22">
-        <SectionArtwork variant="systems" opacity="balanced" />
-        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <Reveal variant="clip">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="min-w-0 max-w-xl">
-                <h2 className="sd-heading-section text-ink">
-                  Real systems built for{" "}
-                  <ScribbleUnderline>daily operations</ScribbleUnderline>
-                </h2>
-                <p className="mt-3 text-base text-muted">
-                  Use the flip icon on any card to inspect its preview and
-                  architecture.
-                </p>
-              </div>
-              <Link
-                href="/systems"
-                prefetch={true}
-                className="focus-royal inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-inverse hover:text-inverse-ink"
-              >
-                <span>View all 12 systems</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
+      <FullscreenTakeover
+        imageSrc="/brand/stackdrove-dashboard-laptop.jpg"
+        imageAlt="StackDrove Operations Overview dashboard running on a MacBook with live task status and KPI cards"
+        eyebrow="Engineered Clarity"
+        headline="One connected workspace for every operational signal."
+        caption="Replace scattered tabs and manual status chases with a single structured dashboard built around how your team actually moves."
+      />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-            {featured.map((system, idx) =>
-              system ? (
-                <Reveal key={system.slug} delayMs={idx * 60} variant="scale">
-                  <ColorStackFrame>
-                    <SystemFlipCard system={system} />
-                  </ColorStackFrame>
-                </Reveal>
-              ) : null
-            )}
+      {/* ── CHAPTER 3 · SYSTEMS & PROOF ──────────────────────────────────── */}
+      <section className="relative flex flex-col justify-center overflow-x-clip border-b border-line bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]">
+        <SectionArtwork variant="systems" opacity="balanced" />
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0 max-w-2xl">
+              <h2 className="sd-heading-section text-ink">
+                <WordMaskReveal text="Real systems built for" />{" "}
+                <ScribbleUnderline>daily operations</ScribbleUnderline>
+              </h2>
+              <p className="mt-3 text-base text-muted">
+                <TypewriterText
+                  text="Hover to peek at any card. Click to spotlight it and stack the rest behind."
+                  speedMs={16}
+                  startDelayMs={220}
+                />
+              </p>
+            </div>
+            <Link
+              href="/systems"
+              prefetch={true}
+              className="focus-royal inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-inverse hover:text-inverse-ink"
+            >
+              <span>
+                View all <OdometerNumber value={12} /> systems
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 w-full sm:mt-10">
+            <SystemsCardDeck systems={featuredDeck} initialIndex={2} />
           </div>
         </div>
       </section>
@@ -157,12 +162,12 @@ export default function HomePage() {
       <ComparisonMatrix />
 
       {/* 7. FULL-WIDTH EDITORIAL INDEX DIRECTORY (replaces repetitive 3-col cards) */}
-      <section className="relative overflow-hidden border-b border-line bg-canvas/45 py-16 sm:py-22">
+      <section className="relative flex flex-col justify-center overflow-x-clip border-b border-line bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]">
         <SectionArtwork variant="clarity" opacity="balanced" />
-        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="sd-heading-section text-ink">
-              Explore StackDrove
+              <WordMaskReveal text="Explore StackDrove" />
             </h2>
             <Link
               href="/about"
@@ -199,10 +204,10 @@ export default function HomePage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-code text-xs font-medium text-brand-text">
-                      {row.index}
+                      <OdometerNumber value={idx + 1} pad={2} />
                     </span>
                     <span className="text-xs font-medium text-muted">
-                      {row.meta}
+                      <TextDecode text={row.meta} replayOnHover />
                     </span>
                   </div>
                   <div className="mt-6 flex items-end justify-between gap-4">

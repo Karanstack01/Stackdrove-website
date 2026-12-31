@@ -174,10 +174,13 @@ export function WebGLEclipseHero() {
       document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0;
     let darkMix = targetDark;
     let rafId = 0;
+    let inView = true;
+    let running = false;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      // Capped DPR preserves soft volumetric bloom while cutting HiDPI fragment cost dramatically
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.25 : 1.5);
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -228,20 +231,46 @@ export function WebGLEclipseHero() {
 
     const start = performance.now();
     const tick = (now: number) => {
+      if (!running) return;
       draw((now - start) / 1000);
       rafId = requestAnimationFrame(tick);
     };
 
-    if (!reduced) {
-      rafId = requestAnimationFrame(tick);
-    }
+    const syncLoop = () => {
+      const shouldRun = !reduced && inView && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        rafId = requestAnimationFrame(tick);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(rafId);
+      }
+    };
+
+    // Fully suspend GLSL shader rAF whenever the Hero scrolls off-screen or tab hides
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        syncLoop();
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(canvas);
+
+    const onVisibility = () => syncLoop();
+    document.addEventListener("visibilitychange", onVisibility);
+
+    syncLoop();
 
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     return () => {
+      running = false;
       cancelAnimationFrame(rafId);
+      io.disconnect();
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);
       gl.deleteBuffer(buffer);
@@ -258,10 +287,10 @@ export function WebGLEclipseHero() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-[54px] sm:h-[560px] sm:w-[560px] lg:h-[680px] lg:w-[680px]"
+          className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 sm:h-[680px] sm:w-[680px] lg:h-[820px] lg:w-[820px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(234, 88, 12, 0.34) 0%, rgba(194, 65, 12, 0.16) 44%, transparent 72%)",
+              "radial-gradient(circle, rgba(234, 88, 12, 0.30) 0%, rgba(194, 65, 12, 0.14) 38%, rgba(194, 65, 12, 0.04) 58%, transparent 74%)",
           }}
         />
       </div>

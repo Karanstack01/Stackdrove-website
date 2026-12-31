@@ -1,4 +1,5 @@
 import { Check, CheckCircle2, CheckSquare, History, Minus, SlidersHorizontal } from "lucide-react";
+import { WordMaskReveal } from "@/components/motion/MotionPrimitives";
 import { Reveal } from "@/components/Reveal";
 
 const COMPARISON_ROWS = [
@@ -33,12 +34,12 @@ const PRINCIPLES = [
 
 export function ComparisonMatrix() {
   return (
-    <section className="border-b border-line bg-canvas/60 py-16 backdrop-blur-[1px] sm:py-22">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <section className="flex flex-col justify-center border-b border-line bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="max-w-3xl">
             <h2 className="sd-heading-section text-ink">
-              Not all operational setups scale cleanly
+              <WordMaskReveal text="Not all operational setups scale cleanly" />
             </h2>
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-muted">
               How engineered business systems compare against manual

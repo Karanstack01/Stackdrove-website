@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
+import {
+  OdometerNumber,
+  TextDecode,
+  TypewriterText,
+  WordMaskReveal,
+} from "@/components/motion/MotionPrimitives";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
 import { MacBookWorkspaceStage } from "@/components/previews/MacBookWorkspaceStage";
 import type { ModuleKey } from "@/components/previews/HeroOperationsPreview";
@@ -89,9 +95,8 @@ export function HeroStage() {
         <div className="relative z-10 mx-auto hidden w-full max-w-[1440px] px-8 pt-8 sm:block lg:px-12">
           <div className="flex flex-row items-end justify-between gap-6">
             <div className="max-w-md text-left">
-              <p className="mb-2 inline-flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-muted uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-                <span>Systems · Automation · APIs</span>
+              <p className="mb-2 text-xs font-medium text-muted">
+                <TextDecode text="Systems, automation, and APIs" replayOnHover />
               </p>
               <p className="font-heading text-xl font-medium leading-snug text-ink">
                 Scale operations without spreadsheet chaos
@@ -133,22 +138,28 @@ export function HeroStage() {
       </section>
 
       {/* Rising Interactive 3D MacBook Pro Flip-Open Operations Workspace */}
-      <section className="relative z-10 border-b border-line bg-canvas/65 py-12 backdrop-blur-[2px] sm:py-16">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      <section className="relative z-10 flex flex-col justify-center border-b border-line bg-canvas pt-24 pb-14 sm:pt-28 sm:pb-16 md:min-h-[100svh]">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="sd-heading-section text-ink">
-                Live operations workspace
+                <WordMaskReveal text="Live operations workspace" />
               </h2>
               <p className="mt-1.5 max-w-[46ch] text-sm text-muted sm:text-base">
-                Switch modules and edit sample workflows directly inside the screen.
+                <TypewriterText
+                  text="Switch modules and edit sample workflows directly inside the screen."
+                  speedMs={16}
+                  startDelayMs={200}
+                />
               </p>
             </div>
             <Link
               href="/systems"
               className="focus-royal inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-ink transition-colors hover:text-brand-text"
             >
-              <span>View all 12 systems</span>
+              <span>
+                View all <OdometerNumber value={12} /> systems
+              </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

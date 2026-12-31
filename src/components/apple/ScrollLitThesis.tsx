@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   BendingFrame,
   ColorStackFrame,
@@ -15,28 +15,48 @@ const WORDS =
 
 /**
  * Scroll-illuminated thesis statement (inspired by Interfere 00:04).
- * - Words progressively illuminate from quiet obsidian-grey to crisp white as you scroll past.
+ * - Direct DOM opacity updates inside rAF -> 0 React re-renders during scroll & locked 60fps.
  * - Falls back to fully legible text when prefers-reduced-motion is enabled or without JS.
  */
 export function ScrollLitThesis() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [progress, setProgress] = useState(1);
+  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
+    const applyProgress = (progress: number) => {
+      const denom = Math.max(1, WORDS.length - 1);
+      for (let idx = 0; idx < WORDS.length; idx++) {
+        const span = wordRefs.current[idx];
+        if (!span) continue;
+        const threshold = idx / denom;
+        const lit = Math.min(1, Math.max(0, (progress - threshold * 0.82) / 0.22));
+        const opacity = 0.24 + lit * 0.76;
+        span.style.opacity = opacity.toFixed(3);
+      }
+    };
+
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reduced) return;
+    if (reduced) {
+      applyProgress(1);
+      return;
+    }
 
     let rafId = 0;
+    let lastProgress = -1;
     const measure = () => {
+      if (document.hidden) return;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Starts lighting when top enters 88% of viewport, completes smoothly by 42% so final word is crisp
+      if (rect.bottom < -60 || rect.top > vh + 60) return;
       const raw = (vh * 0.88 - rect.top) / (vh * 0.44);
-      setProgress(Math.min(1, Math.max(0, raw)));
+      const next = Math.min(1, Math.max(0, raw));
+      if (Math.abs(next - lastProgress) < 0.004) return;
+      lastProgress = next;
+      applyProgress(next);
     };
     const onScroll = () => {
       cancelAnimationFrame(rafId);
@@ -55,29 +75,24 @@ export function ScrollLitThesis() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 border-b border-line bg-canvas/55 py-14 backdrop-blur-[1px] sm:py-20"
+      className="relative z-10 flex flex-col justify-center border-b border-line bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]"
     >
-      <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
         <div className="lg:col-span-7">
           <p className="font-heading max-w-3xl text-balance text-left text-[clamp(1.4rem,3vw,2.4rem)] font-medium leading-[1.24] tracking-[-0.025em] text-ink">
             <span className="mr-1 inline-block text-brand-text">&ldquo;</span>
-            {WORDS.map((word, idx) => {
-              const threshold = idx / Math.max(1, WORDS.length - 1);
-              const lit = Math.min(
-                1,
-                Math.max(0, (progress - threshold * 0.82) / 0.22)
-              );
-              const opacity = 0.24 + lit * 0.76;
-              return (
-                <span
-                  key={`${word}-${idx}`}
-                  style={{ opacity }}
-                  className="mr-[0.26em] inline-block transition-opacity duration-150 will-change-[opacity]"
-                >
-                  {word}
-                </span>
-              );
-            })}
+            {WORDS.map((word, idx) => (
+              <span
+                key={`${word}-${idx}`}
+                ref={(el) => {
+                  wordRefs.current[idx] = el;
+                }}
+                style={{ opacity: 1 }}
+                className="mr-[0.26em] inline-block"
+              >
+                {word}
+              </span>
+            ))}
             <span className="inline-block text-brand-text">&rdquo;</span>
           </p>
 

@@ -32,38 +32,85 @@ export function StealthMatrixField() {
       document.documentElement.getAttribute("data-theme") !== "light" ? 1 : 0;
     let darkMix = targetDark;
     let lastNow = performance.now();
+    let occluded = false;
 
     let step = 12; // Adaptive dot spacing: crisp & smooth 60fps across mobile and desktop
     const DOT_SIZE = 2.2;
 
+    // Pre-computed quantized color buckets -> ZERO string allocations & ~10-30x fewer fillStyle switches/frame
+    const DOT_BUCKETS = 20;
+    const EMBER_BUCKETS = 10;
+    let dotStyles: string[] = [];
+    let emberStyles: string[] = [];
+    let lastBucketKey = -1;
+    const dotQueues: number[][] = Array.from({ length: DOT_BUCKETS }, () => []);
+    const emberQueues: number[][] = Array.from({ length: EMBER_BUCKETS }, () => []);
+
+    const rebuildPalette = (mix: number) => {
+      const bucketKey = Math.round(mix * 100);
+      if (bucketKey === lastBucketKey) return;
+      lastBucketKey = bucketKey;
+
+      const r = Math.round(30 + (238 - 30) * mix);
+      const g = Math.round(25 + (226 - 25) * mix);
+      const b = Math.round(21 + (214 - 21) * mix);
+      const baseOpacity = 0.36 + (0.54 - 0.36) * mix;
+      const emberRgb = mix > 0.5 ? "251,146,60" : "234,88,12";
+
+      dotStyles = Array.from({ length: DOT_BUCKETS }, (_, idx) => {
+        const a = (((idx + 1) / DOT_BUCKETS) * baseOpacity).toFixed(3);
+        return `rgba(${r},${g},${b},${a})`;
+      });
+      emberStyles = Array.from({ length: EMBER_BUCKETS }, (_, idx) => {
+        const a = Math.min(0.68, ((idx + 1) / EMBER_BUCKETS) * 0.68).toFixed(3);
+        return `rgba(${emberRgb},${a})`;
+      });
+    };
+
+    const checkOcclusion = () => {
+      // Skip 2D canvas drawing completely when opaque Push-Back sheets cover 100% of the viewport
+      const hero = document.querySelector("main section[data-sec-shared='true']:first-of-type") as HTMLElement | null;
+      const nextOpaque = document.querySelector("main section[data-sec-sheet]") as HTMLElement | null;
+      const footer = document.querySelector("footer") as HTMLElement | null;
+      if (!hero || !nextOpaque) {
+        occluded = false;
+        return;
+      }
+      const vh = window.innerHeight || 800;
+      const heroRect = hero.getBoundingClientRect();
+      const firstSheetTop = nextOpaque.getBoundingClientRect().top;
+      const footerTop = footer ? footer.getBoundingClientRect().top : vh + 100;
+      // Visible while Hero is uncovered OR translucent Footer enters view (+48px hysteresis prevents seam flicker)
+      occluded = (heroRect.bottom <= -48 || firstSheetTop <= -48) && footerTop >= vh + 48;
+    };
+
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+      // Cap DPR to cut HiDPI fill rate by ~44% while keeping micro-dots razor sharp
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.25 : 1.5);
       step = width < 640 ? 18 : width < 1024 ? 14 : 12;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      checkOcclusion();
     };
 
     const drawFrame = (timeSec: number) => {
       ctx.clearRect(0, 0, width, height);
+      rebuildPalette(darkMix);
+
+      for (let i = 0; i < DOT_BUCKETS; i++) dotQueues[i].length = 0;
+      for (let i = 0; i < EMBER_BUCKETS; i++) emberQueues[i].length = 0;
 
       const cols = Math.ceil(width / step);
       const rows = Math.ceil(height / step);
       const halfCols = cols / 2;
-
-      // Smoothly interpolate dot RGB & opacity between porcelain light & warm obsidian dark
-      const r = Math.round(30 + (238 - 30) * darkMix);
-      const g = Math.round(25 + (226 - 25) * darkMix);
-      const b = Math.round(21 + (214 - 21) * darkMix);
-      const baseOpacity = 0.36 + (0.54 - 0.36) * darkMix;
-      const dotPrefix = `rgba(${r},${g},${b},`;
-
-      // Solar Ember accent tint for peak wave crests & interactive cursor ripple
-      const emberPrefix = darkMix > 0.5 ? "rgba(251,146,60," : "rgba(234,88,12,";
+      const invRows = 1 / Math.max(1, rows);
+      const invHalfCols = 1 / Math.max(1, halfCols);
+      const hasPointer = pointerX > -900;
 
       // Scroll phase drifts the vertical curtain as the user scrolls
       const scrollDrift = (window.scrollY || 0) * 0.0028;
@@ -75,7 +122,7 @@ export function StealthMatrixField() {
       const tM = timeSec * 1.7;
 
       for (let row = 0; row < rows; row++) {
-        const ny = row / Math.max(1, rows); // 0 top -> 1 bottom
+        const ny = row * invRows; // 0 top -> 1 bottom
         const y = row * step;
 
         // Strong cascade near top/upper-middle, gentle fade toward bottom center
@@ -93,7 +140,7 @@ export function StealthMatrixField() {
           const x = col * step;
 
           // Symmetrical mirrored horizontal coordinate (0 at center -> 1 at outer edges)
-          const mx = Math.abs(col - halfCols) / Math.max(1, halfCols);
+          const mx = Math.abs(col - halfCols) * invHalfCols;
           const edgeBoost = 0.32 + Math.pow(mx, 1.1) * 0.6;
           const weight = topCurtain * 0.88 + edgeBoost * 0.66;
 
@@ -122,7 +169,7 @@ export function StealthMatrixField() {
 
           // Interactive cursor wave ripple on web/desktop view
           let emberBoost = 0;
-          if (pointerX > -900) {
+          if (hasPointer) {
             const dx = x - pointerX;
             const dy = y - pointerY;
             const distSq = dx * dx + dy * dy;
@@ -133,17 +180,35 @@ export function StealthMatrixField() {
             }
           }
 
-          const finalAlpha = alpha * baseOpacity;
-          if (finalAlpha < 0.03) continue;
+          if (alpha < 0.06) continue;
 
-          // Subtle Solar Ember highlights on peak moving crests & hovered ripple
+          // Queue dot into pre-computed fillStyle bucket
           if (emberBoost > 0.28 || density > 0.94) {
-            const eAlpha = Math.min(0.68, finalAlpha * (emberBoost > 0.28 ? 1.15 : 0.85));
-            ctx.fillStyle = `${emberPrefix}${eAlpha.toFixed(3)})`;
+            const eNorm = Math.min(1, alpha * (emberBoost > 0.28 ? 1.15 : 0.85));
+            const bi = Math.min(EMBER_BUCKETS - 1, Math.max(0, Math.floor(eNorm * EMBER_BUCKETS)));
+            emberQueues[bi].push(x, y);
           } else {
-            ctx.fillStyle = `${dotPrefix}${finalAlpha.toFixed(3)})`;
+            const bi = Math.min(DOT_BUCKETS - 1, Math.max(0, Math.floor(alpha * DOT_BUCKETS)));
+            dotQueues[bi].push(x, y);
           }
-          ctx.fillRect(x, y, DOT_SIZE, DOT_SIZE);
+        }
+      }
+
+      // Batch-draw each alpha bucket with a single fillStyle assignment
+      for (let b = 0; b < DOT_BUCKETS; b++) {
+        const q = dotQueues[b];
+        if (q.length === 0) continue;
+        ctx.fillStyle = dotStyles[b];
+        for (let i = 0; i < q.length; i += 2) {
+          ctx.fillRect(q[i], q[i + 1], DOT_SIZE, DOT_SIZE);
+        }
+      }
+      for (let b = 0; b < EMBER_BUCKETS; b++) {
+        const q = emberQueues[b];
+        if (q.length === 0) continue;
+        ctx.fillStyle = emberStyles[b];
+        for (let i = 0; i < q.length; i += 2) {
+          ctx.fillRect(q[i], q[i + 1], DOT_SIZE, DOT_SIZE);
         }
       }
     };
@@ -178,20 +243,15 @@ export function StealthMatrixField() {
       pointerY = -9999;
     };
 
-    resize();
-    drawFrame(2.4);
-
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
-
+    let running = false;
     const start = performance.now();
     let lastDraw = 0;
+
     const tick = (now: number) => {
+      if (!running) return;
       rafId = requestAnimationFrame(tick);
-      if (document.hidden) return;
-      // Smooth 30fps cap on narrow phones to stay cool & fluid; full 60fps+ on tablet/desktop
-      const minGap = width < 640 ? 32 : 14;
+      if (document.hidden || occluded) return;
+      const minGap = 15;
       if (now - lastDraw < minGap) return;
       lastDraw = now;
 
@@ -206,16 +266,51 @@ export function StealthMatrixField() {
       drawFrame(elapsed);
     };
 
-    if (!reduced) {
-      rafId = requestAnimationFrame(tick);
-    }
+    const syncRunState = () => {
+      const shouldRun = !reduced && !document.hidden && !occluded;
+      if (shouldRun && !running) {
+        running = true;
+        lastNow = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(rafId);
+      }
+    };
+
+    const onScrollOcc = () => {
+      const prev = occluded;
+      checkOcclusion();
+      if (prev !== occluded) {
+        if (!occluded && !reduced) {
+          drawFrame(2.4 + (performance.now() - start) / 1000);
+        }
+        syncRunState();
+      }
+    };
+
+    const onVisibility = () => syncRunState();
+
+    resize();
+    drawFrame(2.4);
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", onScrollOcc, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    syncRunState();
 
     return () => {
+      running = false;
       cancelAnimationFrame(rafId);
       themeObserver.disconnect();
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScrollOcc);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 

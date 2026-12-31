@@ -53,10 +53,10 @@ export function QuickCommandButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open quick command palette (Ctrl+K)"
-        className="focus-royal group relative inline-flex h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 before:absolute before:-inset-1 before:content-['']"
+        className="focus-royal group relative inline-flex h-9 items-center overflow-hidden whitespace-nowrap rounded-full border border-[var(--sd-border-strong)] bg-[var(--sd-surface-2)]/70 px-2.5 text-xs font-medium text-[var(--sd-text)] backdrop-blur-md transition-[background-color,border-color,color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand/55 hover:bg-[var(--sd-surface)] hover:pr-2.5 before:absolute before:-inset-1 before:content-['']"
       >
         <Search className="h-4 w-4 shrink-0 text-[var(--sd-muted)] transition-colors group-hover:text-brand-text" aria-hidden="true" />
-        <span className="max-w-0 overflow-hidden opacity-0 transition-[max-width,margin,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[96px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100 flex items-center gap-1.5">
+        <span className="flex max-w-0 items-center gap-1.5 overflow-hidden opacity-0 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[96px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100">
           <span>Search</span>
           <kbd className="font-code rounded border border-[var(--sd-border)] bg-[var(--sd-surface-2)] px-1.5 py-0.5 text-xs font-semibold text-[var(--sd-muted)]">
             ⌘K
@@ -267,7 +267,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-start justify-center bg-[#000000]/55 px-3 pt-[6svh] backdrop-blur-sm sm:px-4 sm:pt-[14svh] dark:bg-[#000000]/75"
+      className="fixed inset-0 z-[120] flex items-start justify-center bg-[var(--sd-backdrop)] px-3 pt-[6svh] backdrop-blur-sm sm:px-4 sm:pt-[14svh]"
       role="dialog"
       aria-modal="true"
       aria-label="Quick command palette"
@@ -275,8 +275,8 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="sd-modal-in w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.38)]">
-        <div className="flex items-center gap-3 border-b border-[var(--sd-border)] px-4 py-3 transition-colors focus-within:border-[#1D1D1F]/65">
+      <div className="sd-modal-in w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)] text-[var(--sd-text)] shadow-[var(--sd-shadow-modal)]">
+        <div className="flex items-center gap-3 border-b border-[var(--sd-border)] px-4 py-3 transition-colors focus-within:border-brand">
           <Search className="h-4 w-4 shrink-0 text-[var(--sd-muted)]" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -288,7 +288,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
             }}
             onKeyDown={onInputKeyDown}
             placeholder="Search pages, systems, actions"
-            className="min-h-[40px] w-full rounded-md bg-transparent text-base text-[var(--sd-text)] placeholder-[var(--sd-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D1D1F] sm:min-h-[36px] sm:text-sm dark:focus-visible:outline-[#FFFFFF]"
+            className="min-h-[40px] w-full rounded-md bg-transparent text-base text-[var(--sd-text)] placeholder-[var(--sd-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-[36px] sm:text-sm"
           />
           <button
             type="button"
@@ -340,7 +340,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
                           <span className="flex min-w-0 items-center gap-3">
                             <Icon
                               className={`h-4 w-4 shrink-0 ${
-                                active ? "text-[#1D1D1F] dark:text-[#FFFFFF]" : "text-[var(--sd-muted)]"
+                                active ? "text-brand-text" : "text-[var(--sd-muted)]"
                               }`}
                               aria-hidden="true"
                             />
@@ -350,7 +350,7 @@ function QuickCommandModal({ onClose }: { onClose: () => void }) {
                             {item.hint && <span>{item.hint}</span>}
                             <ArrowRight
                               className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                                active ? "translate-x-0.5 text-[#1D1D1F] dark:text-[#FFFFFF]" : "opacity-40"
+                                active ? "translate-x-0.5 text-brand-text" : "opacity-40"
                               }`}
                               aria-hidden="true"
                             />

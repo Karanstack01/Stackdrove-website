@@ -112,7 +112,11 @@ export function StickyScrollShowcase() {
   return (
     <section className="ambient-dark relative border-y border-white/10 py-24 text-white sm:py-32">
       <div
-        className="pointer-events-none absolute left-10 top-1/4 h-96 w-96 rounded-full bg-[#1D1D1F]/[0.22] blur-[120px]"
+        className="pointer-events-none absolute left-10 top-1/4 h-[480px] w-[480px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(29, 29, 31, 0.24) 0%, rgba(29, 29, 31, 0.08) 45%, transparent 72%)",
+        }}
         aria-hidden="true"
       />
 
@@ -177,7 +181,7 @@ export function StickyScrollShowcase() {
           </div>
 
           {/* Right: Apple-style sticky frosted glass stage */}
-          <div className="lg:sticky lg:top-28 lg:col-span-7">
+          <div className="lg:col-span-7 [@media(min-width:1024px)_and_(min-height:700px)]:sticky [@media(min-width:1024px)_and_(min-height:700px)]:top-28">
             <div className="glass-panel-dark overflow-hidden rounded-[28px] p-6 sm:p-10">
               {/* Top stage status bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
@@ -210,7 +214,7 @@ export function StickyScrollShowcase() {
                   {current.items.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-[#E5E5EA] backdrop-blur-md"
+                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-[#E5E5EA]"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-white" />
                       <span>{point}</span>
@@ -223,8 +227,8 @@ export function StickyScrollShowcase() {
               <div className="border-t border-white/10 pt-6">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1D1D1F] via-[#1D1D1F] to-[#1D1D1F] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{ width: `${current.progress}%` }}
+                    className="h-full w-full origin-left rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    style={{ transform: `scaleX(${current.progress / 100})` }}
                   />
                 </div>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

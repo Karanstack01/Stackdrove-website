@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
+import {
+  TypewriterText,
+  WordMaskReveal,
+} from "@/components/motion/MotionPrimitives";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 
 const FAQS = [
@@ -31,16 +35,19 @@ export function FaqAccordion() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section className="relative overflow-hidden border-b border-[var(--sd-border)] bg-canvas/50 py-16 sm:py-22">
+    <section className="relative flex flex-col justify-center overflow-x-clip border-b border-[var(--sd-border)] bg-canvas pt-24 pb-16 sm:pt-28 sm:pb-20 md:min-h-[100svh]">
       <SectionArtwork variant="clarity" opacity="subtle" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
+      <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="lg:col-span-4">
           <h2 className="sd-heading-section text-ink">
-            Questions, answered
+            <WordMaskReveal text="Questions, answered" />
           </h2>
           <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-muted">
-            Clear answers about how we scope, integrate, and engineer business
-            systems.
+            <TypewriterText
+              text="Clear answers about how we scope, integrate, and engineer business systems."
+              speedMs={16}
+              startDelayMs={180}
+            />
           </p>
         </div>
 

@@ -85,8 +85,12 @@ export function MacBookWorkspaceStage({
   onModuleChange,
 }: MacBookWorkspaceStageProps) {
   const sectionRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const haloRef = useRef<HTMLDivElement | null>(null);
+  const lidFlapRef = useRef<HTMLDivElement | null>(null);
+  const spillRef = useRef<HTMLDivElement | null>(null);
+  const dashLayerRef = useRef<HTMLDivElement | null>(null);
+  const logoLayerRef = useRef<HTMLDivElement | null>(null);
+  const bootBarRef = useRef<HTMLDivElement | null>(null);
 
   // Live self-contained state for compact phone MacBook screen (< sm)
   const [miniRange, setMiniRange] = useState<MiniRange>("30D");
@@ -112,37 +116,70 @@ export function MacBookWorkspaceStage({
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
-    const syncMq = () => setIsDesktop(mq.matches);
-    syncMq();
-    mq.addEventListener("change", syncMq);
-
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
+    let lastProgress = -1;
+
+    // Direct GPU transform & opacity updates via refs -> ZERO React re-renders during scroll!
+    const applyFrame = (p: number, desktop: boolean) => {
+      const lidT = desktop ? Math.min(1, Math.max(0, p / 0.56)) : 1;
+      const lidEased = 1 - Math.pow(1 - lidT, 3);
+      const lidAngleDeg = desktop ? -84 * (1 - lidEased) : 0;
+
+      const logoIn = desktop ? Math.min(1, Math.max(0, (p - 0.36) / 0.2)) : 0;
+      const logoOut = desktop ? Math.min(1, Math.max(0, (p - 0.62) / 0.16)) : 1;
+      const logoOpacity = Math.max(0, logoIn * (1 - logoOut));
+
+      const dashT = desktop ? Math.min(1, Math.max(0, (p - 0.62) / 0.28)) : 1;
+      const dashEased = desktop ? 1 - Math.pow(1 - dashT, 2.2) : 1;
+
+      if (lidFlapRef.current) {
+        lidFlapRef.current.style.transform = `rotateX(${lidAngleDeg.toFixed(2)}deg)`;
+      }
+      if (haloRef.current) {
+        haloRef.current.style.opacity = (0.25 + lidEased * 0.5).toFixed(3);
+      }
+      if (spillRef.current) {
+        spillRef.current.style.opacity = Math.min(0.75, lidEased * 0.75).toFixed(3);
+      }
+      if (dashLayerRef.current) {
+        dashLayerRef.current.style.opacity = dashEased.toFixed(3);
+        dashLayerRef.current.style.transform = `scale(${(0.985 + dashEased * 0.015).toFixed(4)})`;
+        dashLayerRef.current.style.pointerEvents = dashT > 0.5 ? "auto" : "none";
+      }
+      if (logoLayerRef.current) {
+        logoLayerRef.current.style.opacity = logoOpacity.toFixed(3);
+        logoLayerRef.current.style.visibility = logoOpacity > 0.01 ? "visible" : "hidden";
+      }
+      if (bootBarRef.current) {
+        bootBarRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0.08, (p - 0.36) / 0.34)).toFixed(3)})`;
+      }
+    };
+
     if (reduced) {
-      const id = requestAnimationFrame(() => setProgress(1));
-      return () => {
-        mq.removeEventListener("change", syncMq);
-        cancelAnimationFrame(id);
-      };
+      applyFrame(1, mq.matches);
+      return;
     }
 
     let rafId = 0;
     const measure = () => {
+      if (document.hidden) return;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      if (!mq.matches) {
-        // Mobile & tablet: fast, readable upright reveal with zero extreme 3D tilt clipping
-        const mobileRaw = (vh * 0.9 - rect.top) / (vh * 0.35);
-        setProgress(Math.min(1, Math.max(0, mobileRaw)));
-        return;
-      }
-      // Desktop: stay strictly closed until the section clearly appears in the viewport (top <= 62% vh),
-      // then smoothly open flap -> boot SD logo -> illuminate dashboard right in front of the viewer.
-      const raw = (vh * 0.62 - rect.top) / (vh * 0.48);
-      setProgress(Math.min(1, Math.max(0, raw)));
+      if (rect.bottom < -120 || rect.top > vh + 120) return;
+
+      const desktop = mq.matches;
+      const raw = !desktop
+        ? (vh * 0.9 - rect.top) / (vh * 0.35)
+        : (vh * 0.62 - rect.top) / (vh * 0.48);
+      const next = Math.min(1, Math.max(0, raw));
+      if (Math.abs(next - lastProgress) < 0.002) return;
+      lastProgress = next;
+      applyFrame(next, desktop);
     };
 
     const onScroll = () => {
@@ -150,33 +187,23 @@ export function MacBookWorkspaceStage({
       rafId = requestAnimationFrame(measure);
     };
 
+    const onMq = () => {
+      lastProgress = -1;
+      measure();
+    };
+
+    applyFrame(mq.matches ? 0 : 1, mq.matches);
     measure();
+    mq.addEventListener("change", onMq);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onMq, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
-      mq.removeEventListener("change", syncMq);
+      mq.removeEventListener("change", onMq);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onMq);
     };
   }, []);
-
-  // Phase 1 (0.00 -> 0.56): Desktop single lid flap hinges smoothly backward from closed to upright
-  const lidT = isDesktop ? Math.min(1, Math.max(0, progress / 0.56)) : 1;
-  const lidEased = 1 - Math.pow(1 - lidT, 3);
-  const lidAngleDeg = isDesktop ? -84 * (1 - lidEased) : 0;
-
-  // Phase 2 (0.44 -> 0.72): StackDrove SD monogram boot screen on desktop only
-  const logoIn = isDesktop ? Math.min(1, Math.max(0, (progress - 0.36) / 0.2)) : 0;
-  const logoOut = isDesktop ? Math.min(1, Math.max(0, (progress - 0.62) / 0.16)) : 1;
-  const logoOpacity = Math.max(0, logoIn * (1 - logoOut));
-
-  // Phase 3: Live StackDrove Operations Workspace (instant & clickable on mobile/tablet!)
-  const dashT = isDesktop ? Math.min(1, Math.max(0, (progress - 0.62) / 0.28)) : 1;
-  const dashEased = isDesktop ? 1 - Math.pow(1 - dashT, 2.2) : 1;
-
-  // Subtle ambient backlight spill onto the keyboard keys as lid lifts
-  const spillOpacity = Math.min(0.75, lidEased * 0.75);
 
   return (
     <div
@@ -185,11 +212,16 @@ export function MacBookWorkspaceStage({
       className="relative mx-auto w-full max-w-[960px] scroll-mt-24 pt-1"
     >
       <div className="sd-mac-scroll-scene relative mx-auto w-full">
-        {/* Soft studio catchlight halo behind right edge */}
+        {/* Soft studio catchlight halo behind right edge (pure radial-gradient, zero live blur cost) */}
         <div
+          ref={haloRef}
           aria-hidden="true"
-          style={{ opacity: 0.25 + lidEased * 0.5 }}
-          className="pointer-events-none absolute -right-4 top-1/2 h-[260px] w-[260px] -translate-y-1/2 rounded-full bg-[#EA580C]/20 blur-[80px] sm:h-[340px] sm:w-[340px]"
+          style={{
+            opacity: 0.45,
+            background:
+              "radial-gradient(circle, rgba(234, 88, 12, 0.24) 0%, rgba(234, 88, 12, 0.08) 42%, transparent 72%)",
+          }}
+          className="pointer-events-none absolute -right-12 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full sm:h-[520px] sm:w-[520px]"
         />
 
         {/* ONE UNIFIED MACBOOK CHASSIS — lid is physically hinged to the top edge of the keyboard deck */}
@@ -197,9 +229,10 @@ export function MacBookWorkspaceStage({
           {/* HINGED LID — transform-origin locked at exact bottom seam meeting the deck */}
           <div className="sd-mac-hinge-outer relative z-20 mx-auto w-[96%]">
             <div
+              ref={lidFlapRef}
               className="sd-mac-hinge-flap relative w-full"
               style={{
-                transform: `rotateX(${lidAngleDeg.toFixed(2)}deg)`,
+                transform: "rotateX(0deg)",
               }}
             >
               {/* INNER FACE: Authentic Notched MacBook Pro Liquid Retina Display */}
@@ -374,14 +407,18 @@ export function MacBookWorkspaceStage({
                                       aria-label={`${bar.label} ${bar.h}`}
                                       className="flex h-full flex-1 flex-col items-center justify-end gap-0.5"
                                     >
-                                      <span
-                                        style={{ height: bar.h }}
-                                        className={`w-full rounded-[3px] transition-[height,background-color,box-shadow] duration-200 ${
-                                          selected
-                                            ? "bg-brand shadow-[0_2px_6px_rgba(234,88,12,0.35)]"
-                                            : "bg-[var(--sd-muted)]/35"
-                                        }`}
-                                      />
+                                      <span className="flex h-full w-full items-end overflow-hidden rounded-[3px]">
+                                        <span
+                                          style={{
+                                            transform: `scaleY(${parseInt(bar.h, 10) / 100})`,
+                                          }}
+                                          className={`h-full w-full origin-bottom rounded-[3px] transition-[transform,background-color] duration-200 ${
+                                            selected
+                                              ? "bg-brand"
+                                              : "bg-[var(--sd-muted)]/35"
+                                          }`}
+                                        />
+                                      </span>
                                       <span
                                         className={`text-[6.5px] leading-none ${
                                           selected
@@ -557,11 +594,11 @@ export function MacBookWorkspaceStage({
 
                     {/* TABLET & DESKTOP FULL INTERACTIVE WORKSPACE (sm+) */}
                     <div
-                      className="hidden h-full transition-[transform] duration-200 ease-out sm:block"
+                      ref={dashLayerRef}
+                      className="hidden h-full sm:block"
                       style={{
-                        opacity: dashEased,
-                        transform: `scale(${(0.985 + dashEased * 0.015).toFixed(4)})`,
-                        pointerEvents: dashT > 0.5 ? "auto" : "none",
+                        opacity: 1,
+                        transform: "scale(1)",
                       }}
                     >
                       <HeroOperationsPreview
@@ -571,36 +608,36 @@ export function MacBookWorkspaceStage({
                       />
                     </div>
 
-                    {/* LAYER 2: StackDrove Logo Boot Screen (shows cleanly first, then fades into workspace) */}
-                    {logoOpacity > 0.01 && (
-                      <div
-                        aria-hidden="true"
-                        style={{ opacity: logoOpacity }}
-                        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#0B0A09]"
-                      >
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#EA580C]/45 bg-[#161311] shadow-[0_0_48px_-8px_rgba(234,88,12,0.65)] sm:h-20 sm:w-20">
-                          <Image
-                            src="/brand/sd-symbol-light.png"
-                            alt=""
-                            width={52}
-                            height={52}
-                            unoptimized
-                            className="h-10 w-10 object-contain sm:h-12 sm:w-12"
-                          />
-                        </div>
-                        <span className="font-heading text-xs font-medium tracking-[0.26em] text-[#F7F5F2]/90 uppercase">
-                          Stackdrove
-                        </span>
-                        <div className="h-[3px] w-36 overflow-hidden rounded-full bg-white/15 sm:w-44">
-                          <div
-                            className="h-full origin-left rounded-full bg-[#EA580C]"
-                            style={{
-                              transform: `scaleX(${Math.min(1, Math.max(0.08, (progress - 0.36) / 0.34)).toFixed(3)})`,
-                            }}
-                          />
-                        </div>
+                    {/* LAYER 2: StackDrove Logo Boot Screen (always mounted, GPU opacity toggled via ref) */}
+                    <div
+                      ref={logoLayerRef}
+                      aria-hidden="true"
+                      style={{ opacity: 0, visibility: "hidden" }}
+                      className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#0B0A09]"
+                    >
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#EA580C]/45 bg-[#161311] shadow-[0_0_48px_-8px_rgba(234,88,12,0.65)] sm:h-20 sm:w-20">
+                        <Image
+                          src="/brand/sd-symbol-light.png"
+                          alt=""
+                          width={52}
+                          height={52}
+                          unoptimized
+                          className="h-10 w-10 object-contain sm:h-12 sm:w-12"
+                        />
                       </div>
-                    )}
+                      <span className="font-heading text-xs font-medium tracking-[0.26em] text-[#F7F5F2]/90 uppercase">
+                        Stackdrove
+                      </span>
+                      <div className="h-[3px] w-36 overflow-hidden rounded-full bg-white/15 sm:w-44">
+                        <div
+                          ref={bootBarRef}
+                          className="h-full origin-left rounded-full bg-[#EA580C]"
+                          style={{
+                            transform: "scaleX(0.08)",
+                          }}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -634,7 +671,8 @@ export function MacBookWorkspaceStage({
               <div className="sd-mac-deck-plane absolute inset-x-0 top-0 mx-auto h-[46px] w-[96%] overflow-hidden rounded-b-[12px] border-x border-b border-black/25 bg-gradient-to-b from-[#2B2D33] via-[#3A3D45] to-[#23252A] px-3 pb-1.5 pt-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45),inset_0_-1px_0_rgba(255,255,255,0.22)] sm:h-[112px] sm:rounded-b-[16px] sm:px-6 sm:pb-2.5 sm:pt-2 lg:h-[136px] lg:px-8">
                 {/* Warm amber screen light spilling dynamically onto keyboard */}
                 <div
-                  style={{ opacity: spillOpacity }}
+                  ref={spillRef}
+                  style={{ opacity: 0.75 }}
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_85%_at_50%_18%,rgba(251,146,60,0.34),transparent_72%)]"
                 />
 
@@ -670,10 +708,14 @@ export function MacBookWorkspaceStage({
             </div>
           </div>
 
-          {/* Grounded ambient desk shadow */}
+          {/* Grounded ambient desk shadow (pure radial-gradient, zero live blur-2xl repaint) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none mx-auto -mt-1 h-5 w-[86%] rounded-full bg-black/26 blur-2xl sm:h-7 dark:bg-black/80"
+            style={{
+              background:
+                "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.14) 48%, transparent 78%)",
+            }}
+            className="pointer-events-none mx-auto -mt-1 h-7 w-[90%] sm:h-9"
           />
         </div>
       </div>

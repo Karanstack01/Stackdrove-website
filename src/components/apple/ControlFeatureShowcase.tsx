@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -10,11 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { DiscoveryCallTrigger } from "@/components/DiscoveryCallTrigger";
-import {
-  BendingFrame,
-  ColorStackFrame,
-} from "@/components/motion/MotionShowcaseEffects";
-import { Reveal } from "@/components/Reveal";
+import { WordMaskReveal } from "@/components/motion/MotionPrimitives";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -61,13 +56,14 @@ export function ControlFeatureShowcase() {
   useEffect(() => {
     let rafId = 0;
     const measure = () => {
+      if (document.hidden) return;
       const pivot = window.innerHeight * 0.56;
       let current = 0;
       cardRefs.current.forEach((el, idx) => {
         if (!el) return;
         if (el.getBoundingClientRect().top <= pivot) current = idx;
       });
-      setActiveIdx(current);
+      setActiveIdx((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => {
       cancelAnimationFrame(rafId);
@@ -86,13 +82,13 @@ export function ControlFeatureShowcase() {
   const pillarIdx = activeIdx >= 2 ? 1 : 0;
 
   return (
-    <section className="relative overflow-x-clip border-b border-line bg-canvas/45 py-16 sm:py-22">
+    <section className="relative flex flex-col justify-center overflow-x-clip border-b border-line bg-canvas pt-24 pb-20 sm:pt-28 sm:pb-28 md:min-h-[100svh] lg:pb-32">
       <SectionArtwork variant="architecture" opacity="balanced" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-10">
-        {/* Left Sticky Column */}
-        <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
+      <div className="relative mx-auto grid w-full max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-10">
+        {/* Left Sticky Column (only sticks when viewport height comfortably accommodates it) */}
+        <div className="min-w-0 lg:col-span-5 [@media(min-width:1024px)_and_(min-height:680px)]:sticky [@media(min-width:1024px)_and_(min-height:680px)]:top-28 [@media(min-width:1024px)_and_(min-height:680px)]:pb-6">
           <h2 className="sd-heading-section text-ink">
-            Run complex operations without the guesswork
+            <WordMaskReveal text="Run complex operations without the guesswork" />
           </h2>
 
           <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-muted">
@@ -119,25 +115,6 @@ export function ControlFeatureShowcase() {
             })}
           </div>
 
-          <div className="mt-8 hidden max-w-[460px] lg:block">
-            <Reveal variant="sweep" className="rounded-xl">
-              <BendingFrame maxDeg={3}>
-                <ColorStackFrame>
-                  <div className="sd-shared-media group overflow-hidden rounded-xl bg-surface shadow-[var(--sd-shadow-card)]">
-                    <Image
-                      src="/brand/stackdrove-dashboard-laptop.jpg"
-                      alt="StackDrove Operations Overview dashboard running on a MacBook with live task status and KPI cards"
-                      width={1200}
-                      height={675}
-                      sizes="(max-width: 1024px) 100vw, 460px"
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                  </div>
-                </ColorStackFrame>
-              </BendingFrame>
-            </Reveal>
-          </div>
-
           <div className="mt-7 hidden lg:block">
             <DiscoveryCallTrigger
               sourceLabel="Control Showcase — Discuss Your System"
@@ -151,12 +128,12 @@ export function ControlFeatureShowcase() {
           </div>
         </div>
 
-        {/* 5. Stacking Panels — cards glide up & stack cleanly on scroll (desktop lg+) */}
-        <div className="min-w-0 space-y-5 pb-4 lg:col-span-7 lg:space-y-6">
+        {/* 5. Stacking Panels — cards glide up & stack cleanly on tall desktops, always showing full card 04 */}
+        <div className="min-w-0 space-y-5 pb-6 lg:col-span-7 lg:space-y-6 lg:pb-10">
           {FEATURES.map((item, idx) => {
             const Icon = item.icon;
             const isCurrent = idx === activeIdx;
-            const stickyTop = 104 + idx * 18;
+            const stickyTop = 96 + idx * 14;
             return (
               <div
                 key={item.id}
@@ -165,7 +142,7 @@ export function ControlFeatureShowcase() {
                 }}
                 onMouseEnter={() => setActiveIdx(idx)}
                 style={{ top: `${stickyTop}px`, zIndex: idx + 1 }}
-                className={`sd-glow-edge bg-surface p-6 shadow-[var(--sd-shadow-card)] transition-[border-color,box-shadow] duration-200 sm:p-7 lg:sticky ${
+                className={`sd-glow-edge bg-surface p-6 shadow-[var(--sd-shadow-card)] transition-[border-color] duration-200 sm:p-7 [@media(min-width:1024px)_and_(min-height:680px)]:sticky ${
                   isCurrent ? "border-brand/35" : ""
                 }`}
               >

@@ -21,6 +21,7 @@ import {
   BendingFrame,
   ColorStackFrame,
 } from "@/components/motion/MotionShowcaseEffects";
+import { TextDecode } from "@/components/motion/MotionPrimitives";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 
 interface Chapter {
@@ -366,14 +367,21 @@ export function StoryJourney() {
   // Scroll-linked spine fill & active chapter detection
   useEffect(() => {
     let rafId = 0;
+    let lastRatio = -1;
 
     const update = () => {
+      if (document.hidden) return;
       const sec = sectionRef.current;
       if (sec && progressRef.current) {
         const rect = sec.getBoundingClientRect();
-        const total = Math.max(1, rect.height - window.innerHeight * 0.65);
+        const vh = window.innerHeight || 800;
+        if (rect.bottom < -120 || rect.top > vh + 120) return;
+        const total = Math.max(1, rect.height - vh * 0.65);
         const ratio = Math.min(1, Math.max(0, -rect.top / total));
-        progressRef.current.style.transform = `scaleY(${ratio.toFixed(4)})`;
+        if (Math.abs(ratio - lastRatio) > 0.002) {
+          lastRatio = ratio;
+          progressRef.current.style.transform = `scaleY(${ratio.toFixed(4)})`;
+        }
       }
 
       const pivot = window.innerHeight * 0.42;
@@ -383,7 +391,7 @@ export function StoryJourney() {
         const r = el.getBoundingClientRect();
         if (r.top <= pivot) current = idx;
       });
-      setActiveIndex(current);
+      setActiveIndex((prev) => (prev === current ? prev : current));
     };
 
     const onScroll = () => {
@@ -413,14 +421,14 @@ export function StoryJourney() {
     <section
       ref={sectionRef}
       id="story"
-      className="relative overflow-x-clip border-b border-line bg-canvas/45 py-16 sm:py-22"
+      className="relative overflow-x-clip border-b border-line bg-canvas py-16 sm:py-22"
     >
       <SectionArtwork variant="systems" opacity="subtle" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Section Intro — left-aligned editorial */}
         <div className="max-w-3xl text-left">
           <p className="font-code text-xs font-medium tracking-[0.04em] text-brand-text">
-            The StackDrove Story
+            <TextDecode text="The StackDrove Story" replayOnHover />
           </p>
           <h2 className="sd-heading-section mt-3 text-[var(--sd-text)]">
             From manual friction to connected operational clarity
@@ -548,8 +556,8 @@ export function StoryJourney() {
             </div>
           </div>
 
-          {/* RIGHT: Sticky Morphing Visual Stage (Desktop lg+) */}
-          <div className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
+          {/* RIGHT: Sticky Morphing Visual Stage (Desktop lg+ with comfortable viewport height) */}
+          <div className="hidden lg:col-span-7 lg:block [@media(min-width:1024px)_and_(min-height:700px)]:sticky [@media(min-width:1024px)_and_(min-height:700px)]:top-28">
             <BendingFrame maxDeg={1.8}>
               <ColorStackFrame>
                 <div className="overflow-hidden rounded-xl bg-[var(--sd-surface)] shadow-[var(--sd-shadow-card)]">
@@ -570,10 +578,10 @@ export function StoryJourney() {
                           type="button"
                           onClick={() => jumpToChapter(idx)}
                           aria-label={`Show chapter ${c.number}`}
-                          className={`h-1.5 rounded-full transition-[background-color,width] duration-300 ${
+                          className={`h-1.5 w-5 origin-center rounded-full transition-[transform,background-color] duration-300 ${
                             activeIndex === idx
-                              ? "w-6 bg-brand"
-                              : "w-1.5 bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"
+                              ? "scale-x-100 bg-brand"
+                              : "scale-x-[0.3] bg-[var(--sd-border-strong)] hover:bg-[var(--sd-muted)]"
                           }`}
                         />
                       ))}
