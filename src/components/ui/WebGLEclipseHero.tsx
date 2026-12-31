@@ -179,8 +179,8 @@ export function WebGLEclipseHero() {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      // Capped DPR preserves soft volumetric bloom while cutting HiDPI fragment cost dramatically
-      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.25 : 1.5);
+      // Mobile uses 1.0 DPR to save 55-88% fragment shader fill rate on Retina phones with zero harshness
+      const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {

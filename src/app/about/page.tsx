@@ -123,9 +123,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder Profile — Interactive Retro Workstation Stage */}
-      <section className="ambient-light border-b border-[var(--sd-border)] py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+      {/* Founder Profile — Clean Interactive Retro Workstation */}
+      <section className="ambient-light border-b border-[var(--sd-border)] py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-[768px] px-5 sm:px-6">
           <FounderInteractiveStage />
         </div>
       </section>

@@ -102,7 +102,7 @@ export function FooterPipelineShowcase() {
         {/* LEFT LANE: 3 generously spaced Input Docs */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden [container-type:inline-size]"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden"
         >
           {INPUT_DOCS.map((doc) => {
             const Icon = doc.icon;
@@ -110,7 +110,7 @@ export function FooterPipelineShowcase() {
               <div
                 key={doc.id}
                 style={{ animationDelay: doc.delay }}
-                className="sd-doc-in absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
+                className="sd-doc-in absolute left-0 top-1/2"
               >
                 <div
                   className={`${doc.tilt} flex h-16 w-[92px] flex-col justify-between rounded-xl border border-[var(--sd-border-strong)] bg-[var(--sd-surface)]/95 p-2 shadow-[0_8px_18px_-10px_rgba(0,0,0,0.2)] sm:h-[74px] sm:w-[116px] sm:p-2.5 dark:bg-[#111113]/95`}
@@ -130,16 +130,16 @@ export function FooterPipelineShowcase() {
           })}
         </div>
 
-        {/* RIGHT LANE: 3 generously spaced Structured Output Cards */}
+        {/* RIGHT LANE: 3 generously spaced Structured Output Cards (pure % transforms) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden [container-type:inline-size]"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden"
         >
           {OUTPUT_CARDS.map((card) => (
             <div
               key={card.id}
               style={{ animationDelay: card.delay }}
-              className="sd-card-out absolute left-0 top-1/2 group-hover:[animation-play-state:paused]"
+              className="sd-card-out absolute left-0 top-1/2"
             >
               <div className="flex h-[62px] w-[124px] flex-col justify-between rounded-xl border border-[#1D1D1F]/22 bg-[var(--sd-surface)]/96 px-2.5 py-2 shadow-sm sm:h-[68px] sm:w-[158px] sm:px-3 sm:py-2.5 dark:border-[#FFFFFF]/30 dark:bg-[#111113]/96">
                 <div className="flex items-center justify-between gap-1.5">

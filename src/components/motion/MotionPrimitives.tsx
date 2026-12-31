@@ -18,9 +18,12 @@ function useInViewOnce(ref: React.RefObject<HTMLElement | null>, threshold = 0.2
       return () => cancelAnimationFrame(id);
     }
 
-    // Wait for the host full-page slide to open before firing any text/number/decode animation!
+    const isDesktopPin = window.matchMedia(
+      "(min-width: 1024px) and (pointer: fine) and (min-height: 600px)"
+    ).matches;
+
     const hostSection = el.closest("section") as HTMLElement | null;
-    if (hostSection && hostSection.hasAttribute("data-sec-shared")) {
+    if (isDesktopPin && hostSection && hostSection.hasAttribute("data-sec-shared")) {
       if (hostSection.dataset.secState === "in") {
         const id = requestAnimationFrame(() => setVisible(true));
         return () => cancelAnimationFrame(id);
@@ -50,7 +53,7 @@ function useInViewOnce(ref: React.RefObject<HTMLElement | null>, threshold = 0.2
       };
     }
 
-    // Fallback for elements outside slide sections (Hero, Footer, inner standalone blocks)
+    // Mobile, tablet & landscape: genuinely animate on scroll entry (never pre-play at y=0, never stall!)
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -58,7 +61,7 @@ function useInViewOnce(ref: React.RefObject<HTMLElement | null>, threshold = 0.2
           observer.disconnect();
         }
       },
-      { threshold: Math.max(0.35, threshold), rootMargin: "0px 0px -10% 0px" }
+      { threshold: isDesktopPin ? Math.max(0.25, threshold) : 0.1 }
     );
     observer.observe(el);
 
@@ -66,8 +69,8 @@ function useInViewOnce(ref: React.RefObject<HTMLElement | null>, threshold = 0.2
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
       const atBottom =
-        window.scrollY + vh >= document.documentElement.scrollHeight - 24;
-      if ((r.top < vh * 0.55 && r.bottom > 0) || (atBottom && r.top < vh)) {
+        window.scrollY + vh >= document.documentElement.scrollHeight - 32;
+      if ((r.top < vh * (isDesktopPin ? 0.6 : 0.92) && r.bottom > 0) || (atBottom && r.top < vh)) {
         setVisible(true);
         observer.disconnect();
       }

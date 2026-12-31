@@ -124,9 +124,10 @@ export function MacBookWorkspaceStage({
 
     // Direct GPU transform & opacity updates via refs -> ZERO React re-renders during scroll!
     const applyFrame = (p: number, desktop: boolean) => {
-      const lidT = desktop ? Math.min(1, Math.max(0, p / 0.56)) : 1;
+      const lidT = desktop ? Math.min(1, Math.max(0, p / 0.56)) : Math.min(1, Math.max(0, p));
       const lidEased = 1 - Math.pow(1 - lidT, 3);
-      const lidAngleDeg = desktop ? -84 * (1 - lidEased) : 0;
+      // Mobile/tablet gets a crisp gentle tilt-up (-18deg -> 0deg); desktop gets full clamshell (-84deg -> 0deg)
+      const lidAngleDeg = desktop ? -84 * (1 - lidEased) : -18 * (1 - lidEased);
 
       const logoIn = desktop ? Math.min(1, Math.max(0, (p - 0.36) / 0.2)) : 0;
       const logoOut = desktop ? Math.min(1, Math.max(0, (p - 0.62) / 0.16)) : 1;
@@ -136,7 +137,9 @@ export function MacBookWorkspaceStage({
       const dashEased = desktop ? 1 - Math.pow(1 - dashT, 2.2) : 1;
 
       if (lidFlapRef.current) {
-        lidFlapRef.current.style.transform = `rotateX(${lidAngleDeg.toFixed(2)}deg)`;
+        lidFlapRef.current.style.transform = desktop
+          ? `rotateX(${lidAngleDeg.toFixed(2)}deg)`
+          : `rotateX(${lidAngleDeg.toFixed(2)}deg) scale(${(0.95 + 0.05 * lidEased).toFixed(4)})`;
       }
       if (haloRef.current) {
         haloRef.current.style.opacity = (0.25 + lidEased * 0.5).toFixed(3);
@@ -625,7 +628,7 @@ export function MacBookWorkspaceStage({
                           className="h-10 w-10 object-contain sm:h-12 sm:w-12"
                         />
                       </div>
-                      <span className="font-heading text-xs font-medium tracking-[0.26em] text-[#F7F5F2]/90 uppercase">
+                      <span className="font-heading text-xs font-medium text-[#F7F5F2]/90">
                         Stackdrove
                       </span>
                       <div className="h-[3px] w-36 overflow-hidden rounded-full bg-white/15 sm:w-44">

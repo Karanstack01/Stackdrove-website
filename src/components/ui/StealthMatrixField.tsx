@@ -87,9 +87,10 @@ export function StealthMatrixField() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      // Cap DPR to cut HiDPI fill rate by ~44% while keeping micro-dots razor sharp
-      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.25 : 1.5);
-      step = width < 640 ? 18 : width < 1024 ? 14 : 12;
+      const isCompact = width < 768;
+      // Mobile uses cool 1.0 DPR & wider spacing (~70% less Canvas2D work, zero blinking!)
+      dpr = isCompact ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      step = width < 640 ? 22 : width < 1024 ? 16 : 12;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -251,7 +252,8 @@ export function StealthMatrixField() {
       if (!running) return;
       rafId = requestAnimationFrame(tick);
       if (document.hidden || occluded) return;
-      const minGap = 15;
+      // Cool 30fps ambient cadence on mobile/touch, crisp 60fps on desktop
+      const minGap = width < 768 ? 32 : 15;
       if (now - lastDraw < minGap) return;
       lastDraw = now;
 

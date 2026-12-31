@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
+import { FloatingContact } from "@/components/FloatingContact";
 import { LogoCoverReveal } from "@/components/ui/LogoCoverReveal";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { UtmCapture } from "@/components/analytics/UtmCapture";
 import { CookieBanner } from "@/components/CookieBanner";
 import { DiscoveryCallProvider } from "@/components/DiscoveryCallProvider";
 import { Footer } from "@/components/Footer";
@@ -201,7 +203,9 @@ export default function RootLayout({
               <Footer />
             </div>
             <CookieBanner />
+            <FloatingContact />
             <BackToTop />
+            <UtmCapture />
             <GoogleAnalytics />
           </DiscoveryCallProvider>
         </ThemeProvider>

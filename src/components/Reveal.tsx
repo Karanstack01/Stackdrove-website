@@ -43,9 +43,13 @@ export function Reveal({
       return () => cancelAnimationFrame(id);
     }
 
-    // Hold reveal animations until the full enclosing slide has opened into view
+    // On mobile/touch, reveal promptly on entry so sections never look blank!
+    const isDesktopPin = window.matchMedia(
+      "(min-width: 1024px) and (pointer: fine) and (min-height: 600px)"
+    ).matches;
+
     const hostSection = el.closest("section") as HTMLElement | null;
-    if (hostSection && hostSection.hasAttribute("data-sec-shared")) {
+    if (isDesktopPin && hostSection && hostSection.hasAttribute("data-sec-shared")) {
       if (hostSection.dataset.secState === "in") {
         const id = requestAnimationFrame(() => setVisible(true));
         return () => cancelAnimationFrame(id);
@@ -79,8 +83,8 @@ export function Reveal({
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
       const atBottom =
-        window.scrollY + vh >= document.documentElement.scrollHeight - 24;
-      if ((rect.top < vh * 0.58 && rect.bottom > 0) || (atBottom && rect.top < vh)) {
+        window.scrollY + vh >= document.documentElement.scrollHeight - 32;
+      if ((rect.top < vh * (isDesktopPin ? 0.6 : 0.96) && rect.bottom > 0) || (atBottom && rect.top < vh)) {
         setVisible(true);
         return true;
       }
@@ -114,8 +118,7 @@ export function Reveal({
           }
         },
         {
-          threshold: 0.35,
-          rootMargin: "0px 0px -10% 0px",
+          threshold: isDesktopPin ? 0.25 : 0.05,
         }
       );
       observer.observe(el);

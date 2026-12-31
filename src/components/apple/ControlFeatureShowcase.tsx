@@ -140,7 +140,12 @@ export function ControlFeatureShowcase() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+                onMouseEnter={() => {
+                  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    setActiveIdx(idx);
+                  }
+                }}
                 style={{ top: `${stickyTop}px`, zIndex: idx + 1 }}
                 className={`sd-glow-edge bg-surface p-6 shadow-[var(--sd-shadow-card)] transition-[border-color] duration-200 sm:p-7 [@media(min-width:1024px)_and_(min-height:680px)]:sticky ${
                   isCurrent ? "border-brand/35" : ""

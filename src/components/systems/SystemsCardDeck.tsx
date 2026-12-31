@@ -274,7 +274,10 @@ export function SystemsCardDeck({
                 pointerEvents: opacity === 0 ? "none" : "auto",
               }}
               onMouseEnter={() => {
-                if (!hasHighlight && spreadMode !== "mobile") {
+                if (
+                  !hasHighlight &&
+                  window.matchMedia("(hover: hover) and (pointer: fine)").matches
+                ) {
                   setHoveredIndex(idx);
                 }
               }}

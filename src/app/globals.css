@@ -72,8 +72,9 @@
   --sd-seam-ember-b: rgba(251, 146, 60, 0.56);
   --sd-mask-solid: #000000;
   --sd-push-veil-solid: #0C0A09;
-  --sd-push-veil-max: 0.18;
-  --sd-push-shadow: 0 -18px 48px -18px rgba(18, 17, 16, 0.18);
+  --sd-push-veil-max: 0.30;
+  --sd-push-shadow: 0 -22px 54px -16px rgba(18, 17, 16, 0.24);
+  --sd-push-shadow-mobile: 0 -10px 26px -12px rgba(18, 17, 16, 0.22);
   --sd-shuttle-shadow: 0 2px 10px -2px rgba(18, 17, 16, 0.28);
   --sd-shuttle-shadow-sm: 0 1px 6px -1px rgba(18, 17, 16, 0.28);
   --sd-takeover-bg: #0E0D0C;
@@ -83,6 +84,10 @@
   --sd-takeover-ink: #F7F5F2;
   --sd-takeover-muted: rgba(231, 229, 228, 0.85);
   --sd-takeover-accent: #FDBA74;
+  --sd-print-bg: #FFFFFF;
+  --sd-print-ink: #121110;
+  --sd-print-muted: #5E5852;
+  --sd-print-border: rgba(18, 17, 16, 0.16);
 
   --sd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sd-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
@@ -143,8 +148,9 @@
   --sd-card-glow-border-hover: rgba(251, 146, 60, 0.72);
   --sd-shadow-modal: 0 32px 90px -20px rgba(0, 0, 0, 0.85);
   --sd-push-veil-solid: #080706;
-  --sd-push-veil-max: 0.26;
-  --sd-push-shadow: 0 -20px 56px -18px rgba(0, 0, 0, 0.72);
+  --sd-push-veil-max: 0.44;
+  --sd-push-shadow: 0 -24px 60px -16px rgba(0, 0, 0, 0.78);
+  --sd-push-shadow-mobile: 0 -12px 28px -12px rgba(0, 0, 0, 0.62);
   --sd-shuttle-shadow: 0 2px 12px -2px rgba(0, 0, 0, 0.65);
   --sd-shuttle-shadow-sm: 0 1px 6px -1px rgba(0, 0, 0, 0.65);
 }
@@ -216,15 +222,22 @@ body {
 }
 
 .sd-paper-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  transform: translate3d(0, 0, 0);
-  contain: strict;
+  display: none;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .sd-paper-grain {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    transform: translate3d(0, 0, 0);
+    contain: strict;
+  }
 }
 
 [data-theme="dark"] .sd-paper-grain {
@@ -632,10 +645,19 @@ main > section {
 }
 
 @keyframes sd-route-in {
-  from { opacity: 0.01; transform: translate3d(0, 18px, 0) scale(0.992); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  from { opacity: 0.01; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
 }
-.sd-route-in { animation: sd-route-in 340ms var(--sd-ease) both; }
+/* NO `forwards`/`both` fill-mode -> releases permanent GPU transform layer after 260ms so sticky & mobile scroll never freeze! */
+.sd-route-in { animation: sd-route-in 260ms var(--sd-ease); }
+
+@keyframes sd-route-fade {
+  from { opacity: 0.68; }
+  to { opacity: 1; }
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .sd-route-in { animation: sd-route-fade 220ms ease-out; }
+}
 
 @keyframes sd-route-bar {
   0% { transform: scaleX(0); opacity: 1; }
@@ -895,6 +917,22 @@ main > section {
   will-change: clip-path;
 }
 
+/* 7. Fullscreen takeover — single CSS/JS breakpoint so touch tablets & short viewports never show a frozen sticky frame */
+.sd-takeover-desktop {
+  display: none;
+}
+.sd-takeover-mobile {
+  display: block;
+}
+@media (min-width: 1024px) and (pointer: fine) and (min-height: 600px) {
+  .sd-takeover-desktop {
+    display: block;
+  }
+  .sd-takeover-mobile {
+    display: none;
+  }
+}
+
 /* Scroll-driven single-piece MacBook Pro clamshell */
 .sd-mac-scroll-scene {
   perspective: 1800px;
@@ -1133,7 +1171,7 @@ footer {
    - NO dynamic `data-pushing` toggle -> zero layer promote/demote flicker while scrolling past!
    - Gentle `scroll-snap-type: y proximity` on roomy viewports settles slides smoothly without
      ever trapping tall interactive sections or mobile touch scrolling. */
-@media (min-width: 768px) and (min-height: 620px) {
+@media (min-width: 1024px) and (pointer: fine) and (min-height: 620px) {
   html:not(.sd-scrubbing) {
     scroll-snap-type: y proximity;
   }
@@ -1142,103 +1180,206 @@ footer {
 .js main section[data-sec-shared="true"] {
   position: relative;
   isolation: isolate;
-  scroll-snap-align: start;
-  scroll-margin-top: 0px;
 }
 
-/* 4 distinct alternating tonal page surfaces give every section its own calm identity */
+@media (min-width: 1024px) and (pointer: fine) {
+  .js main section[data-sec-shared="true"] {
+    scroll-snap-align: start;
+    scroll-margin-top: 0px;
+  }
+}
+
+/* 4 distinct alternating tonal page surfaces with physical rounded card-deck top lip */
+.js main section[data-slide-tone="a"],
+.js main section[data-slide-tone="b"],
+.js main section[data-slide-tone="c"],
+.js main section[data-slide-tone="d"] {
+  border-top: 1px solid var(--sd-border-strong);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  box-shadow: var(--sd-push-shadow-mobile);
+}
 .js main section[data-slide-tone="a"] {
   background-color: var(--sd-slide-a);
-  border-top: 1px solid var(--sd-border-strong);
-  box-shadow: var(--sd-push-shadow);
 }
 .js main section[data-slide-tone="b"] {
   background-color: var(--sd-slide-b);
-  border-top: 1px solid var(--sd-border-strong);
-  box-shadow: var(--sd-push-shadow);
 }
 .js main section[data-slide-tone="c"] {
   background-color: var(--sd-slide-c);
-  border-top: 1px solid var(--sd-border-strong);
-  box-shadow: var(--sd-push-shadow);
 }
 .js main section[data-slide-tone="d"] {
   background-color: var(--sd-slide-d);
-  border-top: 1px solid var(--sd-border-strong);
-  box-shadow: var(--sd-push-shadow);
 }
 
-/* Pin sections cleanly (SectionChoreographer sets exact untransformed `top: min(0, vh - secH)`) */
+/* Upgraded elevation & wider rounded deck lip on desktop GPUs */
+@media (min-width: 1024px) and (pointer: fine) {
+  .js main section[data-slide-tone="a"],
+  .js main section[data-slide-tone="b"],
+  .js main section[data-slide-tone="c"],
+  .js main section[data-slide-tone="d"] {
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    box-shadow: var(--sd-push-shadow);
+  }
+}
+
+/* Universal Push-Back sticky card-deck stack across EVERY device dimension
+   - Pure GPU `transform: translate3d(0,0,0) scale(...)` + pure `opacity` depth veil (zero clip-path / zero blur readback!)
+   - Mobile/tablet uses a crisp 6% recess (`1.00 -> 0.94`); desktop uses an 8% recess (`1.00 -> 0.92`). */
 .js main section[data-push-pin="true"] {
   position: sticky;
   transform-origin: center top;
-  transform: translate3d(0, 0, 0) scale(calc(1 - var(--sd-push, 0) * 0.04));
+  transform: translate3d(0, 0, 0) scale(calc(1 - var(--sd-push, 0) * 0.06));
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 
-/* Kinetic title clip-rise & staggered paragraph cascade (plays cleanly once, never resets) */
-.js main section[data-sec-state="ready"]:not([data-has-sticky="true"]) {
-  opacity: 1;
-  transform-origin: center top;
+@media (min-width: 1024px) and (pointer: fine) {
+  .js main section[data-push-pin="true"] {
+    transform: translate3d(0, 0, 0) scale(calc(1 - var(--sd-push, 0) * 0.08));
+  }
 }
 
-.js main section[data-sec-state="ready"] h2:not(:has(.sd-word-mask)),
-.js main section[data-sec-state="ready"] h3:not(:has(.sd-word-mask)) {
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  transform: translate3d(0, 22px, 0);
-}
-.js main section[data-sec-state="ready"][data-tx="slide-left"] h2:not(:has(.sd-word-mask)),
-.js main section[data-sec-state="ready"][data-tx="slide-left"] h3:not(:has(.sd-word-mask)) {
-  clip-path: inset(0 100% 0 0);
-  transform: translate3d(-18px, 0, 0);
-}
-.js main section[data-sec-state="ready"][data-tx="slide-right"] h2:not(:has(.sd-word-mask)),
-.js main section[data-sec-state="ready"][data-tx="slide-right"] h3:not(:has(.sd-word-mask)) {
-  clip-path: inset(0 0 0 100%);
-  transform: translate3d(18px, 0, 0);
-}
-.js main section[data-sec-state="ready"] p {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-}
-.js main section[data-sec-state="ready"] article:not(.flip-face) {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0) scale(0.985);
-}
-.js main section[data-sec-state="in"] h2,
-.js main section[data-sec-state="in"] h3 {
-  opacity: 1;
-  clip-path: inset(0 0 0% 0);
-  transform: none;
-  transition:
-    opacity 480ms var(--sd-ease) 120ms,
-    clip-path 580ms var(--sd-ease) 120ms,
-    transform 580ms var(--sd-ease) 120ms;
-}
-.js main section[data-sec-state="in"] p {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 460ms var(--sd-ease) 240ms,
-    transform 520ms var(--sd-ease) 240ms;
-}
-.js main section[data-sec-state="in"] article:not(.flip-face) {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 460ms var(--sd-ease) 280ms,
-    transform 520ms var(--sd-ease) 280ms;
+/* Mobile/touch smooth GPU scroll-in transitions:
+   - NO position:sticky Push-Back, NO clip-path, NO permanent will-change -> zero tile blink!
+   - Starts softly visible (opacity: 0.16, never blank!) and glides smoothly into place
+     as each section scrolls onto screen. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .js .sd-reveal,
+  .js .sd-reveal-scale,
+  .js .sd-reveal-clip,
+  .js .sd-reveal-diagonal,
+  .js .sd-reveal-sweep {
+    opacity: 0.16;
+    clip-path: none !important;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 420ms var(--sd-ease), transform 460ms var(--sd-ease);
+  }
+  .js .sd-reveal[data-visible="true"],
+  .js .sd-reveal-scale[data-visible="true"],
+  .js .sd-reveal-clip[data-visible="true"],
+  .js .sd-reveal-diagonal[data-visible="true"],
+  .js .sd-reveal-sweep[data-visible="true"] {
+    opacity: 1;
+    clip-path: none !important;
+    transform: translate3d(0, 0, 0);
+  }
+  .js .sd-reveal-sweep::after {
+    display: none !important;
+  }
+
+  .js main section[data-sec-state="ready"] h2,
+  .js main section[data-sec-state="ready"] h3 {
+    opacity: 0.16;
+    clip-path: none !important;
+    transform: translate3d(0, 24px, 0);
+  }
+  .js main section[data-sec-state="ready"][data-tx="slide-left"] h2,
+  .js main section[data-sec-state="ready"][data-tx="slide-left"] h3 {
+    transform: translate3d(-16px, 14px, 0);
+  }
+  .js main section[data-sec-state="ready"][data-tx="slide-right"] h2,
+  .js main section[data-sec-state="ready"][data-tx="slide-right"] h3 {
+    transform: translate3d(16px, 14px, 0);
+  }
+  .js main section[data-sec-state="ready"] p {
+    opacity: 0.16;
+    transform: translate3d(0, 18px, 0);
+  }
+  .js main section[data-sec-state="ready"] article:not(.flip-face),
+  .js main section[data-sec-state="ready"] > div > .grid > *,
+  .js main section[data-sec-state="ready"] > .grid > * {
+    opacity: 0.18;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+
+  .js main section[data-sec-state="in"] h2,
+  .js main section[data-sec-state="in"] h3 {
+    opacity: 1;
+    clip-path: none !important;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 420ms var(--sd-ease), transform 480ms var(--sd-ease);
+  }
+  .js main section[data-sec-state="in"] p {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 420ms var(--sd-ease) 70ms, transform 480ms var(--sd-ease) 70ms;
+  }
+  .js main section[data-sec-state="in"] article:not(.flip-face),
+  .js main section[data-sec-state="in"] > div > .grid > *,
+  .js main section[data-sec-state="in"] > .grid > * {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 440ms var(--sd-ease) 100ms, transform 500ms var(--sd-ease) 100ms;
+  }
 }
 
-/* Soft GPU depth veil painted strictly on already-pinned slide behind incoming sheet */
+/* Desktop kinetic title clip-rise & staggered paragraph cascade */
+@media (min-width: 1024px) and (pointer: fine) {
+  .js main section[data-sec-state="ready"]:not([data-has-sticky="true"]) {
+    opacity: 1;
+    transform-origin: center top;
+  }
+
+  .js main section[data-sec-state="ready"] h2:not(:has(.sd-word-mask)),
+  .js main section[data-sec-state="ready"] h3:not(:has(.sd-word-mask)) {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 22px, 0);
+  }
+  .js main section[data-sec-state="ready"][data-tx="slide-left"] h2:not(:has(.sd-word-mask)),
+  .js main section[data-sec-state="ready"][data-tx="slide-left"] h3:not(:has(.sd-word-mask)) {
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-18px, 0, 0);
+  }
+  .js main section[data-sec-state="ready"][data-tx="slide-right"] h2:not(:has(.sd-word-mask)),
+  .js main section[data-sec-state="ready"][data-tx="slide-right"] h3:not(:has(.sd-word-mask)) {
+    clip-path: inset(0 0 0 100%);
+    transform: translate3d(18px, 0, 0);
+  }
+  .js main section[data-sec-state="ready"] p {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  .js main section[data-sec-state="ready"] article:not(.flip-face) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  .js main section[data-sec-state="in"] h2,
+  .js main section[data-sec-state="in"] h3 {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: none;
+    transition:
+      opacity 480ms var(--sd-ease) 100ms,
+      clip-path 560ms var(--sd-ease) 100ms,
+      transform 560ms var(--sd-ease) 100ms;
+  }
+  .js main section[data-sec-state="in"] p {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 440ms var(--sd-ease) 200ms,
+      transform 500ms var(--sd-ease) 200ms;
+  }
+  .js main section[data-sec-state="in"] article:not(.flip-face) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 440ms var(--sd-ease) 240ms,
+      transform 500ms var(--sd-ease) 240ms;
+  }
+}
+
+/* Soft GPU depth veil painted on every pinned slide as the next sheet rises over it */
 .js main section[data-push-pin="true"]::after {
   content: "";
   pointer-events: none;
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background-color: var(--sd-push-veil-solid);
   opacity: calc(var(--sd-push, 0) * var(--sd-push-veil-max));
   backface-visibility: hidden;
@@ -1246,22 +1387,26 @@ footer {
   z-index: 40;
 }
 
-/* Shared subtle scroll parallax depth across every editorial image frame (1:1 locked, no spring lag) */
+/* Shared subtle scroll parallax depth across desktop editorial image frames */
 .sd-shared-media {
   overflow: hidden;
 }
-.sd-shared-media img {
-  transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.06);
-  will-change: transform;
-}
-.sd-shared-media-crop img {
-  transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.12);
+@media (min-width: 1024px) and (pointer: fine) {
+  .sd-shared-media img {
+    transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.06);
+    will-change: transform;
+  }
+  .sd-shared-media-crop img {
+    transform: translate3d(0, var(--sd-media-y, 0px), 0) scale(1.12);
+  }
 }
 
-.js main section[data-sec-state="ready"] > div > .grid > *,
-.js main section[data-sec-state="ready"] > .grid > * {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0) scale(0.985);
+@media (min-width: 1024px) and (pointer: fine) {
+  .js main section[data-sec-state="ready"] > div > .grid > *,
+  .js main section[data-sec-state="ready"] > .grid > * {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
 }
 
 .js main section[data-sec-state="in"] > div > .grid > *,
@@ -1408,13 +1553,15 @@ body::-webkit-scrollbar {
   will-change: transform;
 }
 
-.group:hover .sd-belt-scroll,
-.group:focus-within .sd-belt-scroll,
-.group:hover .sd-doc-in,
-.group:focus-within .sd-doc-in,
-.group:hover .sd-card-out,
-.group:focus-within .sd-card-out {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .sd-belt-scroll,
+  .group:focus-within .sd-belt-scroll,
+  .group:hover .sd-doc-in,
+  .group:focus-within .sd-doc-in,
+  .group:hover .sd-card-out,
+  .group:focus-within .sd-card-out {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes sd-belt-move {
@@ -1423,26 +1570,26 @@ body::-webkit-scrollbar {
 }
 
 @keyframes sd-doc-slide-in {
-  0% { transform: translate3d(-120px, -50%, 0); opacity: 0; }
+  0% { transform: translate3d(-120%, -50%, 0); opacity: 0; }
   10% { opacity: 0.96; }
   84% { opacity: 0.96; }
-  100% { transform: translate3d(calc(100cqw + 10px), -50%, 0); opacity: 0; }
+  100% { transform: translate3d(420%, -50%, 0); opacity: 0; }
 }
 
 .sd-doc-in {
-  animation: sd-doc-slide-in 15s linear infinite;
+  animation: sd-doc-slide-in 12s linear infinite;
   will-change: transform, opacity;
 }
 
 @keyframes sd-card-slide-out {
-  0% { transform: translate3d(-150px, -50%, 0); opacity: 0; }
+  0% { transform: translate3d(-120%, -50%, 0); opacity: 0; }
   14% { opacity: 1; }
   86% { opacity: 1; }
-  100% { transform: translate3d(calc(100cqw + 30px), -50%, 0); opacity: 0; }
+  100% { transform: translate3d(420%, -50%, 0); opacity: 0; }
 }
 
 .sd-card-out {
-  animation: sd-card-slide-out 15s linear infinite;
+  animation: sd-card-slide-out 12s linear infinite;
   will-change: transform, opacity;
 }
 
@@ -1495,4 +1642,70 @@ body::-webkit-scrollbar {
   .sd-card-glow:hover, .sd-card-lift:hover { transform: none; }
   .sd-cursor-glow { display: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   PRINT STYLESHEET — Clean paper output for every route
+   ========================================================= */
+@media print {
+  header,
+  footer,
+  canvas,
+  .sd-paper-grain,
+  .sd-cursor-glow,
+  .sd-route-bar,
+  [data-print-hide="true"],
+  [aria-label="Scroll back to top"] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: var(--sd-print-bg) !important;
+    color: var(--sd-print-ink) !important;
+    font-size: 11pt;
+    line-height: 1.5;
+    overflow: visible !important;
+  }
+
+  main section {
+    position: relative !important;
+    top: auto !important;
+    min-height: 0 !important;
+    padding-top: 18pt !important;
+    padding-bottom: 18pt !important;
+    background: var(--sd-print-bg) !important;
+    color: var(--sd-print-ink) !important;
+    border-color: var(--sd-print-border) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  main section::after,
+  main section::before {
+    display: none !important;
+  }
+
+  .js main section h2,
+  .js main section h3,
+  .js main section p,
+  .js main section article,
+  .js .sd-reveal,
+  .js .sd-reveal-scale,
+  .js .sd-reveal-clip,
+  .js .sd-reveal-diagonal,
+  .js .sd-reveal-sweep {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    color: var(--sd-print-ink) !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: var(--sd-print-muted);
+  }
 }

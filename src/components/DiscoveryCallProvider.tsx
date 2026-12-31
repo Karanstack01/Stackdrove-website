@@ -26,6 +26,7 @@ import {
   DISCOVERY_TIME_SLOTS,
   LEAD_SERVICE_OPTIONS,
 } from "@/lib/lead-schema";
+import { appendUtmToSource } from "@/lib/utm";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const INDUSTRY_NAMES = [
@@ -215,7 +216,9 @@ export function DiscoveryCallProvider({
           ...form,
           leadType: "discovery_call",
           timezone: "IST (UTC+05:30)",
-          sourcePage: `${pathname === "/" ? "Home (/)" : pathname} — ${sourceLabel}`,
+          sourcePage: appendUtmToSource(
+            `${pathname === "/" ? "Home (/)" : pathname} — ${sourceLabel}`
+          ),
           formStartedAt: formStartedAtRef.current || undefined,
         }),
       });

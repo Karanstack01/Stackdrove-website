@@ -58,11 +58,11 @@ export function HeroStage() {
               </span>
             </h1>
 
-            <p className="relative z-10 mt-5 text-sm font-medium text-muted">
+            <p className="sd-hero-3 relative z-10 mt-5 text-sm font-medium text-muted">
               Custom systems &amp; workflow automation.
             </p>
 
-            <div className="relative z-10 mt-6 flex w-full max-w-[300px] flex-col items-center gap-3">
+            <div className="sd-hero-4 relative z-10 mt-6 flex w-full max-w-[300px] flex-col items-center gap-3">
               <DiscoveryCallTrigger
                 sourceLabel="Hero — Discuss Your System"
                 className="focus-royal inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand px-6 py-2.5 text-sm font-semibold text-brand-ink shadow-[var(--sd-shadow-btn)] transition-colors duration-200 hover:bg-brand-hover"

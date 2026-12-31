@@ -81,21 +81,46 @@ export function ScribbleUnderline({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
       const id = requestAnimationFrame(() => setVisible(true));
       return () => cancelAnimationFrame(id);
     }
+
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      setVisible(true);
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          io.disconnect();
+          reveal();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    const onScroll = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const atBottom =
+        window.scrollY + vh >= document.documentElement.scrollHeight - 32;
+      if ((r.top < vh * 0.94 && r.bottom > 0) || (atBottom && r.top < vh)) {
+        reveal();
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

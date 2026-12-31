@@ -159,7 +159,9 @@ export function InteractiveThreeStepHighlight({
           <button
             type="button"
             onClick={() => setActive(0)}
-            onMouseEnter={() => setActive(0)}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive(0);
+            }}
             className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 0
                 ? "border-brand/55 bg-brand-soft text-ink"
@@ -173,7 +175,9 @@ export function InteractiveThreeStepHighlight({
           <button
             type="button"
             onClick={() => setActive(1)}
-            onMouseEnter={() => setActive(1)}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive(1);
+            }}
             className={`inline-flex items-baseline gap-1 rounded-sm border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 1
                 ? "border-brand/45 bg-brand-soft text-ink"
@@ -187,7 +191,9 @@ export function InteractiveThreeStepHighlight({
           <button
             type="button"
             onClick={() => setActive(2)}
-            onMouseEnter={() => setActive(2)}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive(2);
+            }}
             className={`inline-flex items-baseline gap-1 rounded-md border px-2 py-0.5 align-baseline transition-colors duration-200 ${
               active === 2
                 ? "border-line-strong bg-inverse text-inverse-ink"
@@ -210,7 +216,11 @@ export function InteractiveThreeStepHighlight({
                 role="button"
                 tabIndex={0}
                 onClick={() => setActive(step.id)}
-                onMouseEnter={() => setActive(step.id)}
+                onMouseEnter={() => {
+                  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    setActive(step.id);
+                  }
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();

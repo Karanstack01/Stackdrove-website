@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send, Trash2 } from "lucide-react";
 import { useDiscoveryCall } from "@/components/DiscoveryCallProvider";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { TARGET_INDUSTRIES } from "@/data/company";
 import { LEAD_SERVICE_OPTIONS } from "@/lib/lead-schema";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { appendUtmToSource } from "@/lib/utm";
 
 const INDUSTRY_NAMES = [
   ...TARGET_INDUSTRIES.map((i) => i.name),
@@ -54,6 +56,16 @@ export function ContactForm() {
     referenceId: string;
     message: string;
   } | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const isDirty = Boolean(
+    form.fullName ||
+      form.businessEmail ||
+      form.companyName ||
+      form.phoneNumber ||
+      form.currentChallenge ||
+      form.additionalRequirements
+  );
 
   useEffect(() => {
     formStartedAtRef.current = Date.now();
@@ -84,7 +96,9 @@ export function ContactForm() {
           ...form,
           leadType: "business_inquiry",
           timezone: "IST (UTC+05:30)",
-          sourcePage: `${pathname === "/" ? "Home (/)" : pathname || "/contact"} — Business Inquiry Form`,
+          sourcePage: appendUtmToSource(
+            `${pathname === "/" ? "Home (/)" : pathname || "/contact"} — Business Inquiry Form`
+          ),
           formStartedAt: formStartedAtRef.current || undefined,
         }),
       });
@@ -381,7 +395,7 @@ export function ContactForm() {
             type="checkbox"
             checked={form.consent}
             onChange={(e) => update("consent", e.target.checked)}
-            className="h-4 w-4 shrink-0 rounded border-line-strong accent-[#EA580C]"
+            className="h-4 w-4 shrink-0 rounded border-line-strong accent-[var(--sd-accent)]"
           />
           <span>
             I agree to let StackDrove use the information submitted here solely
@@ -401,27 +415,55 @@ export function ContactForm() {
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          disabled={submitting}
-          className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-brand-ink shadow-sm transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
-        >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Saving Inquiry...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Submit Business Inquiry</span>
-            </>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn-sheen inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-brand-ink shadow-sm transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>Saving Inquiry...</span>
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Submit Business Inquiry</span>
+              </>
+            )}
+          </button>
+
+          {isDirty && !submitting && (
+            <button
+              type="button"
+              onClick={() => setConfirmClear(true)}
+              className="focus-royal inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-2 px-4 py-3 text-xs font-semibold text-muted transition-colors hover:border-ink hover:text-ink"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Clear form</span>
+            </button>
           )}
-        </button>
+        </div>
         <p className="text-xs text-[var(--sd-muted)]">
           Status recorded as <strong>Inquiry Received</strong>.
         </p>
       </div>
+
+      <ConfirmModal
+        open={confirmClear}
+        title="Clear inquiry draft?"
+        description="This will remove all details you entered in the Business Inquiry Form. This action cannot be undone."
+        confirmLabel="Clear form"
+        cancelLabel="Keep editing"
+        onCancel={() => setConfirmClear(false)}
+        onConfirm={() => {
+          setForm(INITIAL_STATE);
+          setFieldErrors({});
+          setServerError(null);
+          setConfirmClear(false);
+        }}
+      />
     </form>
   );
 }
